@@ -17,9 +17,9 @@
   --accent-ink: #14100a;
   --accent-2: #7fd1c0;
   --accent-soft: rgba(201, 162, 74, .16);
-  --ok: #7fd1c0; --warn: #f0d68a; --danger: #cf5a48; --info: #8fa9bd;
+  --ok: #7fd1c0; --warn: #f0d68a; --danger: #e2705c; --info: #8fa9bd;
   --ok-soft: rgba(127, 209, 192, .13); --warn-soft: rgba(240, 214, 138, .13);
-  --danger-soft: rgba(207, 90, 72, .15); --info-soft: rgba(143, 169, 189, .13);
+  --danger-soft: rgba(226, 112, 92, .15); --info-soft: rgba(143, 169, 189, .13);
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
   --font-mono: "Courier New", ui-monospace, Consolas, monospace;
@@ -57,15 +57,14 @@ body { background: radial-gradient(130% 100% at 50% 40%, #16181c 0%, #0b0c0e 70%
   background-blend-mode: soft-light, normal; }
 .panel, .kpi { box-shadow: var(--shadow); }
 
-/* four brass bolts in the corners of the main plate */
-.panel-chart, .panel-table, .panel-stages {
+/* four brass bolts in the corners of the main plate, screwed on above the brushed metal */
+.panel-chart, .panel-table, .panel-stages { padding: 26px; position: relative; }
+.panel-chart::after, .panel-table::after, .panel-stages::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
   background-image: radial-gradient(circle at 14px 14px, #f0d68a 0 2px, #c9a24a 3px, #8f6f2a 5.5px, transparent 6.5px),
                     radial-gradient(circle at calc(100% - 14px) 14px, #f0d68a 0 2px, #c9a24a 3px, #8f6f2a 5.5px, transparent 6.5px),
                     radial-gradient(circle at 14px calc(100% - 14px), #f0d68a 0 2px, #c9a24a 3px, #8f6f2a 5.5px, transparent 6.5px),
-                    radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), #f0d68a 0 2px, #c9a24a 3px, #8f6f2a 5.5px, transparent 6.5px),
-                    repeating-linear-gradient(0deg, rgba(255, 255, 255, .045) 0 1px, transparent 1px 3px),
-                    linear-gradient(160deg, #2b2e33, #1f2226 55%, #2a2c31);
-  padding: 26px; }
+                    radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), #f0d68a 0 2px, #c9a24a 3px, #8f6f2a 5.5px, transparent 6.5px); }
 .panel-table { padding: 14px 26px 4px; }
 
 .sidebar { background-image: linear-gradient(#1c1f24, #15171b); border-right: 1px solid #34383e; }

@@ -5,19 +5,20 @@
 
 :root {
   --bg: #f8dca4;
-  --surface: rgba(110, 59, 36, .74);
-  --surface-2: rgba(70, 36, 22, .42);
-  --side-bg: rgba(62, 32, 20, .82);
-  --side-ink: rgba(248, 220, 164, .74);
+  --surface: rgba(84, 43, 25, .82);
+  --surface-2: rgba(54, 27, 16, .5);
+  --side-bg: rgba(56, 28, 17, .86);
+  --top-bg: rgba(58, 28, 16, .58);
+  --side-ink: rgba(248, 220, 164, .8);
   --ink: #fdf1d8;
-  --ink-2: rgba(253, 241, 216, .8);
-  --ink-3: rgba(241, 217, 168, .58);
+  --ink-2: rgba(253, 241, 216, .88);
+  --ink-3: rgba(241, 217, 168, .8);
   --line: rgba(248, 220, 164, .26);
   --accent: #f1d9a8;
   --accent-ink: #4a2517;
   --accent-2: #e8b86b;
   --accent-soft: rgba(241, 217, 168, .2);
-  --ok: #d7e7a8; --warn: #f6b975; --danger: #ef8a5a; --info: #a9c6e0;
+  --ok: #d7e7a8; --warn: #f6b975; --danger: #ffab84; --info: #a9c6e0;
   --ok-soft: rgba(215, 231, 168, .16); --warn-soft: rgba(246, 185, 117, .18);
   --danger-soft: rgba(239, 138, 90, .18); --info-soft: rgba(169, 198, 224, .16);
   --font-body: ui-sans-serif, system-ui, "Helvetica Neue", Helvetica, sans-serif;
@@ -79,10 +80,13 @@ body { background: linear-gradient(180deg, #5d8fb5 0%, #8fa8b4 22%, #e8b86b 58%,
 
 .page-title { transform: scaleX(1.1); transform-origin: left; white-space: nowrap; color: #fff6e0;
               text-shadow: 0 2px 18px rgba(74,37,23,.65); }
-.page-sub { letter-spacing: .2em; text-transform: uppercase; font-size: 10.5px; margin-top: 9px; color: rgba(255,246,224,.72); }
-.topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px;
+.page-sub { letter-spacing: .2em; text-transform: uppercase; font-size: 10.5px; margin-top: 9px; color: rgba(255,246,224,.88); }
+.topbar::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 8px; height: 1px;
                  background: linear-gradient(90deg, rgba(255,246,210,.55), rgba(255,246,210,0)); }
-.topbar { position: relative; }
+/* the topbar is a pane of the same rust glass, so type reads against the sky */
+.topbar { position: relative; padding: 22px 16px 18px; margin: 0 -16px 4px; border-radius: 0 0 var(--radius) var(--radius);
+          backdrop-filter: var(--blur); }
+.search { background: var(--surface-2); border-radius: var(--radius-sm); }
 .input { backdrop-filter: var(--blur); }
 .btn { letter-spacing: .16em; text-transform: uppercase; font-size: 11px; border-radius: 999px; }
 .btn-primary { background: linear-gradient(120deg, #fff6d2, #e8b86b); border: 0; color: #4a2517; box-shadow: 0 10px 26px -14px rgba(255,226,150,.95); }
@@ -101,7 +105,7 @@ body { background: linear-gradient(180deg, #5d8fb5 0%, #8fa8b4 22%, #e8b86b 58%,
 
 .panel-title { font-family: var(--font-display); font-weight: 400; font-size: 17px; letter-spacing: .04em; }
 .panel-sub { letter-spacing: .14em; text-transform: uppercase; font-size: 10px; font-style: italic; }
-.tabs { background: rgba(70,36,22,.5); border-radius: 999px; } .tab { border-radius: 999px; letter-spacing: .08em; }
+.tabs { background: rgba(48,24,14,.62); border-radius: 999px; } .tab { border-radius: 999px; letter-spacing: .08em; }
 .tab.active { background: rgba(248,220,164,.9); color: #4a2517; } .tab.active b { color: #6e3b24; }
 
 .chart-area { fill: rgba(248,220,164,.18); }
@@ -122,9 +126,9 @@ body { background: linear-gradient(180deg, #5d8fb5 0%, #8fa8b4 22%, #e8b86b 58%,
 .check { border-color: rgba(248,220,164,.5); border-radius: 50%; }
 .task.done .check { background: #f1d9a8; border-color: #f1d9a8; color: #4a2517; }
 
-.col { background: rgba(70,36,22,.34); backdrop-filter: var(--blur); }
+.col { background: rgba(52,26,15,.55); backdrop-filter: var(--blur); }
 .col-title { font-family: var(--font-display); font-weight: 400; letter-spacing: .18em; font-size: 12px; }
-.col-count { background: rgba(248,220,164,.2); color: #fdf1d8; }
+.col-count { background: rgba(248,220,164,.16); color: #fdf1d8; }
 .deal-name { font-family: var(--font-display); font-weight: 400; font-size: 16px; }
 .deal-hot { border-color: #fff6d2; box-shadow: var(--shadow), 0 0 26px -8px rgba(255,226,150,.8); }
 .progress { background: rgba(70,36,22,.6); }

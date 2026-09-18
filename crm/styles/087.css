@@ -11,11 +11,11 @@
   --side-ink: #d8cdb4;
   --ink: #1b2a3a;
   --ink-2: #3d4b58;
-  --ink-3: #7b8089;
+  --ink-3: #5d6169;
   --line: #cabfa5;
   --accent: #c8512b; --accent-ink: #f3e5c3; --accent-2: #1e6f6a;
   --accent-soft: rgba(200, 81, 43, .16);
-  --ok: #1e6f6a; --warn: #a06d0e; --danger: #c8512b; --info: #1b2a3a;
+  --ok: #1e6f6a; --warn: #a06d0e; --danger: #a03a17; --info: #1b2a3a;
   --ok-soft: rgba(30, 111, 106, .16); --warn-soft: rgba(224, 165, 38, .3);
   --danger-soft: rgba(200, 81, 43, .18); --info-soft: rgba(27, 42, 58, .14);
   --font-body: system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -61,7 +61,8 @@ body { background: radial-gradient(70% 60% at 62% 26%, #2b2419 0%, #15181d 68%);
 .brand-mark { background: #e0a526; color: #1b2a3a; font-weight: 800; font-size: 18px; }
 .brand-name { color: #f3e5c3; text-transform: uppercase; font-weight: 800; letter-spacing: -.02em; font-size: 16px; }
 .brand-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .3em; font-size: 8.5px; color: #e0a526; }
-.nav-label { font-family: var(--font-mono); font-size: 9px; color: #8d9aa8; }
+.nav-label, .nav-count { font-family: var(--font-mono); font-size: 9px; color: #8d9aa8; }
+.nav-count { font-size: 11px; }
 .nav-item { text-transform: uppercase; font-size: 12px; font-weight: 700; letter-spacing: .06em; }
 .nav-item:hover { background: rgba(243, 229, 195, .1); }
 .nav-item.active { background: #e0a526; color: #1b2a3a; border-color: #e0a526; }
@@ -80,6 +81,9 @@ body { background: radial-gradient(70% 60% at 62% 26%, #2b2419 0%, #15181d 68%);
 .btn-primary { background: #e0a526; color: #1b2a3a; border-color: #e0a526; }
 .btn-ghost { background: transparent; color: #d8cdb4; border-color: rgba(243, 229, 195, .35); }
 .btn-ghost:hover { background: rgba(243, 229, 195, .12); color: #f3e5c3; }
+/* inside a cream poster block the ghost button flips to navy ink */
+.panel .btn-ghost { color: #1b2a3a; border-color: rgba(27, 42, 58, .45); }
+.panel .btn-ghost:hover { background: rgba(27, 42, 58, .12); color: #1b2a3a; }
 .btn-ghost.active { background: #f3e5c3; color: #1b2a3a; }
 .input { background: rgba(243, 229, 195, .1); border-color: rgba(243, 229, 195, .3); color: #f3e5c3; }
 .input::placeholder { color: #8d9aa8; }
@@ -95,13 +99,13 @@ body { background: radial-gradient(70% 60% at 62% 26%, #2b2419 0%, #15181d 68%);
 .col:nth-child(3) { border-top-color: #e0a526; }
 .col:nth-child(4) { border-top-color: #1b2a3a; }
 .panel-title { text-transform: uppercase; font-weight: 800; font-size: 19px; letter-spacing: -.035em; line-height: .95; }
-.panel-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .26em; font-size: 9px; color: #7b8089; }
+.panel-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .26em; font-size: 9px; color: #5d6169; }
 .tabs { background: #e3d7bd; }
 .tab { text-transform: uppercase; font-weight: 800; letter-spacing: .06em; font-size: 10.5px; }
 .tab.active { background: #1b2a3a; color: #f3e5c3; box-shadow: none; }
 .tab.active b { color: #e0a526; }
 
-.kpi-label { font-family: var(--font-mono); font-size: 9px; color: #7b8089; }
+.kpi-label { font-family: var(--font-mono); font-size: 9px; color: #5d6169; }
 .kpi-value { font-weight: 800; letter-spacing: -.045em; line-height: .92; }
 .kpi:nth-child(2) .kpi-value { color: #1e6f6a; }
 .kpi:nth-child(3) .kpi-value { color: #a06d0e; }
@@ -121,7 +125,7 @@ body { background: radial-gradient(70% 60% at 62% 26%, #2b2419 0%, #15181d 68%);
 .bar-label { text-transform: uppercase; font-weight: 700; letter-spacing: .04em; font-size: 11px; }
 .swatch { border-radius: 0; background: #c8512b; } .swatch-2 { background: #1e6f6a; }
 
-.table th { font-family: var(--font-mono); font-size: 9px; color: #7b8089; border-bottom: 2px solid #1b2a3a; }
+.table th { font-family: var(--font-mono); font-size: 9px; color: #5d6169; border-bottom: 2px solid #1b2a3a; }
 .table strong { text-transform: uppercase; font-weight: 800; letter-spacing: -.02em; font-size: 14px; }
 .table td { border-bottom-color: #ded1b5; }
 .table tbody tr:hover { background: rgba(224, 165, 38, .22); }

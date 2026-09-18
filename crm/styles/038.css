@@ -10,13 +10,13 @@
   --side-ink: #7a716a;
   --ink: #2a2622;
   --ink-2: #57504a;
-  --ink-3: #8c837b;
+  --ink-3: #756d66;
   --line: #ddd5c8;
   --accent: #e8846b;
-  --accent-ink: #fffdf8;
+  --accent-ink: #2a2622;
   --accent-2: #9fb096;
   --accent-soft: rgba(232, 132, 107, .14);
-  --ok: #5f7a56; --warn: #a9865a; --danger: #c4644e; --info: #5f7183;
+  --ok: #5f7a56; --warn: #8a6533; --danger: #c4644e; --info: #5f7183;
   --ok-soft: rgba(159, 176, 150, .26); --warn-soft: rgba(201, 166, 119, .26);
   --danger-soft: rgba(232, 132, 107, .2); --info-soft: rgba(95, 113, 131, .14);
   --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -65,7 +65,7 @@
 .brand-mark { border-radius: 0; background: #c9a677; color: #2a2622; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 62%);
               box-shadow: 3px 3px 0 rgba(232, 132, 107, .55); }
 .brand-name { font-family: var(--font-display); font-weight: 400; font-size: 17px; }
-.brand-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .22em; font-size: 8.5px; color: #a9865a; }
+.brand-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .22em; font-size: 8.5px; color: #8a6533; }
 .nav-label { font-family: var(--font-mono); font-size: 9px; }
 .nav-item { border-radius: 0; border-left: 4px solid #ddd5c8; padding-left: 12px; }
 .nav:first-of-type .nav-item:nth-child(1) { border-left-color: #c9a677; }
@@ -78,7 +78,7 @@
 .nav-item.active { background: #2a2622; color: #fdfbf6; border-left-color: #e8846b; font-weight: 500; }
 .nav-item.active .nav-count { color: #e8846b; }
 .side-card { border-radius: 0; background: #fdfbf6; box-shadow: 4px 4px 0 rgba(201, 166, 119, .45); }
-.avatar { border-radius: 0; background: #e8846b; color: #fffdf8; clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%); }
+.avatar { border-radius: 0; background: #e8846b; color: #2a2622; clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%); }
 
 .page-title { font-family: var(--font-display); }
 .page-sub { margin-top: 8px; }

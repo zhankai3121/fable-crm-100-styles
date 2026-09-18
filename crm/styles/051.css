@@ -85,6 +85,7 @@ body { background: linear-gradient(170deg, #cfc8bb 0%, #d9d3c7 45%, #c8c1b3 100%
 .kpi:nth-child(1) .spark-line { stroke: #f6f3ec; }
 .kpi:nth-child(3) { background-color: #f2c40f; }
 .kpi:nth-child(3) .kpi-label, .kpi:nth-child(3) .kpi-note { color: #161616; }
+.kpi:nth-child(3) .kpi-delta.down { color: #161616; }
 .kpi:nth-child(4) { background-color: #1e4d9b; }
 .kpi:nth-child(4) .kpi-value, .kpi:nth-child(4) .kpi-label, .kpi:nth-child(4) .kpi-note,
 .kpi:nth-child(4) .kpi-delta { color: #f6f3ec; }

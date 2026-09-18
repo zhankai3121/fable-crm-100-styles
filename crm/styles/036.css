@@ -10,13 +10,13 @@
   --side-ink: #6b625a;
   --ink: #2b2620;
   --ink-2: #554d45;
-  --ink-3: #8b8178;
+  --ink-3: #5f574f;
   --line: #ded4c6;
   --accent: #c4674a;
   --accent-ink: #fbf8f2;
   --accent-2: #8a9a7b;
   --accent-soft: rgba(196, 103, 74, .14);
-  --ok: #5f7a52; --warn: #b07f24; --danger: #b5402f; --info: #4c6b84;
+  --ok: #5f7a52; --warn: #8a6112; --danger: #b5402f; --info: #4c6b84;
   --ok-soft: rgba(138, 154, 123, .22); --warn-soft: rgba(210, 163, 74, .22);
   --danger-soft: rgba(196, 103, 74, .18); --info-soft: rgba(76, 107, 132, .14);
   --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -141,9 +141,10 @@
 
 .col { border-radius: 18px; background-image: var(--terrazzo); background-size: 170px 170px;
        box-shadow: inset 0 0 0 100vh rgba(246, 241, 231, .86); }
-.col:nth-child(1) .col-title { color: #c4674a; }
-.col:nth-child(2) .col-title { color: #8a9a7b; }
-.col:nth-child(3) .col-title { color: #b07f24; }
+/* chip-coloured stage titles, poured deep enough to hold over the aggregate */
+.col:nth-child(1) .col-title { color: #8c3d24; }
+.col:nth-child(2) .col-title { color: #46603c; }
+.col:nth-child(3) .col-title { color: #7a5410; }
 .col:nth-child(4) .col-title { color: #2b2620; }
 .col-title { font-size: 12px; letter-spacing: .16em; }
 .col-count { background-size: 30px 30px; }

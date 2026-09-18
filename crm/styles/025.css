@@ -97,6 +97,7 @@ body { background: #050505; }
 .panel-title { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 18px; }
 .tabs { background: #c4bfb4; border-color: rgba(23, 22, 26, .25); }
 .tab { text-transform: uppercase; letter-spacing: .06em; }
+.tab b { color: var(--ink-2); }
 .tab.active { background: #17161a; color: #ffdca2; }
 .tab.active b { color: #ffb648; }
 .chart-grid line { stroke: rgba(23, 22, 26, .16); stroke-dasharray: 2 4; }
@@ -118,7 +119,8 @@ body { background: #050505; }
 .feed-dot { border-radius: 2px; background: #17161a; box-shadow: 0 0 0 3px rgba(255, 182, 72, .35); }
 .check { border-radius: 2px; border-color: #56534c; }
 .task.done .check { background: #17161a; border-color: #17161a; color: #ffb648; }
-.col { background-color: rgba(217, 213, 204, .78); }
+.col { background-color: rgba(217, 213, 204, .86); }
+.col-sum { color: var(--ink-2); }
 .col-title { font-family: var(--font-display); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 16px; }
 .col-count { background: #17161a; color: #ffdca2; border-radius: 2px; }
 .deal-hot { border-color: #ffb648; box-shadow: var(--shadow), 0 0 0 2px rgba(255, 182, 72, .55); }

@@ -57,8 +57,8 @@ body { background: #05030a; }
 .brand-name { font-family: var(--font-mono); font-weight: 700; letter-spacing: .04em; font-size: 14px;
               background: linear-gradient(90deg, #ff2d95, #b78bff 52%, #2de2ff);
               -webkit-background-clip: text; background-clip: text; color: transparent; }
-.brand-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .22em; font-size: 8.5px; color: #4a3f66; }
-.nav-label { font-family: var(--font-mono); color: #4a3f66; }
+.brand-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .22em; font-size: 8.5px; color: #8a79b5; }
+.nav-label { font-family: var(--font-mono); color: #8a79b5; }
 .nav-item { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; }
 .nav-item:hover { background: rgba(183, 139, 255, .1); }
 .nav-item.active { background: rgba(255, 45, 149, .14); color: #ff7ac0; border-color: rgba(255, 45, 149, .45);

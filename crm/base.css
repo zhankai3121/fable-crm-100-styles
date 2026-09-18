@@ -131,6 +131,7 @@ small { display: block; font-size: .86em; color: var(--ink-3); font-weight: 400;
 .tab { padding: 4px 11px; border: 0; border-radius: calc(var(--radius-sm) - 2px); background: none; color: var(--ink-2); font-size: 12px; font-weight: 600; }
 .tab b { font-weight: 500; color: var(--ink-3); margin-left: 3px; font-family: var(--font-mono); font-size: 11px; }
 .tab.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.tab.active b, .nav-item.active .nav-count { color: inherit; }  /* counts follow the active text colour, not --ink-3 */
 
 /* dashboard */
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-bottom: var(--gap); }

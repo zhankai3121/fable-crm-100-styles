@@ -77,7 +77,7 @@
 .nav-count { color: #505050; }
 .side-card { border: 0; background: #c0c0c0; box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #fff; border-radius: 0; }
 .side-card-name { color: #1a1a1a; } .side-card-role { color: #505050; }
-.side-card .avatar { border-radius: 2px; background: linear-gradient(135deg, #ff71ce, #b967ff); color: #fff; }
+.side-card .avatar { border-radius: 2px; background: linear-gradient(135deg, #ff71ce, #b967ff); color: #12002a; }
 
 /* chrome lettering */
 .page-title { white-space: nowrap; -webkit-text-stroke: 1px rgba(255, 255, 255, .5);
@@ -91,7 +91,7 @@
              box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #404040; }
 .btn-ghost:hover { color: #000e7a; }
 .btn-ghost:active, .btn-ghost.active { box-shadow: inset -2px -2px 0 #fff, inset 2px 2px 0 #404040; }
-.btn-primary { border: 0; background: linear-gradient(100deg, #ff71ce, #b967ff); color: #fff;
+.btn-primary { border: 0; background: linear-gradient(100deg, #ff71ce, #b967ff); color: #12002a;
                box-shadow: 0 0 18px -2px rgba(255, 113, 206, .8), inset 0 1px 0 rgba(255, 255, 255, .5); }
 .input { background: #06001a; border-color: rgba(1, 205, 254, .5); color: #05ffa1; font-family: var(--font-mono); }
 .link { color: #01cdfe; text-shadow: 0 0 8px rgba(1, 205, 254, .6); }
@@ -99,7 +99,7 @@
 .panel, .kpi, .deal { backdrop-filter: blur(3px); }
 .panel-title, .col-title { font-family: var(--font-display); letter-spacing: .06em; color: #fff; }
 .tabs { background: rgba(6, 0, 26, .8); border-radius: 999px; }
-.tab.active { background: linear-gradient(100deg, #ff71ce, #b967ff); color: #fff; }
+.tab.active { background: linear-gradient(100deg, #ff71ce, #b967ff); color: #12002a; }
 
 /* LCD readouts */
 .kpi { overflow: visible; }
@@ -133,7 +133,7 @@
 
 .col { background: rgba(10, 0, 32, .6); }
 .col-title { font-size: 12px; }
-.col-count { background: linear-gradient(135deg, #ff71ce, #b967ff); color: #fff; }
+.col-count { background: linear-gradient(135deg, #ff71ce, #b967ff); color: #12002a; }
 .deal-amt { font-family: var(--font-mono); color: #05ffa1; }
 .deal-hot { border-color: #ff71ce; box-shadow: 0 0 22px -6px rgba(255, 113, 206, .8); }
 .progress { background: rgba(6, 0, 26, .9); }

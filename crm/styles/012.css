@@ -73,7 +73,7 @@ body { background:
 .nav-item.active { background: rgba(255,181,46,.14); color: #ffb52e; border-color: rgba(255,181,46,.32); }
 .nav-count { color: rgba(232,236,245,.5); }
 /* everyone gets a little planet */
-.avatar { background: radial-gradient(circle at 32% 26%, #9dbcff 0 12%, #6d95f5 44%, #142f8f 100%); color: #e8ecf5;
+.avatar { background: radial-gradient(circle at 32% 26%, #9dbcff 0 12%, #6d95f5 44%, #142f8f 100%); color: #0b1020;
           box-shadow: inset -5px -4px 9px rgba(0,0,0,.6), 0 0 12px rgba(109,149,245,.4); }
 .side-card .avatar { background: radial-gradient(circle at 32% 26%, #ffd9a0 0 12%, #e6845a 44%, #6a2810 100%); }
 

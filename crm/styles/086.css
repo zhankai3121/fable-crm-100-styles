@@ -15,9 +15,9 @@
   --line: rgba(233, 228, 216, .12);
   --accent: #9fd8c8; --accent-ink: #06100d; --accent-2: #b78a3f;
   --accent-soft: rgba(159, 216, 200, .12);
-  --ok: #9fd8c8; --warn: #e88a5a; --danger: #b8262b; --info: #a07bd0;
+  --ok: #9fd8c8; --warn: #e88a5a; --danger: #e26a60; --info: #a07bd0;
   --ok-soft: rgba(159, 216, 200, .12); --warn-soft: rgba(232, 138, 90, .14);
-  --danger-soft: rgba(184, 38, 43, .2); --info-soft: rgba(160, 123, 208, .16);
+  --danger-soft: rgba(184, 38, 43, .28); --info-soft: rgba(160, 123, 208, .16);
   --font-body: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
   --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
   --font-mono: ui-monospace, Menlo, Consolas, "Courier New", monospace;

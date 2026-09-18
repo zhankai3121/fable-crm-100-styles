@@ -17,9 +17,9 @@
   --accent-ink: #14101c;
   --accent-2: #7b61ff;
   --accent-soft: rgba(255, 122, 89, .2);
-  --ok: #80ed99; --warn: #ffd166; --danger: #f72585; --info: #4cc9f0;
+  --ok: #80ed99; --warn: #ffd166; --danger: #ff4d93; --info: #4cc9f0;
   --ok-soft: rgba(128, 237, 153, .16); --warn-soft: rgba(255, 209, 102, .16);
-  --danger-soft: rgba(247, 37, 133, .18); --info-soft: rgba(76, 201, 240, .16);
+  --danger-soft: rgba(247, 37, 133, .12); --info-soft: rgba(76, 201, 240, .16);
   --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;

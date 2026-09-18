@@ -5,21 +5,22 @@
 
 :root {
   --bg: #2a2f4a;
-  --surface: rgba(13, 15, 20, .58);
+  --surface: rgba(13, 15, 20, .86);
   --surface-2: rgba(255, 255, 255, .08);
-  --side-bg: rgba(10, 10, 16, .55);
-  --side-ink: rgba(236, 228, 220, .62);
+  --side-bg: rgba(10, 10, 16, .82);
+  --side-ink: rgba(236, 228, 220, .72);
+  --top-bg: rgba(10, 10, 16, .55);
   --ink: #ece4dc;
-  --ink-2: rgba(236, 228, 220, .74);
-  --ink-3: rgba(236, 228, 220, .48);
+  --ink-2: rgba(236, 228, 220, .8);
+  --ink-3: rgba(236, 228, 220, .64);
   --line: rgba(255, 255, 255, .1);
   --accent: #d9a466;
   --accent-ink: #0a0a10;
   --accent-2: #b26a5a;
   --accent-soft: rgba(217, 164, 102, .18);
-  --ok: #86b08f; --warn: #e3a06a; --danger: #c05a6a; --info: #9a93c4;
+  --ok: #86b08f; --warn: #e3a06a; --danger: #d9788a; --info: #9a93c4;
   --ok-soft: rgba(134, 176, 143, .15); --warn-soft: rgba(227, 160, 106, .16);
-  --danger-soft: rgba(192, 90, 106, .16); --info-soft: rgba(154, 147, 196, .16);
+  --danger-soft: rgba(217, 120, 138, .16); --info-soft: rgba(154, 147, 196, .16);
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Iowan Old Style", Georgia, "Palatino Linotype", Palatino, ui-serif, serif;
   --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -82,6 +83,9 @@ body { background: linear-gradient(#2a2f4a 0%, #5a4a6e 30%, #b26a5a 62%, #e3a06a
 .side-card { background: rgba(255, 255, 255, .06); }
 .avatar { background: rgba(217, 164, 102, .2); color: #ecc79a; }
 
+/* the top bar is its own frosted band, so the folio stays legible against the sky */
+.topbar { padding: 16px 20px; margin: 6px 0 4px; border-radius: 999px; backdrop-filter: var(--blur);
+          border: 1px solid rgba(255, 255, 255, .08); }
 .page-title { font-style: italic; text-shadow: 0 2px 18px rgba(5, 6, 12, .6); white-space: nowrap; }
 .page-sub { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; }
 
@@ -89,7 +93,7 @@ body { background: linear-gradient(#2a2f4a 0%, #5a4a6e 30%, #b26a5a 62%, #e3a06a
 .btn-primary { background: rgba(217, 164, 102, .22); color: #f0d0a8; border-color: rgba(217, 164, 102, .55); }
 .btn-primary:hover { background: rgba(217, 164, 102, .34); filter: none; }
 .btn-ghost { background: rgba(255, 255, 255, .06); backdrop-filter: var(--blur); }
-.input { background: rgba(10, 10, 16, .45); border-radius: 999px; }
+.input, .search { background: rgba(10, 10, 16, .45); border-radius: 999px; }
 .tabs { background: rgba(10, 10, 16, .4); border-radius: 999px; }
 .tab { border-radius: 999px; }
 .tab.active { background: rgba(217, 164, 102, .22); color: #f0d0a8; box-shadow: none; }
@@ -129,7 +133,7 @@ body { background: linear-gradient(#2a2f4a 0%, #5a4a6e 30%, #b26a5a 62%, #e3a06a
 .check { border-radius: 50%; border-color: rgba(236, 228, 220, .4); }
 .task.done .check { background: #d9a466; border-color: #d9a466; }
 
-.col { background: rgba(10, 10, 16, .4); backdrop-filter: var(--blur); }
+.col { background: rgba(10, 10, 16, .72); backdrop-filter: var(--blur); }
 .col-title { font-family: var(--font-mono); font-weight: 500; letter-spacing: .18em; font-size: 11px; }
 .deal-name { font-family: var(--font-display); font-weight: 400; font-size: 15.5px; }
 .deal-co { font-style: italic; }

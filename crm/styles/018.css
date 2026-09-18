@@ -87,6 +87,7 @@ body { background: #17161a; }
 .btn-ghost { background: transparent; color: #f2ecdd; border-color: #f2ecdd; }
 .input { background: #f2ecdd; border-color: #f2ecdd; color: #17161a; }
 .input::placeholder { color: #7a7468; }
+.search { background: #f2ecdd; }
 .search-ico { color: #17161a; z-index: 1; }
 .link { color: #d8342b; text-transform: uppercase; letter-spacing: .08em; }
 .tabs { background: #f2ecdd; border-color: #f2ecdd; padding: 0; gap: 0; }
@@ -145,6 +146,7 @@ body { background: #17161a; }
 .col-sum { color: #f2c233; }
 .deal-name { text-transform: uppercase; font-weight: 800; font-size: 15px; letter-spacing: -.02em; }
 .deal-hot { background-color: #f2c233; border-color: #d8342b; }
+.deal-hot .deal-co { color: #3c3a3e; }
 .progress { height: 8px; border: 2px solid #17161a; background: #e4dcc7; }
 .progress > i { background: #d8342b; }
 .pager { border-top-width: 3px; text-transform: uppercase; letter-spacing: .1em; }

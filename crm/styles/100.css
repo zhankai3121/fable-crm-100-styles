@@ -10,10 +10,10 @@
   --side-bg: rgba(255, 250, 242, .66);
   --side-ink: #6a523c;
   --top-bg: transparent;
-  --ink: #3b2a1b; --ink-2: #6a523c; --ink-3: #8a7259;
+  --ink: #3b2a1b; --ink-2: #6a523c; --ink-3: #6f5946;
   --line: rgba(91, 58, 34, .18);
   --accent: #b7804a; --accent-ink: #fffaf2; --accent-2: #8a5a33; --accent-soft: rgba(183, 128, 74, .16);
-  --ok: #6c7a3a; --warn: #b07a22; --danger: #a3502f; --info: #5b3a22;
+  --ok: #6c7a3a; --warn: #8a5f12; --danger: #a3502f; --info: #5b3a22;
   --ok-soft: rgba(108, 122, 58, .14); --warn-soft: rgba(240, 201, 138, .4);
   --danger-soft: rgba(163, 80, 47, .14); --info-soft: rgba(91, 58, 34, .1);
   --font-body: "Helvetica Neue", "Avenir Next", "Segoe UI", system-ui, sans-serif;
@@ -65,7 +65,7 @@ body { background: linear-gradient(170deg, #f2e4cf 0%, #e3caa8 46%, #c9a27a 100%
   font-variant: all-small-caps; text-transform: none; letter-spacing: .14em; font-weight: 500; }
 
 .sidebar { border-right: 1px solid rgba(91, 58, 34, .14); backdrop-filter: var(--blur); }
-.brand-mark { border-radius: 14px; background: linear-gradient(145deg, #f0c98a, #b7804a 60%, #8a5a33); color: #fffaf2;
+.brand-mark { border-radius: 14px; background: linear-gradient(145deg, #b7804a, #8a5a33 60%, #5b3a22); color: #fffaf2;
               font-weight: 300; font-size: 17px; box-shadow: 0 6px 14px -8px rgba(91, 58, 34, .8); }
 .brand-name { font-weight: 300; letter-spacing: .02em; font-size: 16px; }
 .brand-sub { font-variant: all-small-caps; letter-spacing: .18em; font-size: 12px; }
@@ -79,7 +79,7 @@ body { background: linear-gradient(170deg, #f2e4cf 0%, #e3caa8 46%, #c9a27a 100%
 .sidebar nav:nth-of-type(2) .nav-item:nth-child(3)::before { background: #f0c98a; }
 .nav-item.active { background: rgba(183, 128, 74, .14); color: #8a5a33; font-weight: 400; }
 .side-card { border-radius: 14px; background: rgba(255, 250, 242, .5); }
-.avatar { background: linear-gradient(145deg, #f0c98a, #b7804a); color: #fffaf2; }
+.avatar { background: linear-gradient(145deg, #a8733f, #8a5a33); color: #fffaf2; }
 
 .page-title { background: linear-gradient(100deg, #5b3a22 0%, #8a5a33 42%, #f0c98a 100%);
               -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -128,7 +128,8 @@ body { background: linear-gradient(170deg, #f2e4cf 0%, #e3caa8 46%, #c9a27a 100%
 .bar-accent { background: linear-gradient(90deg, #8a5a33, #f0c98a); }
 .bar-val { color: #6a523c; }
 
-.table th { color: #8a7259; }
+.table th { color: #6f5946; }
+.link, .btn-ghost.active { color: #8a5a33; }
 .table td { border-bottom-color: rgba(91, 58, 34, .1); }
 .table tbody tr:hover { background: rgba(255, 250, 242, .5); }
 .table strong { font-weight: 500; }
@@ -136,7 +137,7 @@ body { background: linear-gradient(170deg, #f2e4cf 0%, #e3caa8 46%, #c9a27a 100%
 
 .feed-dot { background: #b7804a; box-shadow: 0 0 0 3px rgba(183, 128, 74, .22); }
 .feed-item::before { background: rgba(91, 58, 34, .16); }
-.check { border-radius: 50%; border-width: 1px; border-color: #8a7259; }
+.check { border-radius: 50%; border-width: 1px; border-color: #6f5946; }
 .task.done .check { background: #b7804a; border-color: #b7804a; }
 .task { border-radius: 999px; padding-left: 12px; }
 

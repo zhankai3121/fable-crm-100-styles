@@ -244,6 +244,9 @@
   }
   select.addEventListener("change", function () { location.href = "?s=" + select.value + location.hash; });
   if (/[?&]embed=1/.test(location.search)) document.querySelector(".stylebar").style.display = "none";
+  if (/[?&]audit=1/.test(location.search)) {  // local contrast audit (audit.js is not shipped)
+    setTimeout(function () { var a = document.createElement("script"); a.src = "audit.js"; document.body.appendChild(a); }, 800);
+  }
 })();
 </script>
 </body>

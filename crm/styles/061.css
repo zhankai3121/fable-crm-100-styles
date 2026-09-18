@@ -11,13 +11,13 @@
   --side-ink: #e2c9a6;
   --ink: #2b2419;
   --ink-2: #5a5148;
-  --ink-3: #8a7c68;
+  --ink-3: #685b4a;
   --line: rgba(74, 36, 16, .28);
   --accent: #1f3a6e;
   --accent-ink: #f4ead6;
   --accent-2: #a8703a;
   --accent-soft: rgba(31, 58, 110, .12);
-  --ok: #3f6b3a; --warn: #9a6a1e; --danger: #a8382a; --info: #1f3a6e;
+  --ok: #3f6b3a; --warn: #7d540f; --danger: #a8382a; --info: #1f3a6e;
   --ok-soft: rgba(63, 107, 58, .14); --warn-soft: rgba(154, 106, 30, .16);
   --danger-soft: rgba(168, 56, 42, .13); --info-soft: rgba(31, 58, 110, .12);
   --font-body: Georgia, "Iowan Old Style", Palatino, "Times New Roman", serif;
@@ -75,7 +75,7 @@ body { background: radial-gradient(85% 70% at 50% -10%, #3a2c1e 0%, #2a2118 45%,
 .main { background:
     linear-gradient(90deg, transparent 0 20px, rgba(178, 62, 48, .55) 20px 21px, transparent 21px),
     repeating-linear-gradient(180deg, transparent 0 27px, rgba(120, 155, 200, .5) 27px 28px),
-    linear-gradient(160deg, #f6eeda 0%, #f1e6cd 55%, #eadfc6 100%);
+    linear-gradient(160deg, #f6eeda 0%, #f1e6cd 55%, #eadfc6 100%) #f1e6cd;
   box-shadow: inset 14px 0 26px -18px rgba(60, 34, 14, .8); padding: 0 26px 40px 30px; }
 
 .topbar { border-bottom: 1px solid rgba(178, 62, 48, .3); margin-bottom: 18px; }
@@ -83,7 +83,7 @@ body { background: radial-gradient(85% 70% at 50% -10%, #3a2c1e 0%, #2a2118 45%,
               color: #1f3a6e; transform: rotate(-.8deg); transform-origin: left bottom; white-space: nowrap;
               text-decoration: underline; text-decoration-style: wavy; text-decoration-thickness: 1px;
               text-underline-offset: 8px; text-decoration-color: rgba(31, 58, 110, .35); }
-.page-sub { font-style: italic; color: #5a5148; letter-spacing: .02em; font-size: 12px; text-transform: none; }
+.page-sub { font-style: italic; color: #4c433a; letter-spacing: .02em; font-size: 12px; text-transform: none; }
 .page-sub::before { content: "— "; }
 .input { border-radius: 2px; background: rgba(255, 252, 244, .8); border-color: rgba(74, 36, 16, .3);
          font-family: var(--font-body); }
@@ -103,7 +103,7 @@ body { background: radial-gradient(85% 70% at 50% -10%, #3a2c1e 0%, #2a2118 45%,
 .panel-title { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: .18em;
                font-size: 11.5px; color: #4a2410;
                text-shadow: 1px 1px 0 rgba(255, 255, 255, .7), -1px -1px 0 rgba(74, 36, 16, .18); }
-.panel-sub { font-style: italic; color: #8a7c68; }
+.panel-sub { font-style: italic; color: #685b4a; }
 .tabs { border-radius: 3px; background: rgba(234, 223, 198, .8); border-color: rgba(74, 36, 16, .28); }
 .tab { border-radius: 2px; font-style: italic; }
 .tab.active { background: #4a2410; color: #f4ead6; box-shadow: none; }
@@ -117,7 +117,7 @@ body { background: radial-gradient(85% 70% at 50% -10%, #3a2c1e 0%, #2a2118 45%,
 .kpi::before { content: ""; position: absolute; left: -16px; top: 12px; width: 74px; height: 19px;
                background: rgba(238, 214, 138, .5); border-left: 1px solid rgba(255, 255, 255, .5);
                border-right: 1px solid rgba(160, 130, 60, .3); transform: rotate(-34deg); }
-.kpi-label { color: #8a7c68; font-size: 9px; }
+.kpi-label { color: #685b4a; font-size: 9px; }
 .kpi-value { font-family: "Segoe Script", "Bradley Hand", "Brush Script MT", "Snell Roundhand", cursive;
              color: #1f3a6e; font-weight: 400; letter-spacing: 0; }
 .kpi-foot { font-style: italic; }
@@ -136,7 +136,7 @@ body { background: radial-gradient(85% 70% at 50% -10%, #3a2c1e 0%, #2a2118 45%,
 .bar-accent { background: linear-gradient(180deg, #b8703c, #7a4423); }
 .bar-label { font-style: italic; }
 
-.table th { color: #8a7c68; font-size: 9px; }
+.table th { color: #685b4a; font-size: 9px; }
 .table td { border-bottom-color: rgba(120, 155, 200, .4); }
 .table tbody tr:hover { background: rgba(238, 214, 138, .24); }
 .table strong { font-family: "Segoe Script", "Bradley Hand", "Brush Script MT", cursive; font-weight: 400;
@@ -146,7 +146,7 @@ body { background: radial-gradient(85% 70% at 50% -10%, #3a2c1e 0%, #2a2118 45%,
 .feed-item::before { background: rgba(74, 36, 16, .2); }
 .feed-item strong { font-family: "Segoe Script", "Bradley Hand", "Brush Script MT", cursive; font-weight: 400; font-size: 15px; color: #1f3a6e; }
 .feed-item time { font-family: var(--font-mono); font-size: 10.5px; }
-.check { border-radius: 2px; border-color: #8a7c68; }
+.check { border-radius: 2px; border-color: #685b4a; }
 .task.done .check { background: #1f3a6e; border-color: #1f3a6e; }
 .task-text { font-style: italic; }
 

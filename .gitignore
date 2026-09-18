@@ -9,3 +9,6 @@ crm/thumbs/.profile-*/
 crm/thumbs/*.png
 crm/thumbs/*-pipeline.jpg
 crm/thumbs/*-customers.jpg
+crm/audit.js
+audit_contrast.py
+audit_report.json

@@ -12,13 +12,13 @@
   --top-bg: transparent;
   --ink: #3b2a14;
   --ink-2: #6b5334;
-  --ink-3: #9a8259;
+  --ink-3: #6f5327;
   --line: rgba(255, 255, 255, .72);
-  --accent: #e07a1f;
+  --accent: #a8500c;
   --accent-ink: #fff8ec;
   --accent-2: #f6b352;
   --accent-soft: rgba(224, 122, 31, .16);
-  --ok: #2f7d4f; --warn: #b8770e; --danger: #b23a2a; --info: #2b6aa8;
+  --ok: #2f7d4f; --warn: #8a5a05; --danger: #b23a2a; --info: #2b6aa8;
   --ok-soft: rgba(47, 125, 79, .16); --warn-soft: rgba(246, 179, 82, .3);
   --danger-soft: rgba(178, 58, 42, .14); --info-soft: rgba(43, 106, 168, .14);
   --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -59,7 +59,7 @@ body { background: linear-gradient(170deg, #fbe9c8 0%, #f4c98a 52%, #e8a35c 100%
 
 .sidebar { border-right: 0; box-shadow: 1px 0 0 rgba(255, 255, 255, .6); }
 .brand-mark { border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffe2a8 0 30%, #e07a1f 100%);
-              font-family: var(--font-display); box-shadow: 0 6px 16px -6px rgba(224, 122, 31, .8); }
+              color: #4a2a08; font-family: var(--font-display); box-shadow: 0 6px 16px -6px rgba(224, 122, 31, .8); }
 .brand-name { font-family: var(--font-display); font-size: 17px; }
 .nav-item, .btn, .input, .tabs, .tab { border-radius: 999px; }
 .nav-item.active { background: rgba(255, 255, 255, .85); color: var(--accent); box-shadow: 0 6px 14px -8px rgba(224, 122, 31, .7); }

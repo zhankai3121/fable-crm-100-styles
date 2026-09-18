@@ -16,7 +16,7 @@
   --accent-ink: #f8f5ed;
   --accent-2: #3e6e4a;
   --accent-soft: rgba(181, 72, 43, .12);
-  --ok: #3e6e4a; --warn: #a8791f; --danger: #b5482b; --info: #46688a;
+  --ok: #3e6e4a; --warn: #8a5f0c; --danger: #b5482b; --info: #46688a;
   --ok-soft: rgba(62, 110, 74, .14); --warn-soft: rgba(168, 121, 31, .16);
   --danger-soft: rgba(181, 72, 43, .14); --info-soft: rgba(70, 104, 138, .14);
   --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;

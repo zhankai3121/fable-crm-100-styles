@@ -74,6 +74,7 @@ body { background: #1a1030; }
                box-shadow: 0 14px 34px -14px rgba(123,77,255,.9); }
 .btn-primary:hover { transform: translateY(-1px); filter: saturate(1.15); }
 .btn-ghost { background: rgba(255,255,255,.08); }
+.btn-ghost.active { color: #c9b8ff; }
 .link { color: #ffd9a8; }
 .tab.active { background: rgba(255,255,255,.2); }
 .input { background: rgba(255,255,255,.08); padding-left: 34px; }

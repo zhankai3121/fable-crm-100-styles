@@ -59,8 +59,8 @@ body { background: radial-gradient(130% 95% at 50% 36%, #241911 0%, #16100B 52%,
 /* a bloom sprite: body, specular highlight, five petals */
 .brand-mark { border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff 0 9%, #E7B95A 26%, #7FB069 70%);
               color: #0C0805; font-weight: 700; box-shadow: 0 0 18px rgba(127, 176, 105, .6); }
-.avatar { border-radius: 50%; background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .8) 0 8%, rgba(127, 176, 105, .45) 60%);
-          color: #F4EBDA; }
+.avatar { border-radius: 50%; background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .9) 0 8%, rgba(127, 176, 105, .85) 60%);
+          color: #0C0805; }
 .topbar-titles::before { content: "Plate XIV · Cellular Horticulture"; display: block; margin-bottom: 5px;
   font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .26em; text-transform: uppercase; color: #E7B95A; }
 .page-title { font-style: italic; }

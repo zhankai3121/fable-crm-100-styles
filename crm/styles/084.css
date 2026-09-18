@@ -11,11 +11,11 @@
   --side-ink: #55507e;
   --ink: #2f2b52;
   --ink-2: #55507e;
-  --ink-3: #9a95b8;
+  --ink-3: #6f6a90;
   --line: rgba(185, 179, 209, .55);
   --accent: #e2698c; --accent-ink: #ffffff; --accent-2: #b9b3d1;
   --accent-soft: rgba(247, 200, 212, .45);
-  --ok: #5d7f5e; --warn: #b1842c; --danger: #c2405f; --info: #5f5a99;
+  --ok: #5d7f5e; --warn: #8a6420; --danger: #c2405f; --info: #5f5a99;
   --ok-soft: rgba(93, 127, 94, .14); --warn-soft: rgba(233, 194, 122, .3);
   --danger-soft: rgba(226, 105, 140, .16); --info-soft: rgba(185, 179, 209, .34);
   --font-body: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
@@ -75,7 +75,7 @@ body { background: linear-gradient(180deg, #cfe3f5 0%, #f3dfe8 44%, #fbeee6 74%,
 @keyframes petal-fall { to { background-position: 3% 52%, -2% 52%, 4% 52%, -3% 52%, 2% 52%, -4% 52%, 3% 52%, -2% 52%; } }
 
 .sidebar { border-right: 1px solid rgba(185, 179, 209, .5); }
-.brand-mark { border-radius: 50% 0 50% 50%; background: radial-gradient(circle at 34% 30%, #fff3f6, #f7c8d4 45%, #e2698c); color: #fff;
+.brand-mark { border-radius: 50% 0 50% 50%; background: radial-gradient(circle at 34% 30%, #fff3f6, #f7c8d4 45%, #e2698c); color: #2f2b52;
               font-weight: 600; font-style: italic; box-shadow: 0 6px 16px -8px rgba(226, 105, 140, .9); }
 .brand-name { font-weight: 500; letter-spacing: .02em; }
 .brand-sub { font-style: italic; }
@@ -83,7 +83,8 @@ body { background: linear-gradient(180deg, #cfe3f5 0%, #f3dfe8 44%, #fbeee6 74%,
 .nav-item { border-radius: 999px; }
 .nav-item.active { background: linear-gradient(90deg, rgba(247, 200, 212, .8), rgba(247, 200, 212, .12)); color: #b03d63;
                    font-weight: 500; border-color: rgba(226, 105, 140, .3); }
-.nav-item.active .nav-ico { color: #e2698c; }
+.nav-item.active .nav-ico { color: #a4416a; }
+.btn-ghost.active { color: #a4416a; }
 .side-card { border-radius: 16px; background: rgba(255, 255, 255, .7); }
 .avatar { background: rgba(247, 200, 212, .55); color: #a4416a; font-weight: 500; }
 
@@ -92,7 +93,7 @@ body { background: linear-gradient(180deg, #cfe3f5 0%, #f3dfe8 44%, #fbeee6 74%,
 .page-sub { font-style: italic; letter-spacing: .02em; }
 
 .btn { border-radius: 999px; font-weight: 500; }
-.btn-primary { background: linear-gradient(135deg, #f1b3c4, #e2698c); border-color: transparent;
+.btn-primary { background: linear-gradient(135deg, #d0567d, #b03d63); border-color: transparent;
                box-shadow: 0 10px 22px -12px rgba(226, 105, 140, .9); }
 .btn-ghost { background: rgba(255, 255, 255, .7); }
 .input, .tabs { border-radius: 999px; background: rgba(255, 255, 255, .65); }

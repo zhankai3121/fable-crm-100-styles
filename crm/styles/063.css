@@ -12,7 +12,7 @@
   --top-bg: transparent;
   --ink: #1f0f24;
   --ink-2: #5b4763;
-  --ink-3: #7d6784;
+  --ink-3: #6b5572;
   --line: #d8c9d9;
   --accent: #ff3fa4;
   --accent-ink: #14060f;
@@ -56,10 +56,11 @@ body { background: linear-gradient(160deg, #120616 0%, #1d0b22 52%, #2f1038 100%
 @keyframes motes { to { transform: translateY(-240px); } }
 
 /* the sidebar is the tear-off stub: punched perforation down its right edge */
-.sidebar { border-right: 0; box-shadow: 14px 0 34px -24px rgba(0,0,0,.9);
-           background:
-             repeating-radial-gradient(circle at right 0 top 9px, #2f1038 0 3px, transparent 3.5px 9px) right/8px 18px repeat-y,
-             linear-gradient(105deg, #fbf7fa, #f3eef2 55%, #dcd2dc); }
+.sidebar { border-right: 0; box-shadow: 14px 0 34px -24px rgba(0,0,0,.9); position: relative;
+           background: linear-gradient(105deg, #fbf7fa, #f3eef2 55%, #dcd2dc); }
+/* punched perforation down the stub's right edge */
+.sidebar::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 8px; pointer-events: none;
+           background: repeating-radial-gradient(circle at right 0 top 9px, #2f1038 0 3px, transparent 3.5px 9px) right/8px 18px repeat-y; }
 .brand-mark { border-radius: 4px; background: #1f0f24; color: #fbf7fa; font-size: 19px; }
 .brand-name { font-family: var(--font-display); font-size: 21px; text-transform: uppercase; letter-spacing: .01em; transform: scaleX(.9); transform-origin: left; }
 .brand-sub { text-transform: uppercase; letter-spacing: .26em; font-size: 9px; color: var(--ink-3); }
@@ -75,12 +76,13 @@ body { background: linear-gradient(160deg, #120616 0%, #1d0b22 52%, #2f1038 100%
               text-shadow: -1px -1px 0 rgba(47,16,56,.9), 1px 1px 0 rgba(255,255,255,.35), 0 0 34px rgba(255,63,164,.45); }
 .page-sub { color: rgba(239,230,238,.6); text-transform: uppercase; letter-spacing: .22em; font-size: 10.5px; margin-top: 8px; }
 .topbar { padding-bottom: 22px; }
+.search { background: rgba(251,247,250,.92); border-radius: var(--radius-sm); }
 .input { background: rgba(251,247,250,.92); border-color: #b9a7bb; }
 .btn { text-transform: uppercase; letter-spacing: .14em; font-size: 11px; border-radius: 999px; padding: 10px 18px; }
 .btn-primary { background: #ff3fa4; border-color: #ff3fa4; color: #fff; box-shadow: 0 10px 24px -12px rgba(255,63,164,.95); }
 .btn-ghost { background: rgba(251,247,250,.9); border-color: #b9a7bb; }
 .btn-ghost.active { background: #1f0f24; color: #ffd6ec; }
-.link { text-transform: uppercase; letter-spacing: .12em; font-size: 11px; }
+.link { text-transform: uppercase; letter-spacing: .12em; font-size: 11px; color: #d4157d; }
 
 /* every card is ticket stock: fibre texture, sheen, foil band, perforated top */
 .panel, .kpi, .deal, .col {

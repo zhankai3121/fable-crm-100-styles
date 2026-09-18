@@ -58,8 +58,8 @@ body { background: linear-gradient(180deg, #3a2114 0%, #2c1810 35%, #26140b 70%,
               box-shadow: inset 0 1px 0 rgba(241, 217, 138, .4); }
 .brand-name { color: #2f2008; text-transform: uppercase; letter-spacing: .18em; font-size: 12px; font-weight: 400;
               text-shadow: 0 1px 0 rgba(255, 244, 205, .55); }
-.brand-sub { color: #5a4212; font-style: italic; }
-.nav-label { color: #5a4212; font-size: 9px; text-shadow: 0 1px 0 rgba(255, 244, 205, .45); }
+.brand-sub { color: #3b2a08; font-style: italic; }
+.nav-label { color: #3b2a08; font-size: 9px; text-shadow: 0 1px 0 rgba(255, 244, 205, .45); }
 /* nav items are engraved pale-brass sub-plates */
 .nav-item { border-radius: 3px; color: #2f2008; letter-spacing: .04em;
             background: linear-gradient(180deg, #d8c48a, #c2ab68); border: 1px solid #6e5216;

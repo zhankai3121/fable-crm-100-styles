@@ -89,6 +89,7 @@ body { background: linear-gradient(180deg, #3a3531 0%, #2b2724 46%, #1d1a18 100%
 .kpi:nth-child(4) { background-color: rgba(75, 42, 122, .78); }
 .kpi-value { color: #f6efd8; font-weight: 400; letter-spacing: -.01em; }
 .kpi-label, .kpi-note { color: rgba(241, 240, 232, .68); }
+.kpi-delta.down { color: #ffa693; }   /* the deep jewel panes need a paler ruby than --danger */
 .spark-line { stroke: #e8d6a2; stroke-width: 2.5; }
 
 .panel-title { font-size: 16px; letter-spacing: .1em; text-transform: uppercase; color: #d7b36a; }

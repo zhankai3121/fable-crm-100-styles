@@ -12,7 +12,7 @@
   --ink: #000000; --ink-2: #000000; --ink-3: #6b6b6b;
   --line: #000000;
   --accent: #000000; --accent-ink: #ffffff; --accent-2: #6b6b6b; --accent-soft: #e6e6e6;
-  --ok: #00b37a; --warn: #000000; --danger: #ff3b00; --info: #0033ff;
+  --ok: #008559; --warn: #000000; --danger: #ff3b00; --info: #0033ff;
   --ok-soft: #e6e6e6; --warn-soft: #ffe600; --danger-soft: #ffffff; --info-soft: #ffffff;
   --font-body: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
   --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -112,7 +112,7 @@ body { background: transparent; font-variant-numeric: tabular-nums; }
 .tag { border: 1px solid #000; text-transform: uppercase; letter-spacing: .1em; font-size: 9.5px; padding: 1px 7px; }
 .tag-danger { background: #ff3b00; color: #fff; }
 .tag-warn { background: #ffe600; color: #000; }
-.tag-ok { background: #00b37a; color: #fff; }
+.tag-ok { background: #008559; color: #fff; }
 .tag-info { background: #0033ff; color: #fff; }
 
 .feed-item::before { background: #000; }
