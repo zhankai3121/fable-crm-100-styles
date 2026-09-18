@@ -1,0 +1,139 @@
+/* 014 · Nocturne for the Sea — Scroll-Driven Kinetic Poem
+   Warm black night, bone-white serif, one accent of deep sea teal. A fading moon hangs top-right,
+   a blurred teal tide swells along the bottom, film grain over everything, roman numerals on the KPIs. */
+
+:root {
+  --bg: #0e0c0b;
+  --surface: rgba(236, 230, 217, .045);
+  --surface-2: rgba(236, 230, 217, .07);
+  --side-bg: rgba(14, 12, 11, .55);
+  --side-ink: rgba(236, 230, 217, .52);
+  --ink: #ece6d9;
+  --ink-2: rgba(236, 230, 217, .66);
+  --ink-3: rgba(236, 230, 217, .42);
+  --line: rgba(236, 230, 217, .13);
+  --accent: #2aa3ab;
+  --accent-ink: #0e0c0b;
+  --accent-2: #146c73;
+  --accent-soft: rgba(42, 163, 171, .16);
+  --ok: #2aa3ab; --warn: #d8b26a; --danger: #cc6a58; --info: #7fb6c9;
+  --ok-soft: rgba(42, 163, 171, .14); --warn-soft: rgba(216, 178, 106, .14);
+  --danger-soft: rgba(204, 106, 88, .14); --info-soft: rgba(127, 182, 201, .14);
+  --font-body: Georgia, "Iowan Old Style", Palatino, "Book Antiqua", ui-serif, serif;
+  --font-display: Georgia, "Iowan Old Style", Palatino, "Book Antiqua", ui-serif, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 14px;
+  --title-size: 44px; --title-weight: 400; --title-tracking: .01em;
+  --label-tracking: .26em;
+  --kpi-size: 40px;
+  --radius: 4px; --radius-sm: 3px; --radius-pill: 999px;
+  --shadow: none;
+  --shadow-hover: 0 24px 50px -30px rgba(0, 0, 0, .9);
+  --blur: blur(7px);
+  --pad: 20px;
+  --chart-stroke: 1.6;
+}
+
+body { background: #0e0c0b; }
+
+/* the moon, risen top-right, with two crater shadows and a double bone glow */
+.fx-a { width: 190px; height: 190px; right: 4vw; top: 14vh; border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #f7f1e1 0 38%, #d8d0bd 62%, #8f8877 100%);
+  box-shadow: 0 0 70px rgba(247, 241, 225, .16), 0 0 180px rgba(247, 241, 225, .1);
+  opacity: .5; }
+.fx-a::before, .fx-a::after { content: ""; position: absolute; border-radius: 50%; background: rgba(90, 84, 70, .3); }
+.fx-a::before { width: 34px; height: 34px; left: 28%; top: 52%; }
+.fx-a::after { width: 20px; height: 20px; left: 62%; top: 26%; }
+/* the water: a blurred teal glow along the bottom that swells on an 11s loop */
+.fx-b { left: -10vw; right: -10vw; bottom: -22vh; height: 62vh; filter: blur(60px); opacity: .55;
+  background: radial-gradient(60% 100% at 50% 100%, #2aa3ab 0%, #146c73 42%, transparent 76%);
+  animation: tide 11s ease-in-out infinite alternate; }
+@keyframes tide { from { transform: translateY(6vh) scaleY(.88); opacity: .4; }
+                  to { transform: translateY(0) scaleY(1.08); opacity: .62; } }
+.fx-c { inset: 0; opacity: .5; background:
+  radial-gradient(70% 50% at 18% 96%, rgba(20, 108, 115, .5), transparent 70%),
+  radial-gradient(40% 40% at 88% 88%, rgba(20, 108, 115, .35), transparent 72%); filter: blur(30px); }
+/* film grain */
+.fx-over { mix-blend-mode: overlay; opacity: .06;
+  background-image: repeating-radial-gradient(circle at 0 0, #fff 0 1px, transparent 1px 3px),
+                    repeating-radial-gradient(circle at 2px 3px, #000 0 1px, transparent 1px 4px); }
+/* the progress rail at the right edge */
+.fx-over::after { content: ""; position: absolute; right: 8px; top: 22%; bottom: 22%; width: 1px;
+  background: linear-gradient(180deg, #2aa3ab 0 38%, rgba(236,230,217,.18) 38%); box-shadow: 0 0 8px rgba(42,163,171,.8); }
+
+.sidebar { border-right-color: rgba(236, 230, 217, .1); backdrop-filter: blur(4px); }
+.brand-mark { border-radius: 50%; background: radial-gradient(circle at 36% 32%, #f7f1e1, #8f8877);
+  color: #0e0c0b; font-weight: 400; font-size: 17px; box-shadow: 0 0 18px rgba(247, 241, 225, .35); }
+.brand-name { font-weight: 400; font-size: 17px; }
+.brand-sub, .nav-label { font-family: ui-sans-serif, system-ui, "Helvetica Neue", sans-serif;
+  text-transform: uppercase; letter-spacing: .3em; font-size: 9.5px; }
+.nav-item { letter-spacing: .04em; }
+.nav-item.active { background: transparent; color: #2aa3ab; box-shadow: inset 0 -1px 0 rgba(42, 163, 171, .5); letter-spacing: .12em; }
+.side-card { background: rgba(236, 230, 217, .04); }
+.avatar { color: #2aa3ab; font-family: var(--font-body); font-weight: 400; }
+
+/* the title fills like liquid: teal rises through the glyphs */
+.page-title { background: linear-gradient(180deg, #ece6d9 0 44%, #2aa3ab 78%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; }
+.page-sub { font-style: italic; letter-spacing: .04em; }
+.topbar { border-bottom: 1px solid rgba(236, 230, 217, .1); margin-bottom: 20px; }
+
+.btn { border-radius: 999px; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11.5px;
+  text-transform: uppercase; letter-spacing: .22em; padding: 9px 18px; font-weight: 500; }
+.btn-primary { background: transparent; color: #2aa3ab; border-color: rgba(42, 163, 171, .6); }
+.btn-primary:hover { filter: none; background: rgba(42, 163, 171, .14); box-shadow: 0 0 22px -6px rgba(42, 163, 171, .7); }
+.btn-ghost { background: transparent; }
+.input { background: rgba(236, 230, 217, .05); border-radius: 999px; font-style: italic; }
+.link { color: #2aa3ab; letter-spacing: .06em; }
+.tabs { background: transparent; border-color: rgba(236, 230, 217, .12); border-radius: 999px; }
+.tab { border-radius: 999px; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 10.5px;
+  text-transform: uppercase; letter-spacing: .18em; }
+.tab.active { background: rgba(42, 163, 171, .18); color: #2aa3ab; box-shadow: none; }
+
+.panel, .kpi, .deal { backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+.panel-title { font-weight: 400; font-size: 19px; letter-spacing: .01em; }
+.panel-sub { font-style: italic; }
+/* a small teal roman numeral above each KPI, as above each stanza */
+.kpi-label { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 10px; }
+.kpi-label::before { display: block; margin-bottom: 6px; color: #2aa3ab; font-family: var(--font-display);
+  font-size: 13px; letter-spacing: .1em; }
+.kpi:nth-child(1) .kpi-label::before { content: "I"; }
+.kpi:nth-child(2) .kpi-label::before { content: "II"; }
+.kpi:nth-child(3) .kpi-label::before { content: "III"; }
+.kpi:nth-child(4) .kpi-label::before { content: "IV"; }
+.kpi-value { font-weight: 400; letter-spacing: -.01em; }
+.kpi:hover { transform: translateY(-1px); }
+
+.chart-grid line { stroke: rgba(236, 230, 217, .08); }
+.chart-area { fill: rgba(42, 163, 171, .13); }
+.chart-line { stroke: #2aa3ab; filter: drop-shadow(0 0 7px rgba(42, 163, 171, .7)); }
+.chart-line-2 { stroke: rgba(236, 230, 217, .3); stroke-dasharray: 2 6; }
+.chart-dot { fill: #0e0c0b; stroke: #2aa3ab; r: 4; filter: drop-shadow(0 0 8px #2aa3ab); }
+.spark-line { stroke: rgba(236, 230, 217, .45); stroke-width: 1.4; }
+.kpi:hover .spark-line { stroke: #2aa3ab; }
+.bar-track { height: 3px; background: rgba(236, 230, 217, .1); }
+.bar { background: rgba(236, 230, 217, .3); }
+.bar-accent { background: #2aa3ab; box-shadow: 0 0 12px rgba(42, 163, 171, .8); }
+.bar-label, .bar-val { font-style: italic; }
+.bar-val { font-style: normal; }
+
+.table th { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 9.5px; }
+.table strong { font-weight: 400; font-size: 15px; }
+.table tbody tr:hover { background: rgba(42, 163, 171, .07); }
+.tag { text-transform: lowercase; font-style: italic; font-weight: 400; font-size: 12px; background: transparent;
+  border-color: currentColor; padding: 1px 10px; }
+.feed-dot { background: #2aa3ab; box-shadow: 0 0 0 3px rgba(42, 163, 171, .12), 0 0 12px #2aa3ab; }
+.feed-item time { font-style: italic; }
+.check { border-radius: 50%; }
+.task.done .check { background: #2aa3ab; border-color: #2aa3ab; }
+
+.col { background: rgba(236, 230, 217, .028); }
+.col-title { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 10.5px; }
+.deal-name { font-weight: 400; font-size: 16px; }
+.deal-co { font-style: italic; }
+.deal-hot { border-color: rgba(42, 163, 171, .55); box-shadow: 0 0 30px -12px rgba(42, 163, 171, .8); }
+.progress { height: 2px; background: rgba(236, 230, 217, .12); }
+.progress > i { background: #2aa3ab; }
+.stylebar { backdrop-filter: blur(8px); }
+
+@media (prefers-reduced-motion: reduce) { .fx-b { animation: none; } }

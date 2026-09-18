@@ -1,0 +1,142 @@
+/* 031 · Ines Varga — Monochrome Art Director Portfolio
+   Rigorously three values: ink #0a0a0a, paper #f5f4f1, one warm grey #a39e94. Panels are not
+   boxes but hairline-ruled blocks of whitespace, the title misregisters like a bad impression,
+   table rows wipe to solid ink on hover, and ghost CSS artworks drift behind the page. */
+
+:root {
+  --bg: #f5f4f1;
+  --surface: transparent;
+  --surface-2: rgba(163, 158, 148, .16);
+  --side-bg: transparent;
+  --side-ink: #0a0a0a;
+  --ink: #0a0a0a;
+  --ink-2: #2e2c29;
+  --ink-3: #8b867c;
+  --line: rgba(10, 10, 10, .16);
+  --accent: #0a0a0a;
+  --accent-ink: #f5f4f1;
+  --accent-2: #a39e94;
+  --accent-soft: rgba(163, 158, 148, .22);
+  --ok: #0a0a0a; --warn: #0a0a0a; --danger: #f5f4f1; --info: #5d584f;
+  --ok-soft: rgba(163, 158, 148, .5); --warn-soft: transparent;
+  --danger-soft: #0a0a0a; --info-soft: transparent;
+  --font-body: ui-sans-serif, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, ui-serif, serif;
+  --font-mono: ui-monospace, "Courier New", Courier, monospace;
+  --fs: 13.5px;
+  --title-size: 54px; --title-weight: 400; --title-tracking: -.045em;
+  --label-case: uppercase; --label-tracking: .14em;
+  --kpi-size: 44px;
+  --radius: 0px; --radius-sm: 0px; --radius-pill: 0px;
+  --border-w: 1px;
+  --shadow: none; --shadow-hover: none;
+  --pad: 20px; --gap: 22px; --side-w: 226px;
+  --chart-stroke: 1.5;
+}
+
+body { background: #f5f4f1; }
+
+/* three abstract CSS works and a ghost marquee of services, all in warm grey */
+.fx-a { right: -6vw; top: 8vh; width: 46vw; height: 46vw; border-radius: 50%; opacity: .11;
+        background: repeating-radial-gradient(circle, #a39e94 0 1px, transparent 1px 34px);
+        animation: drift-a 48s ease-in-out infinite alternate; }
+.fx-b { left: 4vw; bottom: 12vh; width: 30vw; height: 60vh; opacity: .14;
+        background: repeating-linear-gradient(90deg, #a39e94 0 6px, transparent 6px 28px);
+        animation: drift-b 60s ease-in-out infinite alternate; }
+.fx-c { left: 0; bottom: 1vh; white-space: nowrap; opacity: .055; font: 400 9vh/1 "Iowan Old Style", Palatino, Georgia, serif;
+        color: #0a0a0a; animation: marquee 32s linear infinite; }
+.fx-c::before { content: "Art Direction · Brand Identity · Editorial Design · Typography · Exhibition Design · Motion · Consulting · Art Direction · Brand Identity · Editorial Design · Typography · Exhibition Design · Motion · Consulting · "; }
+@keyframes drift-a { to { transform: translate(-4vw, 5vh) scale(1.08); } }
+@keyframes drift-b { to { transform: translateY(-7vh); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.fx-over { background: radial-gradient(130% 120% at 50% 0%, transparent 58%, rgba(163, 158, 148, .2) 100%); }
+
+.sidebar { border-right: 1px solid #0a0a0a; }
+.brand-mark { background: #0a0a0a; color: #f5f4f1; font-family: var(--font-display); font-weight: 400; font-size: 18px; }
+.brand-name { font-family: var(--font-display); font-weight: 400; font-size: 18px; letter-spacing: -.02em; }
+.brand-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .14em; font-size: 9px; color: #8b867c; }
+.nav-label { font-family: var(--font-mono); color: #8b867c; border-top: 1px solid rgba(10, 10, 10, .16); margin-top: 10px; }
+.nav-item { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .12em; font-size: 11px; padding-left: 0;
+            transition: padding-left .5s cubic-bezier(.22, 1, .36, 1), color .4s; }
+.nav-item:hover { background: transparent; padding-left: 10px; color: #0a0a0a; }
+.nav-item.active { background: transparent; color: #0a0a0a; font-weight: 400; padding-left: 10px; box-shadow: inset 2px 0 0 #0a0a0a; }
+.nav-count { font-size: 10px; }
+.side-card { border: 0; border-top: 1px solid #0a0a0a; padding: 14px 0 0; }
+.avatar { background: transparent; color: #0a0a0a; border: 1px solid #0a0a0a; font-family: var(--font-mono); font-weight: 400; }
+
+.topbar { border-bottom: 1px solid #0a0a0a; margin-bottom: 26px; }
+/* misregistered impression: a warm-grey ghost offset behind the title */
+.page-title { font-family: var(--font-display); line-height: .9; white-space: nowrap;
+              text-shadow: .022em .018em 0 #a39e94; transition: text-shadow .5s cubic-bezier(.22, 1, .36, 1); }
+.page-title:hover { text-shadow: -.03em -.02em 0 #a39e94; }
+.page-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .14em; font-size: 10px; }
+.btn { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .14em; font-size: 10.5px; padding: 9px 14px; }
+.btn-ghost { background: transparent; border-color: #0a0a0a; color: #0a0a0a; }
+.btn-ghost:hover { background: #0a0a0a; color: #f5f4f1; }
+.btn-ghost.active { background: #0a0a0a; color: #f5f4f1; }
+.input { background: transparent; border: 0; border-bottom: 1px solid #0a0a0a; padding-left: 26px; }
+.input:focus { box-shadow: none; border-bottom-color: #a39e94; }
+.link { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .14em; font-size: 10.5px; }
+
+/* panels are rules and whitespace, never boxes */
+.panel, .kpi, .deal { border: 0; border-top: 1px solid #0a0a0a; padding-left: 0; padding-right: 0; }
+.panel-head { border-bottom: 1px solid rgba(10, 10, 10, .16); padding-bottom: 10px; }
+.panel-title { font-family: var(--font-display); font-weight: 400; font-size: 20px; letter-spacing: -.02em; }
+.panel-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .12em; font-size: 9.5px; }
+.kpi:hover { transform: none; }
+.kpi-label { font-family: var(--font-mono); color: #8b867c; }
+.kpi-value { font-family: var(--font-display); font-weight: 400; letter-spacing: -.045em; }
+.kpi-delta { font-size: 10.5px; letter-spacing: .1em; }
+.kpi-delta.down { color: #8b867c; }
+.spark { right: 0; } .spark-line { stroke: #a39e94; stroke-width: 1.2; }
+
+.tabs { background: transparent; border: 0; padding: 0; gap: 14px; }
+.tab { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .12em; font-size: 10px; padding: 4px 0; border-bottom: 1px solid transparent; }
+.tab.active { background: transparent; box-shadow: none; border-bottom-color: #0a0a0a; }
+.chart-grid line { stroke: rgba(10, 10, 10, .1); }
+.chart-area { fill: rgba(163, 158, 148, .22); }
+.chart-line { stroke: #0a0a0a; }
+.chart-line-2 { stroke: #a39e94; stroke-width: 1; stroke-dasharray: 2 4; }
+.chart-dot { fill: #f5f4f1; stroke: #0a0a0a; stroke-width: 1.5; }
+.swatch { background: #0a0a0a; border-radius: 0; } .swatch-2 { background: #a39e94; }
+.chart-x, .legend { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .1em; font-size: 9.5px; }
+.bar-track { height: 1px; background: rgba(10, 10, 10, .16); border-radius: 0; overflow: visible; }
+.bar { height: 3px; margin-top: -1px; background: #a39e94; border-radius: 0; }
+.bar-accent { background: #0a0a0a; }
+.bar-label { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .1em; font-size: 10px; }
+
+/* the numbered index: every row carries its two-digit number and wipes to ink on hover */
+.table tbody { counter-reset: row; }
+.table tbody td:first-child { position: relative; padding-left: 34px; counter-increment: row; }
+.table tbody td:first-child::before { content: "0" counter(row); position: absolute; left: 0; top: 12px;
+                                      font-family: var(--font-mono); font-size: 10px; color: #8b867c; letter-spacing: .1em; }
+.table th { font-family: var(--font-mono); color: #8b867c; border-bottom-color: #0a0a0a; }
+.table tbody tr { transition: background .4s cubic-bezier(.22, 1, .36, 1), color .3s; }
+.table tbody tr:hover { background: #0a0a0a; color: #f5f4f1; }
+.table tbody tr:hover strong, .table tbody tr:hover small, .table tbody tr:hover .num,
+.table tbody tr:hover td:first-child::before { color: #f5f4f1; }
+.table tbody tr:hover .avatar { border-color: #f5f4f1; color: #f5f4f1; }
+.table tbody tr:hover .tag { border-color: #f5f4f1; color: #f5f4f1; background: transparent; }
+.tag { border-radius: 0; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .1em; font-size: 9.5px; font-weight: 400; }
+.tag-warn, .tag-info { border-color: #0a0a0a; }
+.tag-info { border-style: dashed; }
+.tag-neutral { border-color: rgba(10, 10, 10, .3); background: transparent; }
+
+.feed-item::before { background: rgba(10, 10, 10, .2); }
+.feed-dot { border-radius: 0; width: 7px; height: 7px; background: #0a0a0a; box-shadow: none; }
+.feed-item time { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .1em; font-size: 9.5px; }
+.check { border-radius: 0; border-width: 1px; border-color: #0a0a0a; }
+.task:hover { background: rgba(163, 158, 148, .16); }
+.col { background: transparent; border: 0; border-top: 1px solid #0a0a0a; padding: 12px 0 0; }
+.col-title { font-family: var(--font-mono); font-weight: 400; letter-spacing: .14em; font-size: 10.5px; }
+.col-count { background: transparent; border: 1px solid #0a0a0a; font-family: var(--font-mono); font-weight: 400; }
+.deal { padding: 14px 0; border-top: 1px solid rgba(10, 10, 10, .16); transition: padding-left .5s cubic-bezier(.22, 1, .36, 1); }
+.deal:hover { transform: none; padding-left: 12px; }
+.deal-hot { border-top: 2px solid #0a0a0a; }
+.deal-name { font-family: var(--font-display); font-weight: 400; font-size: 17px; }
+.progress { background: rgba(10, 10, 10, .14); height: 2px; border-radius: 0; }
+.progress > i { background: #0a0a0a; border-radius: 0; }
+.pager { border-top-color: #0a0a0a; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .12em; font-size: 10px; }
+.stylebar { background: #f5f4f1; border-color: #0a0a0a; border-radius: 0; box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) { .fx-a, .fx-b, .fx-c { animation: none; } }

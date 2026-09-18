@@ -1,0 +1,156 @@
+/* 081 · Rosace du Nord — Gothic Rose Window
+   A dim stone nave with a twelve-fold jewel rosette burning behind the app, a blurred skewed
+   pool of coloured light spilling on the floor, ashlar-block stonework in the sidebar, chamfered
+   mullion borders on every panel and lancet-arched marks in ruby, sapphire, emerald and gold. */
+
+:root {
+  --bg: #0b0908;
+  --surface: rgba(22, 18, 15, .95);
+  --surface-2: rgba(10, 8, 7, .86);
+  --side-bg: rgba(14, 11, 9, .96);
+  --side-ink: #a5937a;
+  --ink: #f0e6d2;
+  --ink-2: #c4b49a;
+  --ink-3: #a5937a;
+  --line: #4a4038;
+  --accent: #e8b93a;
+  --accent-ink: #201705;
+  --accent-2: #6f95ff;
+  --accent-soft: rgba(232, 185, 58, .16);
+  --ok: #63e39a; --warn: #ffd27a; --danger: #ff5d70; --info: #6f95ff;
+  --ok-soft: rgba(99, 227, 154, .13); --warn-soft: rgba(255, 210, 122, .13);
+  --danger-soft: rgba(255, 93, 112, .14); --info-soft: rgba(111, 149, 255, .15);
+  --font-body: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, ui-serif, serif;
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, ui-serif, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 14px;
+  --title-size: 30px; --title-weight: 400; --title-tracking: .18em; --title-case: uppercase;
+  --label-case: uppercase; --label-tracking: .2em;
+  --kpi-size: 30px;
+  --radius: 4px; --radius-sm: 3px;
+  --border-w: 2px;
+  --shadow: inset 0 0 0 1px rgba(122, 108, 96, .35), 0 16px 36px -22px #000;
+  --shadow-hover: inset 0 0 0 1px rgba(232, 185, 58, .5), 0 20px 42px -20px #000;
+  --chart-stroke: 2.2;
+}
+
+body { background: radial-gradient(90% 70% at 50% 34%, #1a1512 0%, #0b0908 68%); }
+
+/* the rosette: twelve jewel sectors, stone rings, and a sun crossing behind it */
+.fx-a { left: 50%; top: 42%; width: 82vmin; height: 82vmin; margin: -41vmin 0 0 -41vmin; border-radius: 50%; opacity: .8;
+  background:
+    repeating-conic-gradient(from 0deg, transparent 0 28.5deg, rgba(24, 19, 16, .95) 28.5deg 31.5deg),
+    radial-gradient(circle, #fff2b0 0 6%, #e8b93a 8%, transparent 9%),
+    radial-gradient(circle, transparent 0 20%, rgba(24, 19, 16, .95) 20% 22%, transparent 22%),
+    radial-gradient(circle, transparent 0 44%, rgba(24, 19, 16, .95) 44% 46.5%, transparent 46.5%),
+    radial-gradient(circle, transparent 0 78%, rgba(24, 19, 16, .95) 78% 82%, transparent 82%),
+    conic-gradient(from 0deg, #b3142a 0 30deg, #1f3fb8 30deg 60deg, #128a4d 60deg 90deg, #e08a12 90deg 120deg,
+      #7a2fb4 120deg 150deg, #e8b93a 150deg 180deg, #b3142a 180deg 210deg, #1f3fb8 210deg 240deg,
+      #128a4d 240deg 270deg, #e08a12 270deg 300deg, #7a2fb4 300deg 330deg, #e8b93a 330deg 360deg);
+  filter: blur(1px) saturate(125%); }
+.fx-a::before { content: ""; position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(34% 34% at 30% 28%, rgba(255, 246, 220, .85), transparent 70%);
+  animation: sun 90s ease-in-out infinite alternate; }
+.fx-a::after { content: ""; position: absolute; inset: -4%; border-radius: 50%;
+  box-shadow: 0 0 0 10px #2e2824, 0 0 0 12px #181310, 0 0 90px 30px rgba(0, 0, 0, .8); }
+@keyframes sun { from { transform: translate(-16%, 6%); } to { transform: translate(18%, -4%); } }
+/* the pool of light on the nave floor */
+.fx-b { left: 50%; bottom: -6vh; width: 110vmin; height: 34vmin; margin-left: -55vmin; opacity: .5;
+  transform: skewX(-28deg); filter: blur(26px); mix-blend-mode: screen;
+  background: conic-gradient(from 0deg, #b3142a, #1f3fb8, #128a4d, #e08a12, #7a2fb4, #e8b93a, #b3142a);
+  border-radius: 50%; animation: pool 90s ease-in-out infinite alternate; }
+@keyframes pool { from { transform: skewX(-34deg) translateX(8vmin); } to { transform: skewX(-20deg) translateX(-8vmin); } }
+/* drifting dust in the beam */
+.fx-c { inset: 0; width: 100%; opacity: .3;
+  background-image: radial-gradient(1.4px 1.4px at 18% 22%, rgba(255, 240, 210, .9), transparent 60%),
+                    radial-gradient(1px 1px at 42% 66%, rgba(255, 240, 210, .7), transparent 60%),
+                    radial-gradient(1.6px 1.6px at 67% 34%, rgba(255, 240, 210, .8), transparent 60%),
+                    radial-gradient(1px 1px at 84% 72%, rgba(255, 240, 210, .6), transparent 60%),
+                    radial-gradient(1.2px 1.2px at 30% 84%, rgba(255, 240, 210, .7), transparent 60%);
+  animation: motes 40s linear infinite; }
+@keyframes motes { to { transform: translateY(40px); } }
+.fx-over { background: radial-gradient(120% 90% at 50% 40%, transparent 40%, rgba(0, 0, 0, .6) 100%); }
+
+/* ashlar stonework */
+.sidebar { border-right: 3px solid #4a4038;
+  background-image: repeating-linear-gradient(0deg, rgba(70, 60, 53, .5) 0 1px, transparent 1px 46px),
+                    repeating-linear-gradient(90deg, rgba(26, 21, 18, .8) 0 2px, transparent 2px 92px),
+                    linear-gradient(#2e2824, #1a1512); }
+.brand-mark { border-radius: 50% 50% 14% 14% / 62% 62% 14% 14%; color: #201705;
+              background: radial-gradient(circle at 42% 30%, #fff2b0, #e8b93a 52%, #7a5a0a);
+              box-shadow: 0 0 0 2px #4a4038, 0 0 22px rgba(232, 185, 58, .5); }
+.brand-name { font-weight: 400; text-transform: uppercase; letter-spacing: .14em; font-size: 14px; }
+.brand-sub { font-style: italic; letter-spacing: .04em; color: #a5937a; }
+.nav-label { letter-spacing: .3em; font-size: 9.5px; }
+.nav-item { border-radius: 14px 14px 3px 3px; border-color: transparent; }
+.nav-item:hover { background: rgba(232, 185, 58, .08); }
+.nav-item.active { background: linear-gradient(#3a2a14, #241a0c); border-color: #7a6c60; color: #ffd27a;
+                   text-shadow: 0 0 14px rgba(232, 185, 58, .6); }
+.side-card { background: rgba(46, 40, 36, .8); border-color: #4a4038; }
+.avatar { border-radius: 50% 50% 16% 16% / 60% 60% 16% 16%; background: rgba(111, 149, 255, .2); color: #a8bcff; }
+
+.page-title { color: #f0e6d2; white-space: nowrap; text-shadow: 0 0 26px rgba(232, 185, 58, .35); }
+.page-sub { font-style: italic; color: #a5937a; font-size: 13px; }
+
+.btn { border-radius: 12px 12px 3px 3px; text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 400; }
+.btn-primary { background: linear-gradient(#ffd27a, #e08a12); border-color: #7a5a0a; color: #201705; }
+.btn-ghost { background: rgba(46, 40, 36, .7); border-color: #4a4038; }
+.input { background: rgba(10, 8, 7, .8); border-radius: 12px 12px 3px 3px; border-color: #4a4038; }
+.tabs { background: rgba(10, 8, 7, .7); border-color: #4a4038; }
+.tab { text-transform: uppercase; letter-spacing: .1em; font-size: 10.5px; }
+.tab.active { background: linear-gradient(#3a2a14, #241a0c); color: #ffd27a; box-shadow: none; }
+
+/* KPI cards are lancet panes, each a different jewel */
+.kpi { border-radius: 26px 26px 4px 4px; border-color: #4a4038;
+       box-shadow: inset 0 0 0 1px rgba(122, 108, 96, .4), inset 0 34px 60px -30px rgba(179, 20, 42, .8), 0 14px 32px -20px #000; }
+.kpi:nth-child(2) { box-shadow: inset 0 0 0 1px rgba(122, 108, 96, .4), inset 0 34px 60px -30px rgba(31, 63, 184, .9), 0 14px 32px -20px #000; }
+.kpi:nth-child(3) { box-shadow: inset 0 0 0 1px rgba(122, 108, 96, .4), inset 0 34px 60px -30px rgba(18, 138, 77, .85), 0 14px 32px -20px #000; }
+.kpi:nth-child(4) { box-shadow: inset 0 0 0 1px rgba(122, 108, 96, .4), inset 0 34px 60px -30px rgba(232, 185, 58, .75), 0 14px 32px -20px #000; }
+.kpi-value { font-weight: 400; color: #fff2d8; }
+.kpi-label { color: #a5937a; }
+.spark-line { stroke: #ff5d70; }
+.kpi:nth-child(2) .spark-line { stroke: #6f95ff; }
+.kpi:nth-child(3) .spark-line { stroke: #63e39a; }
+.kpi:nth-child(4) .spark-line { stroke: #e8b93a; }
+
+.panel { border-color: #4a4038; box-shadow: inset 0 0 0 1px rgba(122, 108, 96, .3), 0 16px 36px -22px #000; }
+.panel-title { font-weight: 400; text-transform: uppercase; letter-spacing: .18em; font-size: 12.5px; }
+.panel-sub { font-style: italic; color: #a5937a; font-size: 12.5px; }
+.chart-grid line { stroke: rgba(122, 108, 96, .3); }
+.chart-area { fill: rgba(232, 185, 58, .12); }
+.chart-line { filter: drop-shadow(0 0 8px rgba(232, 185, 58, .7)); }
+.chart-line-2 { stroke: #6f95ff; stroke-dasharray: 4 5; }
+.chart-dot { fill: #0b0908; stroke: #fff2b0; filter: drop-shadow(0 0 9px #e8b93a); }
+
+/* stage bars as leaded glass strips */
+.bar-track { height: 12px; border-radius: 2px; background: rgba(10, 8, 7, .8); box-shadow: inset 0 0 0 1px #4a4038; }
+.bar { border-radius: 0; background: linear-gradient(90deg, #5a0812, #b3142a 60%, #ff5d70); }
+.bar-row:nth-child(2) .bar { background: linear-gradient(90deg, #0a1656, #1f3fb8 60%, #6f95ff); }
+.bar-row:nth-child(3) .bar { background: linear-gradient(90deg, #053c22, #128a4d 60%, #63e39a); }
+.bar-row:nth-child(4) .bar { background: linear-gradient(90deg, #32104f, #7a2fb4 60%, #d59bff); }
+.bar-accent { background: linear-gradient(90deg, #7a5a0a, #e8b93a 60%, #fff2b0); box-shadow: 0 0 14px rgba(232, 185, 58, .6); }
+
+.table th { color: #a5937a; border-bottom-color: #4a4038; }
+.table td { border-bottom-color: rgba(74, 64, 56, .6); }
+.table strong { font-weight: 400; font-size: 15px; color: #f0e6d2; }
+.table tbody tr:hover { background: rgba(232, 185, 58, .07); }
+.tag { border-radius: 9px 9px 2px 2px; border-color: currentColor; text-transform: uppercase;
+       letter-spacing: .1em; font-size: 9.5px; font-weight: 400; }
+.tag-neutral { border-color: #4a4038; }
+.feed-dot { width: 10px; height: 12px; border-radius: 50% 50% 10% 10% / 62% 62% 10% 10%; background: #e8b93a;
+            box-shadow: 0 0 0 2px #4a4038, 0 0 12px rgba(232, 185, 58, .7); }
+.feed-item::before { background: #4a4038; }
+.check { border-radius: 7px 7px 2px 2px; border-color: #7a6c60; }
+.task.done .check { background: #e8b93a; border-color: #7a5a0a; color: #201705; }
+
+.col { background: rgba(14, 11, 9, .9); border-color: #4a4038; }
+.col-title { font-weight: 400; letter-spacing: .2em; font-size: 12px; }
+.col-count { background: rgba(232, 185, 58, .18); color: #ffd27a; border-radius: 8px 8px 2px 2px; }
+.deal { border-radius: 16px 16px 3px 3px; border-color: #4a4038; }
+.deal-name { font-weight: 400; font-size: 15px; }
+.deal-hot { border-color: #e8b93a; box-shadow: 0 0 0 1px rgba(232, 185, 58, .5), 0 0 26px -8px rgba(232, 185, 58, .7); }
+.progress { height: 5px; background: rgba(10, 8, 7, .8); box-shadow: inset 0 0 0 1px #4a4038; }
+.progress > i { background: linear-gradient(90deg, #7a5a0a, #fff2b0); }
+.stylebar { background: rgba(26, 21, 18, .9); border-color: #4a4038; }
+
+@media (prefers-reduced-motion: reduce) { .fx-a::before, .fx-b, .fx-c { animation: none; } }

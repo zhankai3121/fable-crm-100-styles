@@ -1,0 +1,125 @@
+/* 085 · The Major Arcana — Three-Card Tarot Spread
+   Candle-lit burgundy velvet (#4a0f1e → #2c0812) woven from crossed ±45° thread gradients, a
+   flickering warm glow top-centre and a heavy vignette. Panels are tarot cards: dark ink grounds
+   (#1b1424 → #2a1d36) in double gold frames, small-caps old-style serif, gold #d9b45b linework. */
+
+:root {
+  --bg: #2c0812;
+  --surface: linear-gradient(160deg, #2a1d36, #1b1424);
+  --surface-2: rgba(217, 180, 91, .1);
+  --side-bg: radial-gradient(120% 90% at 50% 0%, #5c1526, #360a17 70%);
+  --side-ink: #c9a58c;
+  --ink: #f3dc9a;
+  --ink-2: #dcc6a8;
+  --ink-3: #a98a72;
+  --line: rgba(217, 180, 91, .34);
+  --accent: #d9b45b; --accent-ink: #1b1424; --accent-2: #c9a58c;
+  --accent-soft: rgba(217, 180, 91, .16);
+  --ok: #a8b978; --warn: #e2a24a; --danger: #d9564a; --info: #b79ad6;
+  --ok-soft: rgba(168, 185, 120, .16); --warn-soft: rgba(226, 162, 74, .16);
+  --danger-soft: rgba(217, 86, 74, .18); --info-soft: rgba(183, 154, 214, .16);
+  --font-body: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --font-display: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --font-mono: "Palatino Linotype", Georgia, serif;
+  --fs: 14px;
+  --title-size: 30px; --title-weight: 500; --title-tracking: .22em;
+  --label-tracking: .24em;
+  --kpi-size: 34px;
+  --radius: 10px; --radius-sm: 6px;
+  --shadow: 0 0 0 1px rgba(217, 180, 91, .25), inset 0 0 0 4px rgba(217, 180, 91, .08), 0 24px 44px -26px #000;
+  --shadow-hover: 0 0 0 1px rgba(243, 220, 154, .6), inset 0 0 0 4px rgba(217, 180, 91, .18), 0 30px 54px -22px #000;
+  --pad: 18px;
+}
+
+body { background:
+  radial-gradient(90% 70% at 50% 0%, #4a0f1e 0%, #2c0812 62%),
+  repeating-linear-gradient(45deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 5px),
+  repeating-linear-gradient(-45deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 5px), #2c0812; }
+
+/* candle glow, gold filigree lattice, vignette */
+.fx-a { left: 50%; top: -22vh; width: 70vw; height: 60vh; margin-left: -35vw; filter: blur(70px); opacity: .32;
+        background: radial-gradient(closest-side, rgba(255, 200, 120, .9), transparent 70%);
+        animation: candle 3.2s ease-in-out infinite alternate; }
+.fx-b { inset: 0; opacity: .18;
+        background-image: repeating-linear-gradient(45deg, transparent 0 22px, rgba(217, 180, 91, .5) 22px 23px),
+                          repeating-linear-gradient(-45deg, transparent 0 22px, rgba(217, 180, 91, .5) 22px 23px); }
+.fx-c { inset: 0; background: radial-gradient(120% 90% at 50% 40%, transparent 30%, rgba(0, 0, 0, .78) 100%); }
+@keyframes candle { from { transform: scale(1); opacity: .26; } to { transform: scale(1.06); opacity: .38; } }
+
+.sidebar { border-right: 1px solid rgba(217, 180, 91, .35);
+           box-shadow: inset -6px 0 18px -14px #000, inset 0 0 0 1px rgba(217, 180, 91, .1); }
+.brand-mark { border-radius: 4px; background: linear-gradient(160deg, #f3dc9a, #d9b45b 45%, #8e6a2c);
+              color: #2c0812; font-weight: 700; box-shadow: 0 0 16px rgba(217, 180, 91, .45); }
+.brand-name { font-variant: small-caps; letter-spacing: .12em; font-weight: 500; color: #f3dc9a; }
+.brand-sub { font-style: italic; color: #c9a58c; }
+.nav-label { font-variant: small-caps; text-transform: none; font-weight: 500; color: #c9a58c; }
+.nav-item { font-variant: small-caps; letter-spacing: .08em; border-radius: 4px; }
+.nav-item:hover { background: rgba(217, 180, 91, .1); }
+.nav-item.active { background: linear-gradient(90deg, rgba(217, 180, 91, .26), transparent);
+                   border-color: rgba(217, 180, 91, .5); color: #f3dc9a; }
+.side-card { background: linear-gradient(160deg, #2a1d36, #1b1424); border-color: rgba(217, 180, 91, .4); border-radius: 6px; }
+.side-card-name { font-variant: small-caps; letter-spacing: .06em; }
+.avatar { background: rgba(217, 180, 91, .18); color: #f3dc9a; border: 1px solid rgba(217, 180, 91, .45); }
+
+.page-title { font-variant: small-caps; color: #f3dc9a; text-shadow: 0 0 22px rgba(243, 220, 154, .45); white-space: nowrap; }
+.page-sub { font-style: italic; color: #c9a58c; letter-spacing: .04em; }
+.topbar { border-bottom: 1px solid rgba(217, 180, 91, .22); margin-bottom: 18px; }
+
+.btn { font-variant: small-caps; letter-spacing: .12em; font-weight: 500; border-radius: 4px; }
+.btn-primary { background: linear-gradient(160deg, #f3dc9a, #d9b45b 50%, #a87f2e); color: #2c0812; border-color: #8e6a2c;
+               box-shadow: 0 0 20px -6px rgba(217, 180, 91, .7); }
+.btn-ghost { background: rgba(255, 255, 255, .03); color: #dcc6a8; }
+.input { background: rgba(0, 0, 0, .3); border-radius: 4px; }
+.tabs { background: rgba(0, 0, 0, .3); border-radius: 4px; }
+.tab { font-variant: small-caps; letter-spacing: .1em; border-radius: 3px; }
+.tab.active { background: rgba(217, 180, 91, .2); color: #f3dc9a; box-shadow: none; }
+
+/* every card gets a hairline inner rule and a rosette corner */
+.panel, .kpi, .deal { position: relative; }
+.panel::before, .kpi::before, .deal::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(217, 180, 91, .22);
+                                              border-radius: 4px; pointer-events: none; }
+.panel > *, .kpi > *, .deal > * { position: relative; }
+.panel-title { font-variant: small-caps; letter-spacing: .14em; font-weight: 500; font-size: 16px; color: #f3dc9a; }
+.panel-sub { font-style: italic; }
+.panel-head { padding-bottom: 10px; border-bottom: 1px solid rgba(217, 180, 91, .18); }
+
+.kpi-label { font-variant: small-caps; text-transform: none; font-size: 11.5px; color: #c9a58c; }
+.kpi-value { color: #f3dc9a; font-weight: 500; letter-spacing: .01em; text-shadow: 0 0 18px rgba(243, 220, 154, .3); }
+.kpi::after { content: "✦"; position: absolute; right: 12px; bottom: 8px; font-size: 16px; color: rgba(217, 180, 91, .35); }
+.spark { position: absolute; }
+.spark-line { stroke: #d9b45b; filter: drop-shadow(0 0 5px rgba(217, 180, 91, .7)); }
+
+.chart-grid line { stroke: rgba(217, 180, 91, .16); }
+.chart-line { stroke: #d9b45b; filter: drop-shadow(0 0 6px rgba(217, 180, 91, .6)); }
+.chart-line-2 { stroke: #c9a58c; stroke-dasharray: 3 7; }
+.chart-area { fill: rgba(217, 180, 91, .12); }
+.chart-dot { fill: #1b1424; stroke: #f3dc9a; }
+.bar-track { background: rgba(0, 0, 0, .4); border: 1px solid rgba(217, 180, 91, .18); }
+.bar { background: linear-gradient(90deg, rgba(201, 165, 140, .5), #c9a58c); }
+.bar-accent { background: linear-gradient(90deg, #8e6a2c, #f3dc9a); }
+.bar-val, .col-sum, .kpi-delta, .deal-amt, .num { letter-spacing: .04em; }
+
+.table th { font-variant: small-caps; text-transform: none; font-size: 12px; color: #c9a58c; letter-spacing: .14em; }
+.table td { border-bottom-color: rgba(217, 180, 91, .14); }
+.table strong { color: #f3dc9a; font-weight: 500; font-variant: small-caps; letter-spacing: .06em; font-size: 15px; }
+.table tbody tr:hover { background: rgba(217, 180, 91, .08); }
+.tag { font-variant: small-caps; letter-spacing: .1em; border-color: currentColor; border-radius: 3px; font-weight: 500; }
+.tag-neutral { border-color: rgba(217, 180, 91, .3); }
+
+.feed-item::before { background: rgba(217, 180, 91, .25); }
+.feed-dot { background: #d9b45b; box-shadow: 0 0 0 3px rgba(217, 180, 91, .16), 0 0 12px rgba(217, 180, 91, .8); }
+.check { border-radius: 3px; border-color: rgba(217, 180, 91, .5); }
+.task.done .check { background: #d9b45b; border-color: #d9b45b; color: #1b1424; }
+
+.col { background: rgba(0, 0, 0, .25); border-color: rgba(217, 180, 91, .22); border-style: dashed; }
+.col-title { font-variant: small-caps; text-transform: none; letter-spacing: .16em; color: #f3dc9a; font-weight: 500; font-size: 15px; }
+.col-count { background: rgba(217, 180, 91, .18); color: #f3dc9a; }
+.deal { cursor: pointer; }
+.deal:hover { transform: translateY(-14px); }
+.deal-hot { border-color: rgba(243, 220, 154, .7); box-shadow: var(--shadow-hover), 0 0 30px -8px rgba(217, 180, 91, .6); }
+.deal-name { font-variant: small-caps; letter-spacing: .06em; color: #f3dc9a; font-weight: 500; font-size: 16px; }
+.progress { background: rgba(0, 0, 0, .5); }
+.progress > i { background: linear-gradient(90deg, #8e6a2c, #f3dc9a); }
+.pager { border-top-color: rgba(217, 180, 91, .2); font-variant: small-caps; letter-spacing: .1em; }
+
+@media (prefers-reduced-motion: reduce) { .fx-a { animation: none; } }

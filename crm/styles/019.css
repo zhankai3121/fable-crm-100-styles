@@ -1,0 +1,152 @@
+/* 019 · Karesansui — A Garden of Raked Sand
+   Warm sand bed with grain, concentric rake grooves embossed by top-left light, dark river-stone
+   avatars, an unseen branch shadow drifting across, and a vermilion 静 seal for the brand. */
+
+:root {
+  --bg: #e4d4b8;
+  --surface: rgba(243, 234, 214, .82);
+  --surface-2: rgba(200, 180, 146, .28);
+  --side-bg: rgba(240, 229, 206, .68);
+  --side-ink: rgba(43, 36, 28, .68);
+  --ink: #2b241c;
+  --ink-2: rgba(43, 36, 28, .78);
+  --ink-3: rgba(43, 36, 28, .48);
+  --line: rgba(120, 96, 62, .22);
+  --accent: #4e463d;
+  --accent-ink: #f3ead6;
+  --accent-2: #8a7f6d;
+  --accent-soft: rgba(78, 70, 61, .14);
+  --ok: #4d6b48; --warn: #9a6c1c; --danger: #b3402a; --info: #4a5a6b;
+  --ok-soft: rgba(77, 107, 72, .14); --warn-soft: rgba(154, 108, 28, .16);
+  --danger-soft: rgba(179, 64, 42, .14); --info-soft: rgba(74, 90, 107, .14);
+  --font-body: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, ui-serif, serif;
+  --font-display: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, ui-serif, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 13.5px;
+  --title-size: 32px; --title-weight: 400; --title-tracking: .08em;
+  --label-tracking: .34em;
+  --kpi-size: 31px;
+  --radius: 16px; --radius-sm: 10px;
+  --border-w: 1px;
+  --shadow: 0 1px 0 rgba(255, 250, 236, .7), 0 10px 26px -18px rgba(96, 74, 46, .8);
+  --shadow-hover: 0 1px 0 rgba(255, 250, 236, .9), 0 16px 32px -16px rgba(96, 74, 46, .9);
+  --pad: 20px;
+  --chart-stroke: 2;
+}
+
+/* the sand bed: diagonal gradient, grain, soft undulation washes */
+body { background:
+  radial-gradient(48% 40% at 22% 26%, rgba(255, 250, 236, .5), transparent 70%),
+  radial-gradient(42% 36% at 78% 70%, rgba(120, 96, 62, .14), transparent 72%),
+  linear-gradient(126deg, #e9dcc3 0%, #e4d4b8 52%, #dccbab 100%); }
+.fx { background-image:
+  repeating-conic-gradient(rgba(96, 74, 46, .045) 0 25%, transparent 0 50%),
+  repeating-conic-gradient(rgba(255, 250, 236, .5) 0 25%, transparent 0 50%);
+  background-size: 3px 3px, 4px 5px; }
+
+/* three sets of raked grooves: shadow +1.1px bottom-right, ridge -1.3px top-left, floor */
+.fx-a { width: 120vmin; height: 92vmin; left: -22vmin; top: -14vmin; opacity: .85; background:
+  repeating-radial-gradient(ellipse 50% 42% at 50% 50%,
+    transparent 0 14px, rgba(255, 250, 236, .55) 14px 16px, rgba(120, 96, 62, .22) 16px 18px, transparent 18px 32px); }
+.fx-b { width: 96vmin; height: 74vmin; right: -18vmin; bottom: -10vmin; opacity: .8; background:
+  repeating-radial-gradient(ellipse 50% 44% at 50% 50%,
+    transparent 0 12px, rgba(255, 250, 236, .5) 12px 14px, rgba(120, 96, 62, .2) 14px 16px, transparent 16px 29px); }
+/* the slow three-tine sine wave across the top fifth */
+.fx-c { left: -10%; right: -10%; top: 4%; width: 120%; height: 16vh; opacity: .6; background:
+  repeating-linear-gradient(178deg,
+    transparent 0 9px, rgba(255, 250, 236, .5) 9px 10.4px, rgba(120, 96, 62, .2) 10.4px 11.8px, transparent 11.8px 27px); }
+/* the shadow of an unseen branch, felt rather than seen */
+.fx::after { content: ""; position: absolute; right: -8vw; top: -12vh; width: 70vw; height: 60vh; opacity: .16;
+  filter: blur(9px); background:
+    linear-gradient(196deg, transparent 46%, #3a2c1a 47.2%, #3a2c1a 49%, transparent 50%),
+    linear-gradient(232deg, transparent 58%, #3a2c1a 59%, #3a2c1a 60.2%, transparent 61%),
+    radial-gradient(7% 5% at 30% 62%, #3a2c1a 60%, transparent 72%),
+    radial-gradient(6% 4% at 46% 78%, #3a2c1a 60%, transparent 72%),
+    radial-gradient(5% 4% at 62% 44%, #3a2c1a 60%, transparent 72%);
+  animation: sway 180s ease-in-out infinite alternate; }
+@keyframes sway { to { transform: translate(-3vw, 2vh) rotate(2.5deg); } }
+/* the inner frame vignette of the tray */
+.fx-over { box-shadow: inset 0 0 90px rgba(96, 74, 46, .28), inset 0 0 0 1px rgba(96, 74, 46, .18); }
+
+/* everything is carved into the sand rather than drawn on it */
+.panel, .kpi, .deal, .side-card, .col, .input, .tabs {
+  box-shadow: inset 1px 1px 0 rgba(255, 250, 236, .8), inset -1px -1px 0 rgba(96, 74, 46, .16),
+              0 10px 24px -18px rgba(96, 74, 46, .85); border-color: rgba(120, 96, 62, .2); }
+.sidebar { border-right-color: rgba(120, 96, 62, .2); backdrop-filter: blur(2px); }
+
+/* the vermilion seal */
+.brand-mark { background: #b3402a; color: #f7efdf; border-radius: 3px; transform: rotate(-3deg);
+  font-family: var(--font-display); font-weight: 400; font-size: 17px;
+  box-shadow: inset 0 0 0 2px rgba(247, 239, 223, .85), 0 6px 14px -8px rgba(96, 74, 46, .9); }
+.brand-name { font-weight: 400; font-size: 17px; letter-spacing: .08em; }
+.brand-sub, .nav-label { font-family: ui-sans-serif, system-ui, sans-serif; text-transform: uppercase;
+  letter-spacing: .34em; font-size: 9px; }
+.nav-item { border-radius: 999px; letter-spacing: .04em; }
+.nav-item:hover { background: rgba(255, 250, 236, .45); }
+.nav-item.active { background: rgba(255, 250, 236, .6); color: var(--ink);
+  box-shadow: inset 1px 1px 0 rgba(255, 250, 236, .9), inset -1px -1px 0 rgba(96, 74, 46, .18); }
+/* stones */
+.avatar { background: radial-gradient(circle at 32% 26%, #6b6258 0 18%, #5b544b 46%, #3a342d 100%); color: #ece2cd;
+  border-radius: 52% 48% 46% 54%; box-shadow: 0 3px 8px -4px rgba(58, 44, 26, .9), inset 0 4px 6px -4px rgba(255, 250, 236, .35); }
+
+.page-title { font-style: normal; }
+.page-sub { font-style: italic; letter-spacing: .04em; color: var(--ink-2); }
+.topbar { align-items: flex-start; }
+.topbar::after { content: "枯山水"; writing-mode: vertical-rl; align-self: center; font-size: 11px;
+  letter-spacing: .42em; color: rgba(43, 36, 28, .5); border-left: 1px solid rgba(120, 96, 62, .3);
+  padding-left: 6px; margin-left: 4px; }
+
+.btn { border-radius: 999px; letter-spacing: .06em; }
+.btn-primary { background: #4e463d; border-color: #4e463d; }
+.btn-primary:hover { filter: none; background: #2b241c; }
+.btn-ghost { background: rgba(255, 250, 236, .45); border-color: rgba(120, 96, 62, .28); }
+.input { background: rgba(255, 250, 236, .4); border-radius: 999px; font-style: italic; }
+.input:focus { border-color: #b3402a; box-shadow: 0 0 0 3px rgba(179, 64, 42, .12); }
+.link { color: #b3402a; }
+.tabs { background: rgba(255, 250, 236, .35); border-radius: 999px; }
+.tab { border-radius: 999px; font-weight: 400; letter-spacing: .04em; }
+.tab.active { background: #4e463d; color: #f3ead6; box-shadow: none; }
+.tab.active b { color: rgba(243, 234, 214, .7); }
+
+.panel-title { font-weight: 400; font-size: 17px; letter-spacing: .06em; }
+.panel-sub { font-style: italic; }
+.kpi-label, .table th, .col-title { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 9px; }
+.kpi-value { font-weight: 400; letter-spacing: .01em; }
+.kpi:hover { transform: none; }
+
+.chart-grid line { stroke: rgba(120, 96, 62, .18); }
+.chart-area { fill: rgba(120, 96, 62, .1); }
+.chart-line { stroke: #4e463d; }
+.chart-line-2 { stroke: #b3402a; stroke-dasharray: 2 7; }
+.chart-dot { fill: #b3402a; stroke: rgba(255, 250, 236, .9); stroke-width: 2; }
+.spark-line { stroke: #8a7f6d; stroke-width: 1.6; }
+.swatch { border-radius: 50%; background: #4e463d; } .swatch-2 { background: #b3402a; }
+/* stage bars are rake grooves */
+.bar-track { height: 8px; background: transparent;
+  box-shadow: inset 0 1px 0 rgba(96, 74, 46, .25), inset 0 -1px 0 rgba(255, 250, 236, .8); }
+.bar { background: linear-gradient(180deg, rgba(96, 74, 46, .3), rgba(96, 74, 46, .14)); }
+.bar-accent { background: linear-gradient(180deg, rgba(179, 64, 42, .55), rgba(179, 64, 42, .3)); }
+
+.table th { border-bottom-color: rgba(120, 96, 62, .3); }
+.table td { border-bottom-color: rgba(120, 96, 62, .14); }
+.table strong { font-weight: 400; font-size: 15px; }
+.table tbody tr:hover { background: rgba(255, 250, 236, .4); }
+.tag { border-color: currentColor; background-clip: padding-box; font-weight: 400; letter-spacing: .06em; font-size: 11.5px; }
+.feed-item::before { background: rgba(120, 96, 62, .25); }
+.feed-dot { background: #5b544b; box-shadow: 0 0 0 3px rgba(255, 250, 236, .5), 0 2px 4px -1px rgba(58, 44, 26, .7); }
+.check { border-radius: 50%; border-color: rgba(120, 96, 62, .45); }
+.task.done .check { background: #4e463d; border-color: #4e463d; color: #f3ead6; }
+.task:hover { background: rgba(255, 250, 236, .45); }
+
+.col { background: rgba(255, 250, 236, .22); }
+.col-count { background: rgba(255, 250, 236, .7); }
+.deal-name { font-weight: 400; font-size: 15.5px; }
+.deal-co { font-style: italic; }
+.deal-hot { border-color: rgba(179, 64, 42, .55); box-shadow: inset 1px 1px 0 rgba(255, 250, 236, .8), 0 0 0 1px rgba(179, 64, 42, .3); }
+.progress { height: 5px; background: transparent;
+  box-shadow: inset 0 1px 0 rgba(96, 74, 46, .25), inset 0 -1px 0 rgba(255, 250, 236, .8); }
+.progress > i { background: rgba(78, 70, 61, .6); }
+.pager { border-top-color: rgba(120, 96, 62, .22); }
+.stylebar { border-radius: 999px; }
+
+@media (prefers-reduced-motion: reduce) { .fx::after { animation: none; } }

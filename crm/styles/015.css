@@ -1,0 +1,141 @@
+/* 015 · Little Meridian — An Isometric CSS City Block
+   Toy town at midday: a tilted grass-and-asphalt block behind the app, drifting clouds, a coral car
+   circling the road, and every card extruded like a pastel concrete cuboid with lit window grids. */
+
+:root {
+  --bg: #bfe0ff;
+  --surface: #fdfbf4;
+  --surface-2: #ece6d8;
+  --side-bg: #fdfbf4;
+  --side-ink: #4e566b;
+  --ink: #2c3242;
+  --ink-2: #4e566b;
+  --ink-3: #8a93a8;
+  --line: rgba(44, 50, 66, .22);
+  --accent: #6f8bd8;
+  --accent-ink: #ffffff;
+  --accent-2: #5bbcb4;
+  --accent-soft: rgba(111, 139, 216, .18);
+  --ok: #3f8a4f; --warn: #b8791a; --danger: #cf5340; --info: #4a6fc4;
+  --ok-soft: rgba(63, 138, 79, .16); --warn-soft: rgba(184, 121, 26, .18);
+  --danger-soft: rgba(207, 83, 64, .16); --info-soft: rgba(74, 111, 196, .16);
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs: 13.5px;
+  --title-size: 30px; --title-weight: 800; --title-tracking: -.02em;
+  --label-tracking: .1em;
+  --kpi-size: 30px;
+  --radius: 10px; --radius-sm: 7px;
+  --border-w: 2px;
+  --shadow: 7px 7px 0 rgba(44, 50, 66, .22), 0 18px 24px -14px rgba(44, 50, 66, .6);
+  --shadow-hover: 11px 11px 0 rgba(44, 50, 66, .26), 0 24px 32px -14px rgba(44, 50, 66, .65);
+  --pad: 17px;
+}
+
+body { background: linear-gradient(180deg, #5faaff 0%, #9ccdff 46%, #e1f2ff 100%); }
+
+/* the block: an isometric ground plane of grass, sidewalk and two asphalt roads */
+.fx-a { width: 128vmax; height: 128vmax; left: 50%; bottom: -74vmax; margin-left: -64vmax; opacity: .9;
+  transform: scaleY(.5) rotate(45deg); border-radius: 18px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 46%, #f2edd8 46% 47%, transparent 47% 53%, #f2edd8 53% 54%, transparent 54%),
+    linear-gradient(90deg, transparent 0 47.2%, #5b5f6b 47.2% 52.8%, transparent 52.8%),
+    linear-gradient(180deg, transparent 0 47.2%, #5b5f6b 47.2% 52.8%, transparent 52.8%),
+    linear-gradient(90deg, transparent 0 44%, #d9d3c7 44% 56%, transparent 56%),
+    linear-gradient(180deg, transparent 0 44%, #d9d3c7 44% 56%, transparent 56%),
+    radial-gradient(circle at 22% 24%, #8ac27a 0 2.2%, transparent 2.4%),
+    radial-gradient(circle at 74% 18%, #8ac27a 0 1.8%, transparent 2%),
+    radial-gradient(circle at 30% 78%, #8ac27a 0 2%, transparent 2.2%),
+    #b9d59a;
+  box-shadow: 0 0 0 10px #c9c2b4, 0 40px 80px rgba(44, 50, 66, .35); }
+/* clouds drifting */
+.fx-b { inset: 0 auto auto 0; width: 100%; height: 42vh; opacity: .85; background:
+    radial-gradient(70px 26px at 12% 30%, #fff 0 60%, transparent 72%),
+    radial-gradient(48px 20px at 18% 34%, #fff 0 60%, transparent 74%),
+    radial-gradient(90px 30px at 62% 16%, rgba(255,255,255,.9) 0 60%, transparent 74%),
+    radial-gradient(60px 22px at 84% 44%, rgba(255,255,255,.8) 0 60%, transparent 74%);
+  animation: clouds 110s linear infinite; }
+@keyframes clouds { to { transform: translateX(28vw); } }
+/* a coral car with headlight and taillight running the road */
+.fx-c { left: -60px; bottom: 12vh; width: 46px; height: 17px; border-radius: 7px; background: #ef6f5c;
+  box-shadow: 0 0 0 2px rgba(44,50,66,.25), 16px 0 12px -6px rgba(255, 240, 200, .9), -14px 0 10px -6px rgba(255, 90, 70, .8);
+  animation: car 13s linear infinite; }
+@keyframes car { to { transform: translateX(112vw); } }
+/* sun glow */
+.fx::before { content: ""; position: absolute; right: 8vw; top: -6vh; width: 340px; height: 340px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 214, .95) 0 22%, rgba(255, 229, 160, .45) 42%, transparent 70%); }
+
+/* the neon marquee above the food hall, used as the brand plate */
+.brand-mark { width: 40px; height: 32px; border-radius: 6px; background: #2a2038; color: #ff5fb8;
+  font-family: Georgia, "Iowan Old Style", Palatino, serif; font-style: italic; font-weight: 700; font-size: 18px;
+  text-shadow: 0 0 6px #ff5fb8, 0 0 14px rgba(255, 95, 184, .8), 0 0 26px rgba(255, 95, 184, .5);
+  border: 2px solid rgba(44, 50, 66, .3); animation: bob 3.4s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(-3px); } }
+.sidebar { border-right-width: 2px; box-shadow: 6px 0 0 rgba(44, 50, 66, .1); }
+.brand-name { font-weight: 800; letter-spacing: -.02em; }
+.page-sub { font-family: Georgia, "Iowan Old Style", Palatino, serif; color: var(--ink-2); }
+.nav-item { border-width: 2px; }
+.nav-item.active { border-color: rgba(44, 50, 66, .25); box-shadow: 3px 3px 0 rgba(44, 50, 66, .12); }
+.side-card { border-width: 2px; box-shadow: 3px 3px 0 rgba(44, 50, 66, .1); background: #f6f0e2; }
+.avatar { border: 2px solid rgba(44, 50, 66, .25); background: #ffd58a; color: #2c3242; }
+
+.btn { border-width: 2px; box-shadow: 3px 3px 0 rgba(44, 50, 66, .18); }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 rgba(44, 50, 66, .2); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 rgba(44, 50, 66, .2); }
+.btn-ghost { border-color: rgba(44, 50, 66, .25); }
+.input { border-width: 2px; background: #fff; }
+.tabs { border-width: 2px; background: #f6f0e2; }
+.tab.active { box-shadow: 2px 2px 0 rgba(44, 50, 66, .16); border-radius: 5px; }
+
+/* cards are cuboids: pastel concrete, lighter roof, window grid, long ground shadow */
+.kpi { border-color: rgba(44, 50, 66, .25); }
+.kpi > * { position: relative; z-index: 2; }
+.kpi:nth-child(1) { background: #a9b7c9; } .kpi:nth-child(2) { background: #e9c1a0; }
+.kpi:nth-child(3) { background: #b9d4c2; } .kpi:nth-child(4) { background: #c9bfe0; }
+.kpi::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; z-index: 1;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, 0)); }
+.kpi::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 8px; height: 34px; z-index: 1; opacity: .85;
+  background: repeating-linear-gradient(90deg, transparent 0 7px, rgba(207, 230, 255, .95) 7px 19px, transparent 19px 26px);
+  -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 10px, transparent 10px 17px);
+  mask-image: repeating-linear-gradient(180deg, #000 0 10px, transparent 10px 17px); }
+.kpi:nth-child(2)::after { background: repeating-linear-gradient(90deg, transparent 0 7px, rgba(255, 213, 138, .95) 7px 19px, transparent 19px 26px); }
+.kpi:nth-child(4)::after { background: repeating-linear-gradient(90deg, transparent 0 7px, rgba(255, 233, 184, .9) 7px 19px, transparent 19px 26px); }
+.kpi-label, .kpi-note, .kpi-value { color: #2c3242; }
+.kpi-value { font-weight: 800; }
+.kpi-delta.up { color: #1f5e2e; } .kpi-delta.down { color: #a33322; }
+.spark-line { stroke: #2c3242; stroke-width: 2.5; }
+
+.panel-title { font-weight: 800; }
+.chart-grid line { stroke: rgba(44, 50, 66, .12); }
+.chart-area { fill: rgba(111, 139, 216, .18); }
+.chart-line { stroke: #6f8bd8; stroke-width: 4; }
+.chart-line-2 { stroke: #ef6f5c; stroke-width: 2.5; stroke-dasharray: 8 6; }
+.chart-dot { fill: #ffd58a; stroke: #2c3242; stroke-width: 2.5; }
+.swatch { border: 2px solid rgba(44, 50, 66, .3); border-radius: 4px; } .swatch-2 { background: #ef6f5c; }
+.bar-track { height: 14px; border: 2px solid rgba(44, 50, 66, .22); background: #ece6d8; }
+.bar { background: #a9b7c9; } .bar-accent { background: #5bbcb4; }
+.bar-row:nth-child(2) .bar { background: #e9c1a0; } .bar-row:nth-child(3) .bar { background: #b9d4c2; }
+.bar-row:nth-child(4) .bar { background: #c9bfe0; }
+
+.table th { color: #4e566b; }
+.table tbody tr:hover { background: #f6f0e2; }
+.tag { border-width: 2px; border-color: currentColor; }
+.feed-dot { border: 2px solid rgba(44, 50, 66, .3); background: #ffd58a; box-shadow: none; }
+.check { border: 2px solid rgba(44, 50, 66, .35); border-radius: 4px; }
+.task.done .check { background: #5bbcb4; border-color: rgba(44, 50, 66, .35); color: #2c3242; }
+
+.col { background: rgba(253, 251, 244, .62); border-color: rgba(44, 50, 66, .2); border-style: dashed; }
+.col-count { border: 2px solid rgba(44, 50, 66, .25); }
+.deal { border-color: rgba(44, 50, 66, .25); background: #f3ede0; overflow: hidden; }
+.deal::after { content: ""; position: absolute; inset: auto 12px 10px; height: 22px; opacity: .6;
+  background: repeating-linear-gradient(90deg, transparent 0 6px, rgba(160, 196, 235, .9) 6px 15px, transparent 15px 21px);
+  -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 9px, transparent 9px 15px);
+  mask-image: repeating-linear-gradient(180deg, #000 0 9px, transparent 9px 15px); }
+.deal { position: relative; }
+.deal > * { position: relative; z-index: 1; }
+.deal-hot { background: #ffe1ea; border-color: #ff5fb8; box-shadow: 6px 6px 0 rgba(255, 95, 184, .3), var(--shadow); }
+.progress { height: 7px; border: 2px solid rgba(44, 50, 66, .22); background: #ece6d8; }
+.progress > i { background: #5bbcb4; }
+.stylebar { border-width: 2px; box-shadow: 4px 4px 0 rgba(44, 50, 66, .18); }
+
+@media (prefers-reduced-motion: reduce) { .fx-b, .fx-c, .brand-mark { animation: none; } }

@@ -1,0 +1,145 @@
+/* 084 · Sakura Drift — Cherry Blossom Scene
+   A morning-to-gold spring sky (#cfe3f5 → #f3dfe8 → #fbeee6) with a soft sun disc, a drifting petal
+   field and an indigo river band at the foot of the page. Washi-white translucent panels, indigo ink
+   #2f2b52, blush #f7c8d4 / deep pink #e2698c accents, old-style serif display, a giant faint 桜. */
+
+:root {
+  --bg: #fbeee6;
+  --surface: rgba(255, 255, 255, .86);
+  --surface-2: rgba(247, 200, 212, .22);
+  --side-bg: rgba(255, 255, 255, .74);
+  --side-ink: #55507e;
+  --ink: #2f2b52;
+  --ink-2: #55507e;
+  --ink-3: #9a95b8;
+  --line: rgba(185, 179, 209, .55);
+  --accent: #e2698c; --accent-ink: #ffffff; --accent-2: #b9b3d1;
+  --accent-soft: rgba(247, 200, 212, .45);
+  --ok: #5d7f5e; --warn: #b1842c; --danger: #c2405f; --info: #5f5a99;
+  --ok-soft: rgba(93, 127, 94, .14); --warn-soft: rgba(233, 194, 122, .3);
+  --danger-soft: rgba(226, 105, 140, .16); --info-soft: rgba(185, 179, 209, .34);
+  --font-body: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --font-display: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --font-mono: ui-monospace, "Palatino Linotype", Georgia, serif;
+  --fs: 14px;
+  --title-size: 34px; --title-weight: 500; --title-tracking: .01em;
+  --label-tracking: .2em;
+  --kpi-size: 32px;
+  --radius: 18px; --radius-sm: 12px;
+  --shadow: 0 10px 30px -18px rgba(47, 43, 82, .4);
+  --shadow-hover: 0 18px 40px -18px rgba(226, 105, 140, .45);
+  --blur: blur(10px) saturate(115%);
+  --pad: 18px;
+}
+
+body { background: linear-gradient(180deg, #cfe3f5 0%, #f3dfe8 44%, #fbeee6 74%, #f6d9b4 100%); }
+
+/* sun arc, indigo branch with a blossom canopy, drifting petals, river band and a huge faint 桜 */
+.fx-a { width: 230px; height: 230px; right: 16%; top: -40px; border-radius: 50%; opacity: .8;
+        background: radial-gradient(circle, rgba(255, 249, 232, .95) 0 30%, rgba(233, 194, 122, .45) 50%, transparent 74%);
+        animation: sun-arc 90s ease-in-out infinite alternate; }
+/* two tapering indigo branches reaching in from the top-left */
+.fx::before { content: ""; position: absolute; left: -6vw; bottom: 16vh; width: 74vw; height: 24px; transform: rotate(-10deg);
+              transform-origin: 0 100%; border-radius: 999px;
+              background: linear-gradient(90deg, rgba(47, 43, 82, .85) 0 16%, rgba(47, 43, 82, .6) 52%, rgba(47, 43, 82, 0)); }
+.fx::after { content: ""; position: absolute; left: 1vw; bottom: 30vh; width: 38vw; height: 14px; transform: rotate(-24deg);
+             transform-origin: 0 100%; border-radius: 999px;
+             background: linear-gradient(90deg, rgba(47, 43, 82, .8) 0 20%, rgba(47, 43, 82, 0)); }
+.fx-b { inset: 0; opacity: .95; animation: petal-fall 46s linear infinite;
+        background-image:
+          radial-gradient(9px 5px at 8% 10%, #f7c8d4, transparent 68%),
+          radial-gradient(6px 10px at 23% 42%, #e98aa6, transparent 68%),
+          radial-gradient(11px 7px at 39% 18%, #fbe0e8, transparent 68%),
+          radial-gradient(7px 5px at 56% 62%, #f1b3c4, transparent 68%),
+          radial-gradient(9px 6px at 71% 30%, #f7c8d4, transparent 68%),
+          radial-gradient(5px 9px at 86% 74%, #e2698c, transparent 68%),
+          radial-gradient(10px 6px at 94% 22%, #fbd9e2, transparent 68%),
+          radial-gradient(7px 7px at 15% 80%, #f1b3c4, transparent 68%),
+          radial-gradient(8px 5px at 46% 88%, #e98aa6, transparent 68%),
+          radial-gradient(6px 8px at 64% 6%, #f7c8d4, transparent 68%);
+        background-size: 100% 52%; }
+/* blossom canopy clustered on the branch */
+.fx-b::before { content: ""; position: absolute; left: -4vw; bottom: 12vh; width: 62vw; height: 36vh; opacity: .8; filter: blur(2px);
+        background-image:
+          radial-gradient(circle at 12% 62%, #e2698c 0 9px, transparent 12px), radial-gradient(circle at 19% 70%, #fbe0e8 0 13px, transparent 16px),
+          radial-gradient(circle at 26% 55%, #f1b3c4 0 11px, transparent 14px), radial-gradient(circle at 33% 72%, #f7c8d4 0 15px, transparent 18px),
+          radial-gradient(circle at 41% 60%, #e98aa6 0 10px, transparent 13px), radial-gradient(circle at 48% 74%, #fbd9e2 0 13px, transparent 16px),
+          radial-gradient(circle at 56% 63%, #f7c8d4 0 12px, transparent 15px), radial-gradient(circle at 64% 76%, #f1b3c4 0 9px, transparent 12px),
+          radial-gradient(circle at 8% 78%, #f7c8d4 0 12px, transparent 15px), radial-gradient(circle at 36% 48%, #fbe0e8 0 10px, transparent 13px); }
+.fx-c { left: 0; right: 0; bottom: 0; height: 17vh; opacity: .9;
+        background: linear-gradient(180deg, rgba(247, 200, 212, .5), rgba(94, 98, 140, .85)),
+                    repeating-linear-gradient(180deg, transparent 0 12px, rgba(255, 255, 255, .22) 12px 13px); }
+.fx-c::after { content: "桜"; position: absolute; right: 3vw; bottom: 1vh; font: 500 24vh/1 "Iowan Old Style", Palatino, Georgia, serif;
+               color: rgba(255, 255, 255, .3); }
+@keyframes sun-arc { from { transform: translate(-22vw, 6vh) scale(.9); } to { transform: translate(6vw, -2vh) scale(1.05); } }
+@keyframes petal-fall { to { background-position: 3% 52%, -2% 52%, 4% 52%, -3% 52%, 2% 52%, -4% 52%, 3% 52%, -2% 52%; } }
+
+.sidebar { border-right: 1px solid rgba(185, 179, 209, .5); }
+.brand-mark { border-radius: 50% 0 50% 50%; background: radial-gradient(circle at 34% 30%, #fff3f6, #f7c8d4 45%, #e2698c); color: #fff;
+              font-weight: 600; font-style: italic; box-shadow: 0 6px 16px -8px rgba(226, 105, 140, .9); }
+.brand-name { font-weight: 500; letter-spacing: .02em; }
+.brand-sub { font-style: italic; }
+.nav-label { font-style: italic; text-transform: none; letter-spacing: .08em; font-weight: 400; }
+.nav-item { border-radius: 999px; }
+.nav-item.active { background: linear-gradient(90deg, rgba(247, 200, 212, .8), rgba(247, 200, 212, .12)); color: #b03d63;
+                   font-weight: 500; border-color: rgba(226, 105, 140, .3); }
+.nav-item.active .nav-ico { color: #e2698c; }
+.side-card { border-radius: 16px; background: rgba(255, 255, 255, .7); }
+.avatar { background: rgba(247, 200, 212, .55); color: #a4416a; font-weight: 500; }
+
+.page-title { font-style: italic; }
+.page-title::after { content: "❀"; font-size: .5em; color: #e2698c; margin-left: 10px; vertical-align: .5em; font-style: normal; }
+.page-sub { font-style: italic; letter-spacing: .02em; }
+
+.btn { border-radius: 999px; font-weight: 500; }
+.btn-primary { background: linear-gradient(135deg, #f1b3c4, #e2698c); border-color: transparent;
+               box-shadow: 0 10px 22px -12px rgba(226, 105, 140, .9); }
+.btn-ghost { background: rgba(255, 255, 255, .7); }
+.input, .tabs { border-radius: 999px; background: rgba(255, 255, 255, .65); }
+.tab { border-radius: 999px; }
+.tab.active { background: #fff; color: #a4416a; }
+.link { font-style: italic; font-weight: 500; }
+
+.panel-title { font-weight: 500; font-size: 17px; letter-spacing: .01em; }
+.panel-sub { font-style: italic; }
+.kpi-label { font-weight: 500; font-size: 10px; }
+.kpi-value { font-weight: 500; letter-spacing: -.01em; }
+.kpi::after { content: ""; position: absolute; right: -26px; bottom: -34px; width: 110px; height: 110px; border-radius: 50% 0 50% 50%;
+              transform: rotate(18deg); opacity: .3; background: radial-gradient(circle at 35% 30%, #fff3f6, #f7c8d4 55%, #e98aa6); }
+.kpi:nth-child(2)::after { transform: rotate(-24deg); background: radial-gradient(circle at 35% 30%, #fff, #fbd9e2 55%, #e2698c); }
+.kpi:nth-child(3)::after { transform: rotate(40deg); background: radial-gradient(circle at 35% 30%, #fff3f6, #f1b3c4 55%, #c9527a); }
+.kpi:nth-child(4)::after { transform: rotate(-8deg); background: radial-gradient(circle at 35% 30%, #fffaf2, #e9c27a 60%, #d6a45c); }
+.kpi > * { position: relative; }
+
+.chart-grid line { stroke: rgba(185, 179, 209, .5); }
+.chart-line { stroke: #e2698c; }
+.chart-line-2 { stroke: #5e628c; stroke-dasharray: 3 6; }
+.chart-area { fill: rgba(247, 200, 212, .42); }
+.chart-dot { fill: #fff; stroke: #e2698c; }
+.bar-track { background: rgba(185, 179, 209, .3); }
+.bar { background: linear-gradient(90deg, rgba(185, 179, 209, .9), #b9b3d1); }
+.bar-accent { background: linear-gradient(90deg, #f7c8d4, #e2698c); }
+.swatch { border-radius: 50% 0 50% 50%; }
+
+.table th { font-style: italic; text-transform: none; letter-spacing: .06em; font-size: 11.5px; color: var(--ink-3); }
+.table strong { font-weight: 500; }
+.table tbody tr:hover { background: rgba(247, 200, 212, .22); }
+.tag { font-weight: 500; border-color: currentColor; }
+.feed-dot { background: #e2698c; border-radius: 50% 0 50% 50%; box-shadow: 0 0 0 3px rgba(247, 200, 212, .5); }
+.feed-item time { font-style: italic; }
+.check { border-radius: 50% 0 50% 50%; border-color: #b9b3d1; }
+.task.done .check { background: #e2698c; border-color: #e2698c; }
+
+.col { background: rgba(255, 255, 255, .45); }
+.col-title { text-transform: none; letter-spacing: .04em; font-weight: 500; font-size: 15px; font-style: italic; }
+.col-count { background: rgba(247, 200, 212, .6); color: #a4416a; }
+.deal { background: rgba(255, 255, 255, .85); }
+.deal-hot { border-color: #e2698c; box-shadow: 0 10px 26px -14px rgba(226, 105, 140, .8); }
+.deal-name { font-weight: 500; }
+.progress > i { background: linear-gradient(90deg, #f7c8d4, #e2698c); }
+.pager { font-style: italic; }
+
+/* thin horizon haze over everything */
+.fx-over { background: linear-gradient(180deg, rgba(255, 255, 255, .22), transparent 26%); }
+
+@media (prefers-reduced-motion: reduce) { .fx-a, .fx-b { animation: none; } }

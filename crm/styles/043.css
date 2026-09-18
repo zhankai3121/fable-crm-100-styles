@@ -1,0 +1,120 @@
+/* 043 · The Garden Automaton — Cellular Horticulture
+   A nocturnal garden bed printed as a plate from a horticultural journal: warm umber soil under a
+   faint square life-grid, blooms glowing along the age ramp moss → coral → violet → elder gold,
+   fading brown soil stains where cells died, and botanical serif type with tracked mono kickers. */
+
+:root {
+  --bg: #0C0805;
+  --surface: rgba(36, 25, 17, .80);
+  --surface-2: rgba(18, 12, 8, .70);
+  --side-bg: rgba(14, 10, 6, .84);
+  --side-ink: rgba(244, 235, 218, .64);
+  --ink: #F4EBDA;
+  --ink-2: rgba(244, 235, 218, .76);
+  --ink-3: rgba(244, 235, 218, .46);
+  --line: rgba(231, 185, 90, .22);
+  --accent: #7FB069;
+  --accent-ink: #0C0805;
+  --accent-2: #E7B95A;
+  --accent-soft: rgba(127, 176, 105, .18);
+  --ok: #7FB069; --warn: #E7B95A; --danger: #F28E7B; --info: #A687D1;
+  --ok-soft: rgba(127, 176, 105, .16); --warn-soft: rgba(231, 185, 90, .16);
+  --danger-soft: rgba(242, 142, 123, .16); --info-soft: rgba(166, 135, 209, .18);
+  --font-body: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --font-display: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs: 14px;
+  --title-size: 38px; --title-weight: 400; --title-tracking: -.012em;
+  --label-tracking: .18em;
+  --kpi-size: 34px;
+  --radius: 14px; --radius-sm: 9px;
+  --shadow: inset 0 1px 0 rgba(231, 185, 90, .09), 0 18px 34px -20px #000;
+  --shadow-hover: inset 0 1px 0 rgba(231, 185, 90, .18), 0 22px 42px -18px #000, 0 0 26px -6px rgba(127, 176, 105, .55);
+  --blur: blur(7px);
+}
+
+body { background: radial-gradient(130% 95% at 50% 36%, #241911 0%, #16100B 52%, #0C0805 100%); }
+
+/* the bed: a drifting cell lattice, three ageing bloom clusters, a lantern from the upper right */
+.fx::before { content: ""; position: absolute; inset: -40px;
+  background-image: radial-gradient(circle at 50% 50%, rgba(127, 176, 105, .13) 0 2.4px, transparent 3.2px);
+  background-size: 30px 30px; animation: bed 120s linear infinite; }
+.fx > i { filter: blur(58px); mix-blend-mode: screen; }
+.fx-a { width: 62vw; height: 62vh; left: -12vw; top: 8vh; opacity: .5;
+        background: radial-gradient(closest-side, #7FB069, rgba(127, 176, 105, .25) 50%, transparent 74%);
+        animation: sprout 54s ease-in-out infinite alternate; }
+.fx-b { width: 54vw; height: 58vh; right: -8vw; bottom: -12vh; opacity: .42;
+        background: radial-gradient(closest-side, #A687D1, rgba(242, 142, 123, .5) 48%, transparent 76%);
+        animation: sprout 71s ease-in-out infinite alternate-reverse; }
+.fx-c { width: 46vw; height: 34vh; right: -6vw; top: -10vh; opacity: .38;
+        background: radial-gradient(closest-side, #E7B95A, rgba(231, 185, 90, .3) 45%, transparent 72%); }
+/* soil stains + paper grain */
+.fx-over { background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url%28%23n%29' opacity='.5'/%3E%3C/svg%3E"),
+  radial-gradient(120% 90% at 50% 45%, transparent 48%, rgba(12, 8, 5, .82) 100%);
+  opacity: .36; mix-blend-mode: overlay; }
+@keyframes bed { to { background-position: 300px 300px; } }
+@keyframes sprout { to { transform: translate(8vw, -6vh) scale(1.15); } }
+
+/* a bloom sprite: body, specular highlight, five petals */
+.brand-mark { border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff 0 9%, #E7B95A 26%, #7FB069 70%);
+              color: #0C0805; font-weight: 700; box-shadow: 0 0 18px rgba(127, 176, 105, .6); }
+.avatar { border-radius: 50%; background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .8) 0 8%, rgba(127, 176, 105, .45) 60%);
+          color: #F4EBDA; }
+.topbar-titles::before { content: "Plate XIV · Cellular Horticulture"; display: block; margin-bottom: 5px;
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .26em; text-transform: uppercase; color: #E7B95A; }
+.page-title { font-style: italic; }
+.page-sub { font-style: italic; }
+.nav-label { font-family: var(--font-mono); font-size: 9.5px; }
+.nav-item { border-radius: 9px; }
+.nav-item.active { background: linear-gradient(90deg, rgba(127, 176, 105, .26), transparent);
+                   border-color: rgba(127, 176, 105, .4); color: #C6E3AE; }
+.side-card { background: rgba(36, 25, 17, .6); }
+
+.panel, .kpi, .deal { background-image: linear-gradient(160deg, rgba(231, 185, 90, .05), transparent 46%); }
+.panel-title { font-size: 17px; font-style: italic; font-weight: 400; }
+.panel-sub, .kpi-note { font-style: italic; }
+.kpi-value { font-weight: 400; letter-spacing: -.01em; }
+.kpi::after { content: ""; position: absolute; right: -34px; bottom: -40px; width: 130px; height: 130px;
+              border-radius: 50%; filter: blur(30px); opacity: .5; background: #7FB069; }
+.kpi:nth-child(2)::after { background: #F28E7B; }
+.kpi:nth-child(3)::after { background: #A687D1; }
+.kpi:nth-child(4)::after { background: #E7B95A; }
+.kpi:nth-child(2) .spark-line { stroke: #F28E7B; }
+.kpi:nth-child(3) .spark-line { stroke: #A687D1; }
+.kpi:nth-child(4) .spark-line { stroke: #E7B95A; }
+.spark-line, .chart-line { filter: drop-shadow(0 0 5px rgba(127, 176, 105, .9)); }
+.chart-grid line { stroke-dasharray: 1 5; }
+.chart-area { fill: rgba(127, 176, 105, .14); }
+.chart-line-2 { stroke: #E7B95A; stroke-dasharray: 2 7; }
+.chart-dot { fill: #0C0805; stroke: #E7B95A; filter: drop-shadow(0 0 7px #E7B95A); }
+.bar-track { background: rgba(120, 80, 60, .28); height: 9px; }
+.bar { background: linear-gradient(90deg, rgba(127, 176, 105, .35), #7FB069); }
+.bar-accent { background: linear-gradient(90deg, #A687D1, #E7B95A); box-shadow: 0 0 12px rgba(231, 185, 90, .5); }
+.progress > i { background: linear-gradient(90deg, #7FB069, #E7B95A); }
+
+.btn { border-radius: 999px; letter-spacing: .04em; }
+.btn-primary { background: radial-gradient(circle at 30% 20%, #A3CB8C, #7FB069 60%); border-color: #7FB069;
+               box-shadow: 0 0 20px -6px rgba(127, 176, 105, .8); }
+.btn-ghost { background: rgba(36, 25, 17, .55); }
+.input, .tabs, .tab { border-radius: 999px; }
+.link { color: #E7B95A; font-style: italic; }
+
+/* feed dots bloom with five faint petal discs */
+.feed-dot { background: #7FB069; box-shadow: 0 0 10px rgba(127, 176, 105, .9),
+  4px -4px 0 -2px rgba(231, 185, 90, .45), -4px -4px 0 -2px rgba(231, 185, 90, .45),
+  5px 3px 0 -2px rgba(242, 142, 123, .4), -5px 3px 0 -2px rgba(242, 142, 123, .4), 0 6px 0 -2px rgba(166, 135, 209, .4); }
+.feed-item::before { background: linear-gradient(180deg, rgba(231, 185, 90, .32), transparent); }
+.table strong { font-weight: 600; }
+.table tbody tr:hover { background: rgba(120, 80, 60, .22); }
+.tag { border-color: currentColor; font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; }
+.tag-neutral { border-color: var(--line); }
+.check { border-radius: 50%; border-color: rgba(127, 176, 105, .6); }
+.task.done .check { background: #7FB069; }
+.col { background: rgba(22, 16, 11, .5); border-style: dashed; }
+.col-title { font-family: var(--font-mono); font-size: 11px; }
+.deal-name { font-size: 15px; }
+.deal-hot { border-color: #E7B95A; box-shadow: var(--shadow), 0 0 24px -8px rgba(231, 185, 90, .8); }
+.stylebar { background: rgba(36, 25, 17, .9); }
+
+@media (prefers-reduced-motion: reduce) { .fx::before, .fx > i { animation: none; } }

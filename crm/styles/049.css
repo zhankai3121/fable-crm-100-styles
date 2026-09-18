@@ -1,0 +1,137 @@
+/* 049 · Night Meadow — Fireflies
+   A midnight field: indigo sky #05081a → #22344f, a warm moon and its glow upper right, two rolling hill
+   silhouettes, drifting mist bands and a fringe of swaying grass along the bottom. Dozens of yellow-green
+   #d4ff6a fireflies pulse behind translucent night panels; captions are italic serif, labels wide sans. */
+
+:root {
+  --bg: #05081a;
+  --surface: rgba(11, 21, 48, .82);
+  --surface-2: rgba(5, 8, 26, .66);
+  --side-bg: rgba(7, 15, 36, .6);
+  --side-ink: rgba(228, 235, 255, .62);
+  --ink: #eaf0ff;
+  --ink-2: rgba(234, 240, 255, .74);
+  --ink-3: rgba(207, 216, 255, .5);
+  --line: rgba(207, 216, 255, .16);
+  --accent: #d4ff6a;
+  --accent-ink: #05081a;
+  --accent-2: #cfd8ff;
+  --accent-soft: rgba(212, 255, 106, .16);
+  --ok: #a8f06a; --warn: #ffe9c4; --danger: #ff9e8a; --info: #cfd8ff;
+  --ok-soft: rgba(168, 240, 106, .16); --warn-soft: rgba(255, 233, 196, .16);
+  --danger-soft: rgba(255, 158, 138, .16); --info-soft: rgba(207, 216, 255, .14);
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --title-size: 34px; --title-weight: 400; --title-tracking: -.01em;
+  --label-tracking: .2em;
+  --kpi-size: 32px;
+  --radius: 16px; --radius-sm: 10px;
+  --shadow: inset 0 1px 0 rgba(207, 216, 255, .12), 0 24px 44px -28px #000;
+  --shadow-hover: inset 0 1px 0 rgba(212, 255, 106, .3), 0 26px 46px -22px #000, 0 0 30px -10px rgba(212, 255, 106, .6);
+  --blur: blur(9px);
+  --chart-stroke: 2;
+}
+
+body { background: linear-gradient(180deg, #05081a 0%, #0d1a3d 42%, #1a2f52 74%, #22344f 100%); }
+
+/* stars, moon + moonglow, hills, mist, grass, fireflies */
+.fx::before { content: ""; position: absolute; inset: 0; background-image:
+  radial-gradient(1.4px 1.4px at 12% 14%, #fff, transparent 60%), radial-gradient(1px 1px at 26% 8%, #cfd8ff, transparent 60%),
+  radial-gradient(1.2px 1.2px at 41% 19%, #ffe9c4, transparent 60%), radial-gradient(1px 1px at 57% 7%, #fff, transparent 60%),
+  radial-gradient(1.4px 1.4px at 72% 16%, #cfd8ff, transparent 60%), radial-gradient(1px 1px at 88% 11%, #fff, transparent 60%),
+  radial-gradient(1px 1px at 33% 30%, #ffe9c4, transparent 60%), radial-gradient(1.2px 1.2px at 65% 27%, #fff, transparent 60%);
+  animation: twinkle 7s ease-in-out infinite alternate; }
+.fx-a { right: 1.5vw; top: -2vh; width: 92px; height: 92px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, #fffbf0 0 48%, #d9cfb4 100%);
+  box-shadow: 0 0 40px 10px rgba(255, 245, 220, .35), 0 0 140px 50px rgba(255, 240, 210, .18); }
+.fx-a::after { content: ""; position: absolute; inset: -60vh -40vw auto auto; width: 90vw; height: 90vh;
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 240, 205, .12), transparent 70%); }
+.fx-b { inset: 0; background-image:
+  radial-gradient(90% 46% at 22% 108%, #1b2c4d 0 62%, transparent 63%),
+  radial-gradient(85% 42% at 82% 110%, #101c36 0 62%, transparent 63%),
+  radial-gradient(110% 40% at 50% 118%, #0f1a31 0 62%, transparent 63%); }
+/* mist */
+.fx-b::after { content: ""; position: absolute; left: -20vw; right: -20vw; bottom: 22vh; height: 12vh; filter: blur(14px);
+  background: linear-gradient(90deg, transparent, rgba(190, 205, 230, .2) 30%, rgba(190, 205, 230, .16) 70%, transparent);
+  animation: mist 48s ease-in-out infinite alternate; }
+/* grass fringe */
+.fx-c { left: -4vw; right: -4vw; bottom: 0; width: 108vw; height: 24vh;
+  background-image: repeating-linear-gradient(93deg, #03081a 0 2px, transparent 2px 8px),
+                    repeating-linear-gradient(86deg, #070f24 0 3px, transparent 3px 13px);
+  -webkit-mask-image: linear-gradient(to top, #000 12%, rgba(0, 0, 0, .55) 45%, transparent 92%);
+  mask-image: linear-gradient(to top, #000 12%, rgba(0, 0, 0, .55) 45%, transparent 92%);
+  transform-origin: bottom; animation: sway 9s ease-in-out infinite alternate; }
+/* the flies */
+.fx::after { content: ""; position: absolute; inset: 0; background-image:
+  radial-gradient(6px 6px at 14% 62%, #d4ff6a, transparent 62%), radial-gradient(5px 5px at 29% 48%, #e6ff9a, transparent 62%),
+  radial-gradient(6px 6px at 44% 70%, #d4ff6a, transparent 62%), radial-gradient(4px 4px at 58% 40%, #e6ff9a, transparent 62%),
+  radial-gradient(7px 7px at 71% 66%, #d4ff6a, transparent 62%), radial-gradient(5px 5px at 86% 52%, #e6ff9a, transparent 62%),
+  radial-gradient(4px 4px at 36% 30%, #d4ff6a, transparent 62%), radial-gradient(6px 6px at 64% 22%, #d4ff6a, transparent 62%),
+  radial-gradient(5px 5px at 8% 34%, #e6ff9a, transparent 62%), radial-gradient(7px 7px at 50% 88%, #d4ff6a, transparent 62%),
+  radial-gradient(5px 5px at 93% 78%, #e6ff9a, transparent 62%), radial-gradient(6px 6px at 22% 84%, #d4ff6a, transparent 62%);
+  filter: drop-shadow(0 0 11px rgba(212, 255, 106, .95)); animation: glow 5.5s ease-in-out infinite alternate; }
+/* a few flies drift between you and the window */
+.fx-over::before { content: ""; position: absolute; inset: 0; opacity: .22; filter: blur(.5px) drop-shadow(0 0 12px #d4ff6a);
+  background-image: radial-gradient(7px 7px at 21% 38%, #eaffb0, transparent 60%), radial-gradient(9px 9px at 47% 18%, #d4ff6a, transparent 60%),
+  radial-gradient(6px 6px at 68% 57%, #eaffb0, transparent 60%), radial-gradient(10px 10px at 83% 33%, #d4ff6a, transparent 60%),
+  radial-gradient(7px 7px at 33% 72%, #d4ff6a, transparent 60%), radial-gradient(8px 8px at 60% 86%, #eaffb0, transparent 60%);
+  animation: glow 7.5s ease-in-out infinite alternate-reverse; }
+.fx-over { background: radial-gradient(115% 90% at 50% 40%, transparent 50%, rgba(2, 4, 12, .65) 100%); }
+@keyframes twinkle { to { opacity: .55; } }
+@keyframes mist { to { transform: translateX(14vw); } }
+@keyframes sway { from { transform: skewX(-1.6deg); } to { transform: skewX(1.6deg); } }
+@keyframes glow { 0% { opacity: .35; transform: translate(0, 0); } 100% { opacity: 1; transform: translate(2vw, -3vh); } }
+
+.brand-mark { border-radius: 50%; background: radial-gradient(circle at 35% 32%, #eaffb0, #d4ff6a 60%);
+              color: #05081a; box-shadow: 0 0 20px rgba(212, 255, 106, .75); }
+.brand-name { font-family: var(--font-display); font-weight: 400; font-size: 17px; }
+.brand-sub { font-style: italic; }
+.nav-label { font-size: 9.5px; }
+.nav-item { border-radius: 999px; letter-spacing: .02em; }
+.nav-item.active { background: linear-gradient(90deg, rgba(212, 255, 106, .24), transparent 80%);
+                   color: #e7ff9f; border-color: rgba(212, 255, 106, .35); }
+.side-card { border-radius: 14px; background: rgba(11, 21, 48, .6); }
+.avatar { background: rgba(212, 255, 106, .18); color: #d4ff6a; }
+
+.page-title { font-family: var(--font-display); font-style: italic; }
+.page-sub { font-variant: small-caps; letter-spacing: .16em; font-size: 12px; }
+.page-sub::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; vertical-align: 1px;
+  border-radius: 50%; background: #d4ff6a; box-shadow: 0 0 10px #d4ff6a; animation: fly-pulse 3.4s ease-in-out infinite; }
+@keyframes fly-pulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.btn, .input, .tabs, .tab { border-radius: 999px; }
+.btn { letter-spacing: .08em; }
+.btn-primary { background: linear-gradient(100deg, #d4ff6a, #a8f06a); border: 0; color: #05081a;
+               box-shadow: 0 0 22px -6px rgba(212, 255, 106, .9); }
+.btn-ghost { background: rgba(11, 21, 48, .6); }
+.link { color: #d4ff6a; }
+
+.panel-title { font-family: var(--font-display); font-weight: 400; font-size: 17px; }
+.panel-sub, .kpi-note { font-style: italic; }
+.kpi-value { font-family: var(--font-display); font-weight: 400; }
+.kpi::before { content: ""; position: absolute; right: -26px; top: -30px; width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(212, 255, 106, .5), transparent 70%); filter: blur(22px); }
+.kpi:nth-child(2)::before { background: radial-gradient(closest-side, rgba(207, 216, 255, .5), transparent 70%); }
+.kpi:nth-child(3)::before { background: radial-gradient(closest-side, rgba(255, 233, 196, .45), transparent 70%); }
+.kpi:nth-child(4)::before { background: radial-gradient(closest-side, rgba(168, 240, 106, .45), transparent 70%); }
+.spark-line, .chart-line { filter: drop-shadow(0 0 6px rgba(212, 255, 106, .8)); }
+.chart-area { fill: rgba(212, 255, 106, .1); }
+.chart-line-2 { stroke: #cfd8ff; stroke-dasharray: 3 6; }
+.chart-dot { fill: #05081a; stroke: #d4ff6a; filter: drop-shadow(0 0 8px #d4ff6a); }
+.bar-track { background: rgba(5, 8, 26, .7); }
+.bar { background: linear-gradient(90deg, rgba(207, 216, 255, .4), #cfd8ff); }
+.bar-accent { background: linear-gradient(90deg, rgba(212, 255, 106, .5), #d4ff6a); box-shadow: 0 0 12px rgba(212, 255, 106, .6); }
+.progress > i { background: linear-gradient(90deg, #a8f06a, #d4ff6a); }
+.table tbody tr:hover { background: rgba(212, 255, 106, .07); }
+.table strong { font-family: var(--font-display); font-weight: 600; }
+.tag { border-color: currentColor; }
+.feed-dot { background: #d4ff6a; box-shadow: 0 0 0 3px rgba(212, 255, 106, .14), 0 0 12px #d4ff6a; }
+.check { border-radius: 50%; border-color: rgba(212, 255, 106, .5); }
+.task.done .check { background: #d4ff6a; }
+.col { background: rgba(5, 8, 26, .45); backdrop-filter: var(--blur); }
+.col-title { font-size: 11px; }
+.deal-name { font-family: var(--font-display); font-weight: 500; font-size: 15px; }
+.deal-hot { border-color: rgba(212, 255, 106, .6); box-shadow: var(--shadow), 0 0 26px -10px rgba(212, 255, 106, .9); }
+.stylebar { background: rgba(11, 21, 48, .9); }
+
+@media (prefers-reduced-motion: reduce) { .fx::before, .fx::after, .fx-b::after, .fx-c, .fx-over::before, .page-sub::before { animation: none; } }

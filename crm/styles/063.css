@@ -1,0 +1,149 @@
+/* 063 · Holographic Concert Ticket — Nova Syndicate
+   Aubergine stage haze behind pale matte ticket stock; every panel is a printed
+   admission card with a rainbow-foil security band, punched perforation edges,
+   barcode footers and heavy condensed Impact display in the pink #ff3fa4 accent. */
+
+:root {
+  --bg: #120616;
+  --surface: #fbf7fa;
+  --surface-2: #ece3ec;
+  --side-bg: #f3eef2;
+  --side-ink: #55405c;
+  --top-bg: transparent;
+  --ink: #1f0f24;
+  --ink-2: #5b4763;
+  --ink-3: #7d6784;
+  --line: #d8c9d9;
+  --accent: #ff3fa4;
+  --accent-ink: #14060f;
+  --accent-2: #8a4dff;
+  --accent-soft: rgba(255, 63, 164, .14);
+  --ok: #0f7a5a; --warn: #a25a06; --danger: #c2185b; --info: #5b3bd4;
+  --ok-soft: rgba(15, 122, 90, .13); --warn-soft: rgba(162, 90, 6, .14);
+  --danger-soft: rgba(194, 24, 91, .13); --info-soft: rgba(91, 59, 212, .13);
+  --font-body: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-display: Impact, Haettenschweiler, "Arial Narrow Bold", "Helvetica Neue", sans-serif;
+  --font-mono: "Courier New", Courier, ui-monospace, monospace;
+  --fs: 13.5px;
+  --title-size: 46px; --title-weight: 400; --title-tracking: .005em; --title-case: uppercase;
+  --label-case: uppercase; --label-tracking: .22em;
+  --kpi-size: 40px;
+  --radius: 14px; --radius-sm: 6px;
+  --border-w: 1px;
+  --shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 18px 34px -20px rgba(0,0,0,.85);
+  --shadow-hover: 0 1px 0 rgba(255,255,255,.9) inset, 0 26px 44px -18px rgba(0,0,0,.9), 0 0 0 1px rgba(255,63,164,.5);
+  --pad: 18px;
+}
+
+body { background: linear-gradient(160deg, #120616 0%, #1d0b22 52%, #2f1038 100%); }
+
+/* stage haze: pink top spotlight, two swaying violet/rose blooms, drifting dust motes */
+.fx { background:
+  radial-gradient(60% 40% at 50% -6%, rgba(255,120,220,.2), transparent 70%),
+  radial-gradient(40% 40% at 4% 104%, rgba(138,77,255,.28), transparent 70%),
+  radial-gradient(40% 40% at 96% 104%, rgba(255,63,164,.22), transparent 70%); }
+.fx-a { width: 70vw; height: 46vh; left: -8vw; top: 8vh; filter: blur(70px); opacity: .5; border-radius: 50%;
+        background: radial-gradient(closest-side, #ff3fa4, transparent 75%); animation: haze 14s ease-in-out infinite alternate; }
+.fx-b { width: 62vw; height: 40vh; right: -10vw; bottom: 4vh; filter: blur(76px); opacity: .45; border-radius: 50%;
+        background: radial-gradient(closest-side, #8a4dff, transparent 75%); animation: haze 14s ease-in-out infinite alternate-reverse; }
+.fx-c { inset: -50% 0 -50%; opacity: .5;
+        background-image: radial-gradient(1.4px 1.4px at 14% 20%, rgba(255,230,250,.7), transparent 60%),
+          radial-gradient(1px 1px at 47% 66%, rgba(255,230,250,.5), transparent 60%),
+          radial-gradient(1.6px 1.6px at 76% 34%, rgba(255,230,250,.6), transparent 60%),
+          radial-gradient(1px 1px at 90% 78%, rgba(255,230,250,.45), transparent 60%);
+        background-size: 240px 240px; animation: motes 60s linear infinite; }
+@keyframes haze { to { transform: translate(6vw, -4vh) scale(1.12); } }
+@keyframes motes { to { transform: translateY(-240px); } }
+
+/* the sidebar is the tear-off stub: punched perforation down its right edge */
+.sidebar { border-right: 0; box-shadow: 14px 0 34px -24px rgba(0,0,0,.9);
+           background:
+             repeating-radial-gradient(circle at right 0 top 9px, #2f1038 0 3px, transparent 3.5px 9px) right/8px 18px repeat-y,
+             linear-gradient(105deg, #fbf7fa, #f3eef2 55%, #dcd2dc); }
+.brand-mark { border-radius: 4px; background: #1f0f24; color: #fbf7fa; font-size: 19px; }
+.brand-name { font-family: var(--font-display); font-size: 21px; text-transform: uppercase; letter-spacing: .01em; transform: scaleX(.9); transform-origin: left; }
+.brand-sub { text-transform: uppercase; letter-spacing: .26em; font-size: 9px; color: var(--ink-3); }
+.nav-label { font-size: 9px; }
+.nav-item { border-radius: 4px; text-transform: uppercase; letter-spacing: .1em; font-size: 11.5px; }
+.nav-item.active { background: #1f0f24; color: #ffd6ec; border-color: #1f0f24; }
+.nav-item.active .nav-count { color: #ff3fa4; }
+.side-card { border-style: dashed; border-color: #b9a7bb; background: rgba(255,255,255,.55); }
+.avatar { border-radius: 4px; background: #1f0f24; color: #ffd6ec; }
+
+/* topbar: embossed marquee lettering straight on the stage */
+.page-title { color: #efe6ee; line-height: .92; white-space: nowrap; transform: scaleX(.93); transform-origin: left;
+              text-shadow: -1px -1px 0 rgba(47,16,56,.9), 1px 1px 0 rgba(255,255,255,.35), 0 0 34px rgba(255,63,164,.45); }
+.page-sub { color: rgba(239,230,238,.6); text-transform: uppercase; letter-spacing: .22em; font-size: 10.5px; margin-top: 8px; }
+.topbar { padding-bottom: 22px; }
+.input { background: rgba(251,247,250,.92); border-color: #b9a7bb; }
+.btn { text-transform: uppercase; letter-spacing: .14em; font-size: 11px; border-radius: 999px; padding: 10px 18px; }
+.btn-primary { background: #ff3fa4; border-color: #ff3fa4; color: #fff; box-shadow: 0 10px 24px -12px rgba(255,63,164,.95); }
+.btn-ghost { background: rgba(251,247,250,.9); border-color: #b9a7bb; }
+.btn-ghost.active { background: #1f0f24; color: #ffd6ec; }
+.link { text-transform: uppercase; letter-spacing: .12em; font-size: 11px; }
+
+/* every card is ticket stock: fibre texture, sheen, foil band, perforated top */
+.panel, .kpi, .deal, .col {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(31,15,36,.028) 0 1px, transparent 1px 3px),
+    linear-gradient(118deg, #fbf7fa 0%, #f3eef2 58%, #dcd2dc 100%);
+  border-color: #ded2de; position: relative; }
+.panel::before, .kpi::before, .deal::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; border-radius: var(--radius) var(--radius) 0 0;
+  background: conic-gradient(from .3turn, #ff4d4d, #ffd24d, #4dff88, #4dd2ff, #8a4dff, #ff4de1, #ff4d4d);
+  opacity: .62; mix-blend-mode: multiply; }
+.panel > *, .kpi > *, .deal > * { position: relative; }
+.kpi { overflow: hidden; }
+.kpi::after { content: ""; position: absolute; left: var(--pad); right: var(--pad); bottom: 8px; height: 14px; opacity: .5;
+  background: repeating-linear-gradient(90deg, #1f0f24 0 2px, transparent 2px 4px, #1f0f24 4px 5px, transparent 5px 9px, #1f0f24 9px 12px, transparent 12px 14px); }
+.kpi { padding-bottom: 30px; }
+.kpi-label { color: var(--ink-3); font-size: 9.5px; }
+.kpi-value { font-family: var(--font-display); font-weight: 400; letter-spacing: 0; line-height: 1; transform: scaleX(.92); transform-origin: left;
+             text-shadow: 1px 1px 0 rgba(255,255,255,.85), -1px -1px 0 rgba(31,15,36,.12); }
+.kpi-delta { font-weight: 700; }
+.spark-line { stroke: #ff3fa4; }
+.kpi:nth-child(2) .spark-line { stroke: #8a4dff; }
+.kpi:nth-child(3) .spark-line { stroke: #4dd2ff; }
+.kpi:nth-child(4) .spark-line { stroke: #ffd24d; }
+
+.panel-title { font-family: var(--font-display); font-weight: 400; font-size: 22px; text-transform: uppercase; letter-spacing: .01em;
+               transform: scaleX(.92); transform-origin: left; }
+.panel-sub { text-transform: uppercase; letter-spacing: .2em; font-size: 9.5px; }
+.tabs { border-radius: 999px; background: #ece3ec; }
+.tab { border-radius: 999px; text-transform: uppercase; letter-spacing: .1em; font-size: 10.5px; }
+.tab.active { background: #1f0f24; color: #ffd6ec; } .tab.active b { color: #ff3fa4; }
+
+.chart-area { fill: rgba(255,63,164,.12); }
+.chart-line { stroke: #ff3fa4; }
+.chart-line-2 { stroke: #8a4dff; stroke-dasharray: 3 6; }
+.chart-dot { fill: #fbf7fa; stroke: #ff3fa4; }
+.chart-grid line { stroke-dasharray: 1 5; }
+.bar-track { height: 12px; border-radius: 3px; background: #e3d7e3; }
+.bar { border-radius: 2px; background: linear-gradient(90deg, #8a4dff, #4dd2ff); }
+.bar-accent { background: linear-gradient(90deg, #ff4d4d, #ffd24d 30%, #4dff88 55%, #4dd2ff 78%, #ff4de1); }
+.swatch { background: #ff3fa4; } .swatch-2 { background: #8a4dff; }
+
+.table th { font-size: 9px; }
+.table strong { font-family: var(--font-display); font-weight: 400; font-size: 16px; text-transform: uppercase; letter-spacing: .01em; }
+.tag { border-radius: 3px; text-transform: uppercase; letter-spacing: .1em; font-size: 9.5px; padding: 3px 8px; border-color: currentColor; }
+.feed-item::before { background: repeating-linear-gradient(180deg, #c8b5c8 0 3px, transparent 3px 7px); width: 2px; }
+.feed-dot { border-radius: 2px; background: #ff3fa4; box-shadow: 0 0 0 3px rgba(255,63,164,.16); }
+.check { border-radius: 2px; border-color: #a893aa; }
+.task.done .check { background: #1f0f24; border-color: #1f0f24; color: #ffd6ec; }
+
+.col { background-image: linear-gradient(118deg, rgba(251,247,250,.9), rgba(220,210,220,.85)); border-style: dashed; }
+.col::before { display: none; }
+.col-title { font-family: var(--font-display); font-weight: 400; font-size: 15px; }
+.col-count { border-radius: 3px; background: #1f0f24; color: #ffd6ec; }
+.deal-hot { box-shadow: var(--shadow), 0 0 0 2px #ff3fa4; }
+.deal-name { font-family: var(--font-display); font-weight: 400; font-size: 17px; text-transform: uppercase; letter-spacing: .01em; }
+.deal-amt { font-weight: 700; }
+.progress { height: 6px; border-radius: 2px; background: #e3d7e3; }
+.progress > i { background: linear-gradient(90deg, #ff3fa4, #8a4dff); }
+.pager { border-top-style: dashed; text-transform: uppercase; letter-spacing: .12em; font-size: 10px; }
+
+/* glare sweep + fine foil grain above everything */
+.fx-over { background: linear-gradient(104deg, transparent 38%, rgba(255,255,255,.1) 48%, rgba(255,63,164,.06) 53%, transparent 62%);
+           background-size: 260% 100%; animation: glare 16s ease-in-out infinite alternate; }
+@keyframes glare { from { background-position: 0 0; } to { background-position: 100% 0; } }
+.stylebar { background: #fbf7fa; border-color: #ded2de; }

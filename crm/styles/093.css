@@ -1,0 +1,136 @@
+/* 093 · Stillwater — Zen Spa Timer
+   One ambient hue (dusk blue 200) drives the whole room: deep hsl radial night, 5%-alpha glass,
+   a huge drained progress ring with an orbiting gleam behind the app, ultra-thin tabular numerals,
+   breathing halo, pinprick stars and Georgia serif headings. Unhurried, tactile, calm. */
+
+:root {
+  --bg: #121c21;
+  --surface: rgba(255, 255, 255, .05);
+  --surface-2: rgba(255, 255, 255, .07);
+  --side-bg: rgba(255, 255, 255, .035);
+  --side-ink: rgba(235, 241, 245, .62);
+  --top-bg: transparent;
+  --ink: #ebf1f5;
+  --ink-2: rgba(235, 241, 245, .66);
+  --ink-3: rgba(235, 241, 245, .42);
+  --line: rgba(235, 241, 245, .12);
+  --accent: #7ef1f1;
+  --accent-ink: #0d181d;
+  --accent-2: #9e75f0;
+  --accent-soft: rgba(126, 241, 241, .13);
+  --ok: #7fe3bd; --warn: #efd49a; --danger: #f0a0b4; --info: #9e75f0;
+  --ok-soft: rgba(127, 227, 189, .13); --warn-soft: rgba(239, 212, 154, .13);
+  --danger-soft: rgba(240, 160, 180, .13); --info-soft: rgba(158, 117, 240, .16);
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 14px;
+  --title-size: 30px; --title-weight: 400; --title-tracking: .005em;
+  --label-tracking: .18em;
+  --kpi-size: 42px;
+  --radius: 22px; --radius-sm: 14px;
+  --border-w: 1px;
+  --shadow: 0 24px 60px -34px rgba(0, 0, 0, .9);
+  --shadow-hover: 0 28px 70px -30px rgba(0, 0, 0, .95), 0 0 0 1px rgba(126, 241, 241, .22);
+  --blur: blur(16px) saturate(130%);
+  --pad: 20px; --gap: 18px;
+  --chart-stroke: 1.8;
+}
+
+body { background:
+  radial-gradient(130% 100% at 50% 0%, #1d1d34 0%, #16202a 46%, #121c21 100%); }
+
+/* pinprick stars, the great ring, its orbiting gleam, a breathing halo */
+.fx { background-image:
+  radial-gradient(1px 1px at 14% 22%, rgba(255,255,255,.55), transparent 60%),
+  radial-gradient(1px 1px at 33% 71%, rgba(255,255,255,.4), transparent 60%),
+  radial-gradient(1.4px 1.4px at 57% 13%, rgba(255,255,255,.5), transparent 60%),
+  radial-gradient(1px 1px at 72% 48%, rgba(255,255,255,.36), transparent 60%),
+  radial-gradient(1px 1px at 88% 27%, rgba(255,255,255,.5), transparent 60%),
+  radial-gradient(1.4px 1.4px at 93% 80%, rgba(255,255,255,.34), transparent 60%),
+  radial-gradient(1px 1px at 24% 92%, rgba(255,255,255,.36), transparent 60%),
+  radial-gradient(1px 1px at 46% 40%, rgba(255,255,255,.3), transparent 60%); }
+.fx-a { width: 96vmin; height: 96vmin; left: 50%; top: 50%; margin: -48vmin 0 0 -48vmin;
+        border-radius: 50%; border: 7px solid rgba(235, 241, 245, .045);
+        box-shadow: inset 0 0 0 1px rgba(126, 241, 241, .07); }
+.fx-a::before { content: ""; position: absolute; inset: -7px; border-radius: 50%;
+                background: radial-gradient(9px 9px at 50% 0, rgba(255,255,255,.9), rgba(126,241,241,.35) 45%, transparent 72%);
+                animation: gleam 14s linear infinite; }
+.fx-a::after { content: ""; position: absolute; inset: -7px; border-radius: 50%;
+               border: 7px solid transparent; border-top-color: rgba(126, 241, 241, .5);
+               border-right-color: rgba(158, 117, 240, .38); transform: rotate(-24deg);
+               filter: blur(.4px) drop-shadow(0 0 10px rgba(126, 241, 241, .45)); }
+@keyframes gleam { to { transform: rotate(360deg); } }
+.fx-b { width: 74vmin; height: 74vmin; left: 50%; top: 50%; margin: -37vmin 0 0 -37vmin; border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(126, 241, 241, .12), transparent 70%);
+        filter: blur(30px); animation: breathe 7s ease-in-out infinite alternate; }
+@keyframes breathe { from { transform: scale(.92); opacity: .7; } to { transform: scale(1.08); opacity: 1; } }
+.fx-c { left: -10vw; bottom: -22vh; width: 80vw; height: 52vh; border-radius: 50%; filter: blur(70px); opacity: .5;
+        background: radial-gradient(closest-side, rgba(158, 117, 240, .5), transparent 72%); }
+.fx-over { background: radial-gradient(120% 100% at 50% 50%, transparent 58%, rgba(0, 0, 0, .35)); }
+
+/* chrome */
+.brand-mark { border-radius: 50%; background: conic-gradient(from -90deg, #7ef1f1, #9e75f0 62%, rgba(255,255,255,.1) 62%);
+              color: #ebf1f5; font-weight: 300; box-shadow: inset 0 0 0 4px #16202a, 0 0 22px rgba(126, 241, 241, .3); }
+.brand-name { font-weight: 400; letter-spacing: .04em; }
+.nav-item { border-radius: 999px; padding-left: 14px; }
+.nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 500;
+                   box-shadow: inset 0 0 0 1px rgba(126, 241, 241, .22); }
+.side-card { border-radius: 18px; background: rgba(255, 255, 255, .04); }
+.avatar { box-shadow: inset 0 0 0 1px rgba(126, 241, 241, .3); }
+
+.page-title { font-weight: 300; }
+.page-sub { font-style: italic; font-family: var(--font-display); }
+.page-sub::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%;
+                    background: var(--accent); box-shadow: 0 0 0 0 rgba(126, 241, 241, .5); animation: pulse 3.6s ease-out infinite; }
+@keyframes pulse { to { box-shadow: 0 0 0 10px rgba(126, 241, 241, 0); } }
+
+.btn, .input, .tabs, .tab, .search { border-radius: 999px; }
+.btn { font-weight: 500; letter-spacing: .04em; }
+.btn-primary { background: linear-gradient(100deg, #7ef1f1, #9e75f0); border: 0; color: #0d181d;
+               box-shadow: 0 12px 28px -14px rgba(126, 241, 241, .8); }
+.btn-ghost { background: rgba(255, 255, 255, .05); backdrop-filter: var(--blur); }
+.tab.active { background: rgba(255, 255, 255, .12); box-shadow: none; }
+
+/* thin numerals, each card carrying its own slice of ring */
+.kpi-value { font-family: var(--font-body); font-weight: 200; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.kpi::after { content: ""; position: absolute; left: var(--pad); right: var(--pad); bottom: 12px; height: 2px; border-radius: 2px;
+              background: linear-gradient(90deg, #7ef1f1, #9e75f0) left / 72% 100% no-repeat, rgba(255, 255, 255, .07); }
+.kpi:nth-child(2)::after { background-size: 46% 100%; }
+.kpi:nth-child(3)::after { background-size: 88% 100%; }
+.kpi:nth-child(4)::after { background-size: 31% 100%; }
+.kpi { padding-bottom: 30px; }
+.spark-line { stroke-width: 1.4; filter: drop-shadow(0 0 5px rgba(126, 241, 241, .6)); }
+.kpi:nth-child(3) .spark-line { stroke: var(--accent-2); }
+
+.panel-title { font-weight: 400; letter-spacing: .01em; font-size: 16px; }
+.panel-sub { font-style: italic; }
+.chart-grid line { stroke-dasharray: 1 7; stroke-linecap: round; }
+.chart-line { filter: drop-shadow(0 0 6px rgba(126, 241, 241, .55)); }
+.chart-area { fill: rgba(126, 241, 241, .09); }
+.chart-line-2 { stroke: var(--accent-2); stroke-dasharray: 2 8; }
+.chart-dot { fill: #121c21; stroke: var(--accent); filter: drop-shadow(0 0 8px rgba(126, 241, 241, .8)); }
+.bar-track { height: 6px; background: rgba(255, 255, 255, .07); }
+.bar { background: linear-gradient(90deg, rgba(158, 117, 240, .55), var(--accent-2)); }
+.bar-accent { background: linear-gradient(90deg, #9e75f0, #7ef1f1); }
+.progress > i { background: linear-gradient(90deg, #9e75f0, #7ef1f1); }
+.tag { border-color: currentColor; font-weight: 500; letter-spacing: .04em; }
+
+.feed-dot { box-shadow: 0 0 0 3px rgba(126, 241, 241, .12), 0 0 12px rgba(126, 241, 241, .7); }
+.table strong { font-weight: 500; }
+.table th { font-weight: 500; }
+
+/* round intention checkboxes: the dot scales in */
+.check { border-radius: 50%; border-width: 1px; border-color: var(--ink-3); }
+.task.done .check { background: none; border-color: var(--accent); }
+.task.done .check::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+                           box-shadow: 0 0 8px rgba(126, 241, 241, .8); }
+.task { border-radius: 999px; padding-left: 12px; }
+
+.col { background: rgba(255, 255, 255, .03); border-radius: 22px; backdrop-filter: var(--blur); }
+.col-title { font-family: var(--font-body); font-weight: 500; }
+.deal-hot { border-color: rgba(126, 241, 241, .45); box-shadow: var(--shadow), 0 0 30px -10px rgba(126, 241, 241, .5); }
+.deal-name { font-weight: 500; }
+.stylebar { backdrop-filter: var(--blur); }
+
+@media (prefers-reduced-motion: reduce) { .fx-a::before, .fx-b { animation: none; } }

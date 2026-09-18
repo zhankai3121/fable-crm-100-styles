@@ -1,0 +1,127 @@
+/* 026 · Form Follows Function? — Swiss Grid Lecture Poster
+   A white A-series sheet on a neutral grey desk: Helvetica flush-left, hairline rules, one red
+   (#e30613), a colossal multiply-blend numeral behind the type and the 12-column red grid plus
+   cyan baseline showing faintly through the page. */
+
+:root {
+  --bg: #d9d9d9;
+  --surface: #ffffff;
+  --surface-2: #f4f4f4;
+  --side-bg: #ffffff;
+  --side-ink: #111111;
+  --ink: #111111;
+  --ink-2: #111111;
+  --ink-3: #8a8a8a;
+  --line: #e9e9e9;
+  --accent: #e30613;
+  --accent-ink: #ffffff;
+  --accent-2: #111111;
+  --accent-soft: rgba(227, 6, 19, .1);
+  --ok: #111111; --warn: #e30613; --danger: #ffffff; --info: #5c5c5c;
+  --ok-soft: #e9e9e9; --warn-soft: rgba(227, 6, 19, .14);
+  --danger-soft: #e30613; --info-soft: #f4f4f4;
+  --font-body: "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Helvetica Neue", Helvetica, Arial, ui-sans-serif, sans-serif;
+  --font-mono: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fs: 13px;
+  --title-size: 52px; --title-weight: 700; --title-tracking: -.045em;
+  --label-case: uppercase; --label-tracking: .1em;
+  --kpi-size: 46px;
+  --radius: 0px; --radius-sm: 0px; --radius-pill: 0px;
+  --border-w: 1px;
+  --shadow: none;
+  --shadow-hover: none;
+  --gap: 20px; --pad: 20px; --side-w: 216px;
+  --chart-stroke: 2;
+}
+
+body { background: #d9d9d9; }
+
+/* the grey desk, the sheet's deep drop shadow, the exposed 12-column red grid + cyan baseline */
+.fx { background: linear-gradient(180deg, #e2e2e2, #cfcfcf); }
+.fx-a { left: var(--side-w); right: 0; top: 0; bottom: 0; opacity: .1;
+        background: repeating-linear-gradient(90deg, #e30613 0 1px, transparent 1px calc(100% / 12)); background-size: 100% 100%; }
+.fx-b { inset: 0; opacity: .07; background: repeating-linear-gradient(180deg, #00b3d6 0 1px, transparent 1px 8px); }
+/* the colossal numeral, multiply-blended behind the sheet */
+.fx-c { left: 2vw; bottom: -16vh; font: 700 62vh/0.8 "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: -.07em; color: #e30613; opacity: .16; mix-blend-mode: multiply;
+        animation: numeral 26s ease-in-out infinite alternate; }
+.fx-c::before { content: "12"; }
+@keyframes numeral { to { transform: translateX(6vw); } }
+
+.sidebar { border-right: 1px solid #111111; }
+.brand-mark { border-radius: 0; background: #e30613; font-weight: 700; font-size: 20px; letter-spacing: -.04em; }
+.brand-name { text-transform: uppercase; letter-spacing: -.02em; font-weight: 700; }
+.brand-sub { text-transform: uppercase; letter-spacing: .12em; font-size: 9.5px; }
+.nav-label { color: #8a8a8a; border-top: 1px solid #111111; margin-top: 8px; }
+.nav-item { border-radius: 0; text-transform: uppercase; letter-spacing: .04em; font-size: 12px; padding-left: 0; }
+.nav-item:hover { background: transparent; color: #e30613; }
+.nav-item.active { background: transparent; color: #e30613; border-color: transparent; border-left: 3px solid #e30613; padding-left: 7px; }
+.side-card { border: 0; border-top: 1px solid #111111; border-radius: 0; padding: 12px 0 0; }
+.avatar { border-radius: 0; background: #111111; color: #ffffff; }
+
+.topbar { border-bottom: 3px solid #111111; margin-bottom: 22px; }
+.page-title { white-space: nowrap; text-transform: uppercase; }
+.page-title::after { content: ""; display: inline-block; width: 16px; height: 16px; margin-left: 12px; background: #e30613; vertical-align: 12px; }
+.page-sub { text-transform: uppercase; letter-spacing: .1em; font-size: 10.5px; color: #8a8a8a; margin-top: 7px; }
+.btn { border-radius: 0; text-transform: uppercase; letter-spacing: .09em; font-size: 11px; border: 1px solid #111111;
+       position: relative; z-index: 0; overflow: hidden; }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #e30613; transform: scaleX(0); transform-origin: left;
+               transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.btn:hover::before { transform: scaleX(1); }
+.btn:hover { color: #ffffff; border-color: #e30613; }
+.btn-primary { background: #e30613; border-color: #e30613; }
+.btn-ghost { background: #ffffff; color: #111111; }
+.input { border-radius: 0; background: #ffffff; border-color: #111111; }
+.link { text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
+
+.panel, .kpi, .deal { border-color: #111111; }
+.panel-head { border-bottom: 1px solid #111111; padding-bottom: 10px; }
+.panel-title { text-transform: uppercase; letter-spacing: -.01em; font-weight: 700; font-size: 16px; }
+.panel-sub { text-transform: uppercase; letter-spacing: .1em; font-size: 10px; }
+.kpi { border-color: #111111; }
+.kpi:first-child { background: #111111; color: #ffffff; }
+.kpi:first-child .kpi-value, .kpi:first-child .kpi-label, .kpi:first-child .kpi-note { color: #ffffff; }
+.kpi:first-child .spark-line { stroke: #e30613; }
+.kpi-value { font-weight: 700; letter-spacing: -.05em; }
+.kpi-label { color: #8a8a8a; }
+.kpi-delta { font-weight: 700; }
+.kpi-delta.up { color: #111111; } .kpi-delta.down { color: #e30613; }
+.spark-line { stroke: #111111; stroke-width: 1.5; stroke-linecap: butt; stroke-linejoin: miter; }
+
+.tabs { border-radius: 0; background: #ffffff; border-color: #111111; padding: 0; gap: 0; }
+.tab { border-radius: 0; text-transform: uppercase; letter-spacing: .08em; font-size: 10.5px; padding: 5px 11px; }
+.tab.active { background: #e30613; color: #ffffff; box-shadow: none; } .tab.active b { color: #ffffff; }
+.chart-grid line { stroke: #e9e9e9; }
+.chart-area { fill: rgba(227, 6, 19, .12); }
+.chart-line { stroke: #e30613; stroke-linecap: butt; stroke-linejoin: miter; }
+.chart-line-2 { stroke: #111111; stroke-width: 1; stroke-dasharray: 3 3; }
+.chart-dot { fill: #ffffff; stroke: #e30613; stroke-width: 2; }
+.swatch { border-radius: 0; } .swatch-2 { background: #111111; }
+.chart-x, .legend { text-transform: uppercase; letter-spacing: .08em; font-size: 10px; }
+.bar-track { height: 14px; border-radius: 0; background: #f0f0f0; }
+.bar { border-radius: 0; background: #111111; }
+.bar-accent { background: #e30613; }
+.bar-label { text-transform: uppercase; letter-spacing: .06em; font-size: 10.5px; }
+
+.table th { color: #111111; border-bottom: 2px solid #111111; }
+.table td { border-bottom-color: #e9e9e9; }
+.table tbody tr:hover { background: rgba(227, 6, 19, .06); }
+.table .num { font-variant-numeric: tabular-nums; }
+.tag { border-radius: 0; text-transform: uppercase; letter-spacing: .08em; padding: 2px 7px; }
+.tag-ok { border-color: #111111; } .tag-info { border-color: #8a8a8a; }
+.feed-item::before { background: #111111; }
+.feed-dot { border-radius: 0; background: #e30613; box-shadow: none; }
+.check { border-radius: 0; border-color: #111111; }
+.task.done .check { background: #e30613; border-color: #e30613; }
+.col { border-radius: 0; background: #ffffff; border-color: #111111; }
+.col-head { border-bottom: 1px solid #111111; }
+.col-count { border-radius: 0; background: #111111; color: #ffffff; }
+.deal-hot { border-width: 3px; border-color: #e30613; }
+.deal-name { text-transform: uppercase; letter-spacing: -.01em; }
+.progress { border-radius: 0; background: #e9e9e9; }
+.progress > i { border-radius: 0; background: #e30613; }
+.pager { border-top: 2px solid #111111; text-transform: uppercase; letter-spacing: .08em; }
+.stylebar { border-radius: 0; border-color: #111111; box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) { .fx-c { animation: none; } }

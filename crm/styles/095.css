@@ -1,0 +1,130 @@
+/* 095 · Tension — Generative String Art Loom
+   Warm linen with a woven cross-hatch, thousands of straight brass threads radiating from two nails
+   behind the app, a painted wooden board in the corner, a deep moss-green sidebar with brass rings,
+   Georgia serif headings over an italic moss phrase, steel nail-head dots and hairline threads. */
+
+:root {
+  --bg: #efe7d8;
+  --surface: #faf6ec;
+  --surface-2: #e8dfcc;
+  --side-bg: #2f4a3e;
+  --side-ink: #d8dfd2;
+  --top-bg: transparent;
+  --ink: #22201c; --ink-2: #4a463e; --ink-3: #7a7266;
+  --line: #d3c8b1;
+  --accent: #b98a3a; --accent-ink: #fffaf0; --accent-2: #2f4a3e; --accent-soft: rgba(185, 138, 58, .15);
+  --ok: #2f4a3e; --warn: #8a6420; --danger: #a3122a; --info: #3a281c;
+  --ok-soft: rgba(47, 74, 62, .14); --warn-soft: rgba(226, 184, 98, .3);
+  --danger-soft: rgba(163, 18, 42, .12); --info-soft: rgba(58, 40, 28, .1);
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 14px;
+  --title-size: 32px; --title-weight: 400; --title-tracking: -.01em;
+  --label-tracking: .14em;
+  --kpi-size: 32px;
+  --radius: 4px; --radius-sm: 3px; --radius-pill: 999px;
+  --border-w: 1px;
+  --shadow: 0 1px 1px rgba(58, 40, 28, .06), 0 10px 22px -16px rgba(58, 40, 28, .5);
+  --shadow-hover: 0 2px 3px rgba(58, 40, 28, .1), 0 18px 30px -18px rgba(58, 40, 28, .6);
+  --pad: 18px; --gap: 16px;
+  --chart-stroke: 1.6;
+}
+
+body { background: #efe7d8; }
+
+/* linen weave, two nail fans of straight threads, a painted board */
+.fx { background-image:
+  radial-gradient(60% 45% at 30% 12%, rgba(255, 255, 255, .7), transparent 70%),
+  repeating-linear-gradient(0deg, rgba(122, 114, 102, .07) 0 1px, transparent 1px 4px),
+  repeating-linear-gradient(90deg, rgba(122, 114, 102, .07) 0 1px, transparent 1px 4px); }
+.fx-a { width: 190vmax; height: 190vmax; left: -46vmax; top: -118vmax; opacity: .55;
+        background: repeating-conic-gradient(from 12deg, rgba(34, 32, 28, .7) 0 .08deg, transparent .08deg 1.15deg); }
+.fx-b { width: 170vmax; height: 170vmax; right: -62vmax; bottom: -104vmax; opacity: .45;
+        background: repeating-conic-gradient(from 3deg, rgba(163, 18, 42, .75) 0 .07deg, transparent .07deg 1.55deg); }
+.fx-c { right: -90px; bottom: -110px; width: 460px; height: 460px; border-radius: 18px; transform: rotate(-5deg); opacity: .8;
+        background:
+          radial-gradient(closest-side, rgba(255, 255, 255, .1), rgba(58, 40, 28, .35) 92%),
+          repeating-linear-gradient(88deg, rgba(58, 40, 28, .16) 0 2px, transparent 2px 9px),
+          linear-gradient(120deg, #d9bb8a, #c2a173);
+        box-shadow: 0 26px 46px -26px rgba(34, 32, 28, .6); }
+.fx-c::before { content: ""; position: absolute; left: 26%; top: 34%; width: 74px; height: 42px; border-radius: 50%;
+                background: radial-gradient(closest-side, rgba(58, 40, 28, .5), transparent 78%); }
+.fx-over { background: radial-gradient(130% 110% at 50% 40%, transparent 62%, rgba(58, 40, 28, .18)); }
+
+/* moss bench, brass fittings */
+.sidebar { border-right: 1px solid #22201c; box-shadow: inset -6px 0 14px -12px rgba(0, 0, 0, .8); }
+.brand-mark { background: linear-gradient(145deg, #e2b862, #b98a3a 60%, #8a6420); color: #22201c;
+              font-family: var(--font-display); font-weight: 700; border-radius: 50%;
+              box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 2px 4px rgba(0, 0, 0, .4); }
+.brand-name { color: #f2ead7; font-family: var(--font-display); font-weight: 400; letter-spacing: .02em; }
+.brand-sub { color: #e2b862; font-style: italic; }
+.nav-label { color: #9fb0a2; }
+.nav-item { border-radius: 2px; }
+.nav-item:hover { background: rgba(226, 184, 98, .12); }
+.nav-item.active { background: rgba(226, 184, 98, .16); color: #e2b862; border-color: rgba(226, 184, 98, .5); font-weight: 600; }
+.nav-count { color: #9fb0a2; }
+.side-card { background: rgba(255, 255, 255, .06); border-color: rgba(226, 184, 98, .35); border-radius: 3px; }
+.side-card-name { color: #f2ead7; } .side-card-role { color: #9fb0a2; }
+.avatar { background: radial-gradient(circle at 34% 30%, #f0dcae, #b98a3a 70%); color: #22201c;
+          box-shadow: inset 0 0 0 1px rgba(58, 40, 28, .4), 0 1px 2px rgba(0, 0, 0, .35); }
+
+.page-title { font-family: var(--font-display); }
+.page-sub { font-family: var(--font-display); font-style: italic; color: #2f4a3e; font-size: 14px; }
+.panel-title { font-family: var(--font-display); font-weight: 400; font-size: 17px; }
+.panel-sub { font-family: var(--font-display); font-style: italic; color: #2f4a3e; }
+.panel-head { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.col-title { font-family: var(--font-display); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 15px; }
+
+.btn { border-radius: 2px; font-weight: 600; letter-spacing: .02em; }
+.btn-primary { background: linear-gradient(180deg, #cb9c46, #a87a2e); border-color: #8a6420;
+               box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45); }
+.btn-ghost { background: #faf6ec; }
+.input { background: #faf6ec; border-radius: 2px; }
+.tabs { background: #e8dfcc; border-radius: 2px; }
+.tab.active { background: #faf6ec; }
+
+.kpi { border-top: 3px solid #2f4a3e; }
+.kpi:nth-child(2) { border-top-color: #b98a3a; }
+.kpi:nth-child(3) { border-top-color: #a3122a; }
+.kpi:nth-child(4) { border-top-color: #3a281c; }
+.kpi-value { font-family: var(--font-display); font-weight: 400; letter-spacing: -.01em; }
+.kpi-label { font-family: var(--font-body); }
+.spark-line { stroke: #22201c; stroke-width: 1.2; }
+.kpi:nth-child(3) .spark-line { stroke: #a3122a; }
+
+.chart-grid line { stroke-dasharray: 2 5; }
+.chart-area { fill: rgba(185, 138, 58, .14); }
+.chart-line { stroke: #22201c; stroke-width: 1.6; }
+.chart-line-2 { stroke: #a3122a; stroke-width: 1.1; stroke-dasharray: 4 5; }
+.chart-dot { fill: #faf6ec; stroke: #b98a3a; stroke-width: 2; }
+/* stage bars are single taut threads pinned between two nails */
+.bar-track { height: 3px; background: rgba(122, 114, 102, .22); overflow: visible; }
+.bar { height: 3px; background: #2f4a3e; box-shadow: 0 1px 0 rgba(34, 32, 28, .35); position: relative; }
+.bar::after { content: ""; position: absolute; right: -4px; top: -2.5px; width: 8px; height: 8px; border-radius: 50%;
+              background: radial-gradient(circle at 35% 30%, #fff, #9a9a93 55%, #5c5c56);
+              box-shadow: 1px 1px 2px rgba(34, 32, 28, .5); }
+.bar-accent { background: #b98a3a; }
+.bar-label { font-family: var(--font-display); }
+.bar-val { color: #22201c; }
+
+.table th { font-family: var(--font-body); border-bottom-color: #22201c; }
+.table strong { font-family: var(--font-display); font-weight: 400; font-size: 15px; }
+.table td { border-bottom-color: rgba(211, 200, 177, .8); }
+.table tbody tr:hover { background: rgba(226, 184, 98, .15); }
+.tag { border-radius: 2px; border-color: currentColor; font-weight: 600; }
+
+.feed-item::before { background: repeating-linear-gradient(180deg, #7a7266 0 3px, transparent 3px 6px); }
+.feed-dot { background: radial-gradient(circle at 35% 30%, #fff, #9a9a93 55%, #4f4f49);
+            box-shadow: 1px 1px 2px rgba(34, 32, 28, .55), 0 0 0 3px rgba(185, 138, 58, .15); }
+.check { border-radius: 2px; border-color: #7a7266; }
+.task.done .check { background: #2f4a3e; border-color: #2f4a3e; color: #f2ead7; }
+
+.col { background: rgba(232, 223, 204, .7); border-radius: 4px; border-style: solid; }
+.deal { border-radius: 3px; }
+.deal-name { font-family: var(--font-display); font-weight: 400; font-size: 15px; }
+.deal-hot { border-color: #b98a3a; box-shadow: var(--shadow), inset 0 0 0 1px rgba(185, 138, 58, .5); }
+.progress { height: 3px; background: rgba(122, 114, 102, .22); }
+.progress > i { background: #b98a3a; }
+.pager { border-top-color: #22201c; }
+.stylebar { border-radius: 3px; }

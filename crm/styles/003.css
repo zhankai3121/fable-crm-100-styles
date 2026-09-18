@@ -1,0 +1,116 @@
+/* 003 · Softdesk 4 — Neumorphic Audio Console
+   One sheet of warm grey #e0e5ec; nothing has an edge, everything is extruded or pressed
+   by paired white / #a3b1c6 shadows. Coral pointers, teal fader fill, LED-segment meters. */
+
+:root {
+  --bg: #e0e5ec;
+  --surface: #e0e5ec;
+  --surface-2: #dce1e9;
+  --side-bg: #e0e5ec;
+  --side-ink: #6b7a90;
+  --ink: #3d4a5c; --ink-2: #6b7a90; --ink-3: #97a4b8;
+  --line: rgba(163, 177, 198, .35);
+  --accent: #ff7a59; --accent-ink: #ffffff; --accent-2: #4fd1c5;
+  --accent-soft: rgba(255, 122, 89, .16);
+  --ok: #2f8f46; --warn: #9a7112; --danger: #c93a3a; --info: #2c8b86;
+  --ok-soft: rgba(94, 227, 106, .3); --warn-soft: rgba(255, 200, 87, .34);
+  --danger-soft: rgba(255, 77, 77, .22); --info-soft: rgba(79, 209, 197, .26);
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  --fs: 14px;
+  --title-size: 30px; --title-weight: 600; --title-tracking: -.01em;
+  --label-tracking: .12em;
+  --kpi-size: 32px;
+  --radius: 28px; --radius-sm: 16px;
+  --border-w: 0px;
+  --shadow: 9px 9px 18px #a3b1c6, -9px -9px 18px #ffffff;
+  --shadow-hover: 12px 12px 22px #9dabc0, -12px -12px 22px #ffffff;
+  --pad: 20px; --gap: 18px;
+  --chart-stroke: 3;
+}
+
+/* the desk: a faint top-left key light plus two ghost knob discs pressed into the panel */
+.fx { background: radial-gradient(120% 90% at 18% 0%, #e9eef5 0%, #e0e5ec 46%, #d6dbe4 100%); }
+.fx-a { width: 520px; height: 520px; left: -130px; bottom: -160px; border-radius: 50%;
+        background: linear-gradient(145deg, #e6ebf2, #d7dce4);
+        box-shadow: 26px 26px 52px #c3cbd8, -26px -26px 52px #f2f6fb; opacity: .75; }
+.fx-b { width: 300px; height: 300px; right: 6%; top: 12%; border-radius: 50%;
+        background: linear-gradient(145deg, #d8dde5, #e6ebf2);
+        box-shadow: inset 14px 14px 26px #c3cbd8, inset -14px -14px 26px #f5f8fc; opacity: .7; }
+.fx-b::after { content: ""; position: absolute; inset: 38%; border-radius: 50%;
+               background: conic-gradient(from 200deg, rgba(79,209,197,.55) 0 62%, transparent 62%);
+               -webkit-mask: radial-gradient(circle, transparent 66%, #000 68%);
+               mask: radial-gradient(circle, transparent 66%, #000 68%); }
+.fx-c { width: 46px; height: 260px; right: 20%; bottom: 14%; border-radius: 23px;
+        background: #d9dee6; box-shadow: inset 6px 6px 12px #bcc5d2, inset -6px -6px 12px #f4f7fb; opacity: .6; }
+
+/* everything raised, nothing bordered */
+.sidebar { border-right: 0; box-shadow: 10px 0 24px -18px #a3b1c6; }
+.brand-mark { border-radius: 14px; background: linear-gradient(145deg, #e6ebf2, #d5dae2); color: #ff7a59;
+              box-shadow: 5px 5px 10px #a3b1c6, -5px -5px 10px #ffffff; }
+.nav-item { border-radius: 14px; }
+.nav-item:hover { background: transparent; box-shadow: 4px 4px 9px #bcc5d2, -4px -4px 9px #f7fafd; }
+.nav-item.active { background: transparent; color: #ff7a59;
+                   box-shadow: inset 4px 4px 9px #bcc5d2, inset -4px -4px 9px #f7fafd; }
+.nav-item.active .nav-ico { color: #4fd1c5; }
+.side-card { box-shadow: inset 5px 5px 11px #c3cbd8, inset -5px -5px 11px #f5f8fc; }
+.avatar { background: linear-gradient(145deg, #e6ebf2, #d5dae2); color: #6b7a90;
+          box-shadow: 3px 3px 7px #b4bfcd, -3px -3px 7px #fbfdff; }
+
+.page-title { text-shadow: 1px 1px 2px #ffffff, -1px -1px 2px rgba(163,177,198,.55); }
+.page-sub::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%;
+                    background: #5ee36a; box-shadow: 0 0 6px #5ee36a; vertical-align: 1px; }
+.input { box-shadow: inset 5px 5px 10px #c3cbd8, inset -5px -5px 10px #f5f8fc; }
+.input:focus { box-shadow: inset 5px 5px 10px #c3cbd8, inset -5px -5px 10px #f5f8fc, 0 0 0 3px rgba(79,209,197,.35); }
+.btn { box-shadow: 5px 5px 11px #b4bfcd, -5px -5px 11px #fbfdff; }
+.btn:hover { filter: none; }
+.btn:active { box-shadow: inset 5px 5px 11px #c3cbd8, inset -5px -5px 11px #f5f8fc; transform: scale(.97); }
+.btn-primary { background: linear-gradient(145deg, #ff8f72, #f06a49); }
+.btn-ghost { background: #e0e5ec; }
+.btn-ghost.active { background: #e0e5ec; color: #ff7a59; box-shadow: inset 4px 4px 9px #c3cbd8, inset -4px -4px 9px #f5f8fc; }
+.tabs { background: #e0e5ec; box-shadow: inset 4px 4px 9px #c3cbd8, inset -4px -4px 9px #f5f8fc; }
+.tab.active { background: #e0e5ec; color: #3d4a5c; box-shadow: 4px 4px 8px #b9c3d0, -4px -4px 8px #fafcff; }
+.link { color: #2c8b86; }
+
+.kpi-value { font-variant-numeric: tabular-nums; letter-spacing: -.015em; }
+.kpi-delta { padding: 2px 8px; border-radius: 999px; background: #e0e5ec;
+             box-shadow: inset 3px 3px 6px #c8d0dc, inset -3px -3px 6px #f5f8fc; }
+.spark-line { stroke: #ff7a59; stroke-width: 2.5; }
+.kpi:nth-child(2) .spark-line, .kpi:nth-child(4) .spark-line { stroke: #4fd1c5; }
+
+.chart-grid line { stroke: rgba(163,177,198,.45); stroke-dasharray: 1 5; }
+.chart-line { stroke: #4fd1c5; filter: drop-shadow(2px 3px 4px rgba(163,177,198,.8)); }
+.chart-line-2 { stroke: #ff7a59; stroke-width: 2; stroke-dasharray: 4 6; }
+.chart-area { fill: rgba(79, 209, 197, .16); }
+.chart-dot { fill: #e0e5ec; stroke: #ff7a59; }
+.swatch { background: #4fd1c5; box-shadow: 0 0 6px rgba(79,209,197,.6); } .swatch-2 { background: #ff7a59; box-shadow: none; }
+
+/* stage bars become 14-segment LED meters in recessed troughs */
+.bar-track { position: relative; height: 16px; border-radius: 8px; background: #d5dae2;
+             box-shadow: inset 4px 4px 8px #bcc5d2, inset -4px -4px 8px #f2f5fa; }
+.bar { background: linear-gradient(90deg, #5ee36a 0 62%, #ffc857 62% 82%, #ff4d4d 82%); border-radius: 8px; }
+.bar-accent { background: linear-gradient(90deg, #4fd1c5, #2c8b86); }
+.bar-track::after { content: ""; position: absolute; inset: 0; border-radius: 8px;
+                    background: repeating-linear-gradient(90deg, transparent 0 9px, #d9dee6 9px 12px); }
+.bar-val { color: #3d4a5c; }
+
+.table th { color: #97a4b8; border-bottom: 1px solid rgba(163,177,198,.4); }
+.table td { border-bottom: 1px solid rgba(163,177,198,.28); }
+.table tbody tr:hover { background: rgba(255,255,255,.55); }
+.tag { box-shadow: inset 2px 2px 5px rgba(163,177,198,.5), inset -2px -2px 5px rgba(255,255,255,.9); }
+
+.feed-item::before { background: rgba(163,177,198,.5); }
+.feed-dot { background: #ff7a59; box-shadow: 0 0 0 3px rgba(255,122,89,.18), 2px 2px 5px #bcc5d2; }
+.check { border: 0; border-radius: 7px; box-shadow: inset 3px 3px 6px #c3cbd8, inset -3px -3px 6px #f5f8fc; }
+.task.done .check { background: linear-gradient(145deg, #5fdfd4, #3fb8ad); color: #fff;
+                    box-shadow: 3px 3px 6px #b4bfcd, -3px -3px 6px #fbfdff; }
+.task:hover { background: transparent; box-shadow: inset 3px 3px 7px #c8d0dc, inset -3px -3px 7px #f5f8fc; }
+
+.col { background: #e0e5ec; box-shadow: inset 7px 7px 14px #c6cedb, inset -7px -7px 14px #f4f7fb; }
+.col-count { background: #e0e5ec; box-shadow: 3px 3px 6px #b9c3d0, -3px -3px 6px #fafcff; }
+.deal:hover { transform: translateY(-2px); }
+.deal-hot { box-shadow: var(--shadow), 0 0 0 2px rgba(255,122,89,.45); }
+.progress { height: 8px; background: #d5dae2; box-shadow: inset 3px 3px 6px #bcc5d2, inset -3px -3px 6px #f2f5fa; }
+.progress > i { background: linear-gradient(90deg, #4fd1c5, #ff7a59); }
+.pager { border-top: 1px solid rgba(163,177,198,.35); }
+.stylebar { background: #e0e5ec; }

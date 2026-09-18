@@ -1,0 +1,155 @@
+/* 092 · Grain & Ligature — Gradient Type Foundry Hero
+   Night studio: ink black #07060a, pale lilac-white #f3ecf7, hairlines at 12%, and one luminous
+   gradient (peach #ffb28a → magenta #ff3fa4 → violet #7b4dff → ice #a8f0ff) that runs through the
+   title, KPI figures and charts. A giant 900-weight ampersand glows behind a filmic grain overlay. */
+
+:root {
+  --bg: #07060a;
+  --surface: rgba(255, 255, 255, .035);
+  --surface-2: rgba(255, 255, 255, .06);
+  --side-bg: #07060a;
+  --side-ink: rgba(243, 236, 247, .55);
+  --ink: #f3ecf7;
+  --ink-2: rgba(243, 236, 247, .72);
+  --ink-3: rgba(243, 236, 247, .45);
+  --line: rgba(243, 236, 247, .12);
+  --accent: #ff3fa4; --accent-ink: #07060a; --accent-2: #a8f0ff;
+  --accent-soft: rgba(255, 63, 164, .16);
+  --ok: #a8f0ff; --warn: #ffb28a; --danger: #ff3fa4; --info: #9b78ff;
+  --ok-soft: rgba(168, 240, 255, .12); --warn-soft: rgba(255, 178, 138, .14);
+  --danger-soft: rgba(255, 63, 164, .16); --info-soft: rgba(123, 77, 255, .2);
+  --font-body: ui-sans-serif, system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: ui-sans-serif, system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, "Courier New", monospace;
+  --fs: 13.5px;
+  --title-size: 46px; --title-weight: 900; --title-tracking: -.045em;
+  --label-case: uppercase; --label-tracking: .28em;
+  --kpi-size: 40px;
+  --radius: 0px; --radius-sm: 0px; --radius-pill: 999px;
+  --shadow: none;
+  --shadow-hover: 0 24px 50px -26px rgba(255, 63, 164, .55), inset 0 0 0 1px rgba(255, 63, 164, .3);
+  --pad: 20px;
+  --chart-stroke: 2;
+}
+
+body { background: #07060a; }
+
+/* the specimen glyph, a cursor-light glow and the printed grain */
+.fx-a { right: -6vw; top: -14vh; font: 900 108vh/1 ui-sans-serif, system-ui, "Helvetica Neue", Arial, sans-serif;
+        letter-spacing: -.06em; opacity: .1;
+        background: linear-gradient(140deg, #ffb28a, #ff3fa4 32%, #7b4dff 64%, #a8f0ff);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        animation: glyph-float 14s ease-in-out infinite alternate; }
+.fx-a::before { content: "&"; }
+.fx-b { left: 8%; top: -20vh; width: 70vw; height: 90vh; filter: blur(90px); opacity: .34;
+        background: radial-gradient(closest-side, rgba(255, 63, 164, .8), transparent 70%);
+        animation: light-sweep 22s ease-in-out infinite alternate; }
+.fx-c { right: -10vw; bottom: -24vh; width: 60vw; height: 70vh; filter: blur(90px); opacity: .3;
+        background: radial-gradient(closest-side, rgba(123, 77, 255, .8), transparent 70%); }
+@keyframes glyph-float { to { transform: translateY(-3vh) rotate(-1.5deg); } }
+@keyframes light-sweep { to { transform: translate(18vw, 10vh); } }
+.fx-over { opacity: .25; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url%28%23g%29' opacity='.6'/%3E%3C/svg%3E");
+  background-size: 180px 180px; }
+
+.sidebar { border-right: 1px solid rgba(243, 236, 247, .12); }
+.brand-mark { background: linear-gradient(140deg, #ffb28a, #ff3fa4 45%, #7b4dff); color: #07060a; font-weight: 900; font-size: 18px; }
+.brand-name { font-family: Georgia, "Iowan Old Style", serif; font-style: italic; font-weight: 400; font-size: 17px; letter-spacing: -.01em; }
+.brand-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .3em; font-size: 8.5px; }
+.nav-label { font-size: 9px; letter-spacing: .3em; }
+.nav-item { text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 600; border-radius: 0; padding-left: 0;
+            border: 0; border-bottom: 1px solid transparent; }
+.nav-item:hover { background: transparent; color: var(--ink); border-bottom-color: rgba(243, 236, 247, .35); }
+.nav-item.active { background: transparent; color: #f3ecf7; border-bottom: 1px solid #ff3fa4; }
+.nav-item.active .nav-ico { color: #ff3fa4; }
+.side-card { border-radius: 0; background: transparent; border-color: rgba(243, 236, 247, .12); }
+.side-card-name { font-family: Georgia, serif; font-style: italic; font-weight: 400; font-size: 14px; }
+.avatar { background: linear-gradient(140deg, #ff3fa4, #7b4dff); color: #07060a; font-weight: 800; }
+
+/* the hero word: gradient clipped to the glyphs */
+.page-title { line-height: .82; white-space: nowrap;
+              background: linear-gradient(100deg, #ffb28a, #ff3fa4 30%, #7b4dff 62%, #a8f0ff 88%, #ffb28a);
+              background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+              animation: type-light 16s linear infinite; }
+@keyframes type-light { to { background-position: -260% 0; } }
+.page-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .3em; font-size: 9.5px; }
+.page-sub::before { content: "Nº "; color: #ff3fa4; }
+.topbar { border-bottom: 1px solid rgba(243, 236, 247, .12); margin-bottom: 20px; }
+
+.btn { text-transform: uppercase; letter-spacing: .2em; font-size: 10px; font-weight: 700; border-radius: 999px; }
+.btn-primary { background: linear-gradient(100deg, #ff3fa4, #7b4dff); border: 0; color: #fff;
+               box-shadow: 0 12px 30px -14px rgba(255, 63, 164, .9); }
+.btn-ghost { background: transparent; border-color: rgba(243, 236, 247, .3); }
+.input { border-radius: 999px; background: rgba(255, 255, 255, .04); border-color: rgba(243, 236, 247, .18); }
+.tabs { border-radius: 999px; background: transparent; border-color: rgba(243, 236, 247, .16); }
+.tab { border-radius: 999px; text-transform: uppercase; letter-spacing: .14em; font-size: 9.5px; }
+.tab.active { background: #f3ecf7; color: #07060a; box-shadow: none; }
+.tab.active b { color: #07060a; }
+.link { font-family: Georgia, serif; font-style: italic; font-weight: 400; font-size: 14px; color: #a8f0ff; }
+
+/* panels are specimen blocks: hairline rules, no fill weight, gradient-tipped eyebrows */
+.panel, .kpi, .deal, .col { border-color: rgba(243, 236, 247, .12); }
+.panel-head { border-bottom: 1px solid rgba(243, 236, 247, .12); padding-bottom: 12px; }
+.panel-title { font-family: Georgia, "Iowan Old Style", serif; font-style: italic; font-weight: 400; font-size: 20px; letter-spacing: -.01em; }
+.panel-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .26em; font-size: 9px; }
+.panel-sub::before { content: "— "; color: #ff3fa4; }
+
+.kpi { position: relative; overflow: hidden; }
+.kpi::before { content: ""; position: absolute; left: 0; top: 0; width: 44px; height: 3px;
+               background: linear-gradient(90deg, #ffb28a, #ff3fa4 45%, #7b4dff); }
+.kpi:hover { box-shadow: var(--shadow-hover); }
+.kpi > * { position: relative; }
+.spark { position: absolute; }
+.kpi-label { font-size: 9px; }
+.kpi-value { font-weight: 900; letter-spacing: -.045em; line-height: .86;
+             background: linear-gradient(120deg, #ffb28a, #ff3fa4 40%, #7b4dff 75%, #a8f0ff);
+             -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kpi:nth-child(2) .kpi-value { background: linear-gradient(120deg, #ff3fa4, #7b4dff 55%, #a8f0ff);
+                               -webkit-background-clip: text; background-clip: text; }
+.kpi:nth-child(3) .kpi-value { background: linear-gradient(120deg, #7b4dff, #a8f0ff 60%, #ffb28a);
+                               -webkit-background-clip: text; background-clip: text; }
+.kpi:nth-child(4) .kpi-value { background: linear-gradient(120deg, #a8f0ff, #ffb28a 55%, #ff3fa4);
+                               -webkit-background-clip: text; background-clip: text; }
+.spark-line { stroke: #ff3fa4; stroke-width: 1.6; }
+.kpi:nth-child(2) .spark-line { stroke: #7b4dff; } .kpi:nth-child(3) .spark-line { stroke: #a8f0ff; }
+.kpi:nth-child(4) .spark-line { stroke: #ffb28a; }
+
+.chart-grid line { stroke: rgba(243, 236, 247, .1); }
+.chart-line { stroke: #ff3fa4; filter: drop-shadow(0 0 10px rgba(255, 63, 164, .6)); }
+.chart-line-2 { stroke: #a8f0ff; stroke-dasharray: 3 6; }
+.chart-area { fill: rgba(255, 63, 164, .1); }
+.chart-dot { fill: #07060a; stroke: #a8f0ff; }
+.chart-x, .legend { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .24em; font-size: 9px; }
+.swatch { border-radius: 0; background: linear-gradient(120deg, #ff3fa4, #7b4dff); }
+.swatch-2 { background: #a8f0ff; }
+.bar-row { text-transform: uppercase; letter-spacing: .14em; font-size: 10.5px; font-weight: 600; }
+.bar-track { height: 6px; border-radius: 0; background: rgba(255, 255, 255, .06); }
+.bar { border-radius: 0; background: linear-gradient(90deg, rgba(123, 77, 255, .4), #7b4dff); }
+.bar-accent { background: linear-gradient(90deg, #ffb28a, #ff3fa4 50%, #7b4dff); }
+
+.table th { font-size: 9px; letter-spacing: .26em; }
+.table td { border-bottom-color: rgba(243, 236, 247, .1); }
+.table strong { font-family: Georgia, "Iowan Old Style", serif; font-style: italic; font-weight: 400; font-size: 15.5px; }
+.table tbody tr:hover { background: rgba(255, 63, 164, .08); }
+.table .num { letter-spacing: .02em; }
+.tag { border-radius: 999px; text-transform: uppercase; letter-spacing: .14em; font-size: 9px; font-weight: 700;
+       border-color: currentColor; }
+.feed-item::before { background: rgba(243, 236, 247, .14); }
+.feed-dot { background: linear-gradient(140deg, #ff3fa4, #7b4dff); box-shadow: 0 0 14px rgba(255, 63, 164, .7); }
+.feed-item strong { font-family: Georgia, serif; font-style: italic; font-weight: 400; font-size: 14.5px; }
+.feed-item time { font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; }
+.check { border-radius: 50%; border-color: rgba(243, 236, 247, .35); }
+.task.done .check { background: linear-gradient(140deg, #ff3fa4, #7b4dff); border-color: transparent; color: #07060a; }
+
+.col { background: rgba(255, 255, 255, .02); border-radius: 0; }
+.col-title { font-size: 10px; letter-spacing: .26em; }
+.col-count { border-radius: 999px; background: rgba(255, 63, 164, .18); color: #ff9ecd; }
+.deal-name { font-family: Georgia, "Iowan Old Style", serif; font-style: italic; font-weight: 400; font-size: 17px; }
+.deal-hot { border-color: rgba(255, 63, 164, .55); box-shadow: 0 20px 44px -26px rgba(255, 63, 164, .8); }
+.progress { border-radius: 999px; background: rgba(255, 255, 255, .07); }
+.progress > i { background: linear-gradient(90deg, #ffb28a, #ff3fa4 50%, #7b4dff); }
+.pager { border-top-color: rgba(243, 236, 247, .12); font-family: var(--font-mono); text-transform: uppercase;
+         letter-spacing: .24em; font-size: 9.5px; }
+.stylebar { border-radius: 999px; background: rgba(255, 255, 255, .06); }
+
+@media (prefers-reduced-motion: reduce) { .fx-a, .fx-b, .page-title { animation: none; } }

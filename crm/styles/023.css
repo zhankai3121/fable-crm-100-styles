@@ -1,0 +1,115 @@
+/* 023 · Port Ellery — Apricot Weather Glass
+   The "Sunny" condition of the weather dashboard: an apricot sky wash, a breathing sun with
+   two rings of slow rays, drifting clouds, frosted 24px white cards with a warm coloured
+   long shadow, and Georgia serif numerals standing in for the big temperature. */
+
+:root {
+  --bg: #f4c98a;
+  --surface: rgba(255, 255, 255, .66);
+  --surface-2: rgba(255, 255, 255, .42);
+  --side-bg: rgba(255, 255, 255, .5);
+  --side-ink: #6b5334;
+  --top-bg: transparent;
+  --ink: #3b2a14;
+  --ink-2: #6b5334;
+  --ink-3: #9a8259;
+  --line: rgba(255, 255, 255, .72);
+  --accent: #e07a1f;
+  --accent-ink: #fff8ec;
+  --accent-2: #f6b352;
+  --accent-soft: rgba(224, 122, 31, .16);
+  --ok: #2f7d4f; --warn: #b8770e; --danger: #b23a2a; --info: #2b6aa8;
+  --ok-soft: rgba(47, 125, 79, .16); --warn-soft: rgba(246, 179, 82, .3);
+  --danger-soft: rgba(178, 58, 42, .14); --info-soft: rgba(43, 106, 168, .14);
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Iowan Old Style", Georgia, "Times New Roman", ui-serif, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --title-size: 40px; --title-weight: 600; --title-tracking: -.035em;
+  --label-tracking: .1em;
+  --kpi-size: 42px;
+  --radius: 24px; --radius-sm: 14px;
+  --border-w: 1px;
+  --shadow: 0 2px 4px rgba(120, 66, 12, .06), 0 22px 44px -22px rgba(224, 122, 31, .5);
+  --shadow-hover: 0 4px 8px rgba(120, 66, 12, .08), 0 30px 54px -20px rgba(224, 122, 31, .62);
+  --blur: blur(14px) saturate(140%);
+  --chart-stroke: 3;
+}
+
+body { background: linear-gradient(170deg, #fbe9c8 0%, #f4c98a 52%, #e8a35c 100%); }
+
+/* the hand-drawn sun: breathing core + two rings of rays; two clouds drifting at different speeds */
+.fx-a { right: -120px; top: -160px; width: 520px; height: 520px; border-radius: 50%;
+        background: radial-gradient(circle at 50% 50%, #fff7e0 0 22%, #ffd280 44%, rgba(246, 179, 82, 0) 70%);
+        animation: sun-breathe 9s ease-in-out infinite alternate; }
+.fx-b { right: -230px; top: -150px; width: 760px; height: 760px; opacity: .8;
+        background: repeating-conic-gradient(from 0deg, rgba(255, 214, 138, .85) 0 1.6deg, transparent 1.6deg 12deg);
+        -webkit-mask-image: radial-gradient(circle, transparent 30%, #000 42%, transparent 66%);
+        mask-image: radial-gradient(circle, transparent 30%, #000 42%, transparent 66%);
+        animation: rays 40s linear infinite; }
+.fx-c { inset: 0; opacity: .5;
+        background:
+          radial-gradient(60px 26px at 18% 22%, #fff 0 60%, transparent 62%),
+          radial-gradient(90px 34px at 26% 25%, #fff 0 60%, transparent 62%),
+          radial-gradient(70px 30px at 78% 62%, rgba(255,255,255,.85) 0 60%, transparent 62%),
+          radial-gradient(110px 40px at 88% 66%, rgba(255,255,255,.8) 0 60%, transparent 62%);
+        animation: clouds 70s ease-in-out infinite alternate; }
+@keyframes sun-breathe { to { transform: scale(1.07); } }
+@keyframes rays { to { transform: rotate(360deg); } }
+@keyframes clouds { to { transform: translateX(-7vw); } }
+
+.sidebar { border-right: 0; box-shadow: 1px 0 0 rgba(255, 255, 255, .6); }
+.brand-mark { border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffe2a8 0 30%, #e07a1f 100%);
+              font-family: var(--font-display); box-shadow: 0 6px 16px -6px rgba(224, 122, 31, .8); }
+.brand-name { font-family: var(--font-display); font-size: 17px; }
+.nav-item, .btn, .input, .tabs, .tab { border-radius: 999px; }
+.nav-item.active { background: rgba(255, 255, 255, .85); color: var(--accent); box-shadow: 0 6px 14px -8px rgba(224, 122, 31, .7); }
+.side-card { border-radius: 18px; background: rgba(255, 255, 255, .5); }
+
+.page-title { font-family: var(--font-display); }
+.page-sub::before { content: "☀"; margin-right: 7px; color: var(--accent); }
+.tabs { padding: 4px; background: rgba(255, 255, 255, .45); }
+.tab.active { background: #fff; color: var(--accent); }
+.btn-primary { box-shadow: 0 10px 22px -10px rgba(224, 122, 31, .85); }
+.btn-ghost { background: rgba(255, 255, 255, .6); }
+.panel, .kpi, .deal { backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+.panel:hover, .kpi:hover, .deal:hover { transform: translateY(-2px); }
+.panel { transition: transform .3s, box-shadow .3s; }
+
+/* KPI values read like the big serif temperature; each card keeps a faint warm halo */
+.kpi-value { font-family: var(--font-display); font-weight: 600; letter-spacing: -.045em; }
+.kpi::after { content: ""; position: absolute; right: -40px; bottom: -60px; width: 150px; height: 150px; border-radius: 50%;
+              background: radial-gradient(circle, rgba(246, 179, 82, .5), transparent 70%); }
+.kpi-label { color: var(--ink-2); }
+.spark-line { stroke-width: 2.5; }
+.kpi:nth-child(3) .spark-line { stroke: var(--accent-2); }
+
+/* comfort-gauge dashed ring around the stage panel head */
+.panel-stages .panel-head { position: relative; padding-right: 46px; }
+.panel-stages .panel-head::after { content: ""; position: absolute; right: 0; top: -2px; width: 34px; height: 34px; border-radius: 50%;
+                                   border: 3px dashed rgba(224, 122, 31, .55); border-bottom-color: transparent; }
+.panel-title { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+.chart-area { fill: rgba(224, 122, 31, .18); }
+.chart-line { stroke-linecap: round; filter: drop-shadow(0 6px 10px rgba(224, 122, 31, .35)); }
+.chart-line-2 { stroke: #a88c5c; stroke-dasharray: 3 7; }
+.chart-dot { fill: #fff; stroke: var(--accent); stroke-width: 3; }
+.chart-grid line { stroke: rgba(255, 255, 255, .75); }
+.bar-track { height: 12px; background: rgba(255, 255, 255, .55); }
+.bar { background: linear-gradient(90deg, #f6b352, #e59b3c); }
+.bar-accent { background: linear-gradient(90deg, #f6b352, #e07a1f); }
+.chart-x, .bar-val, .col-sum { font-family: var(--font-mono); }
+
+.table th { color: var(--ink-2); border-bottom-color: rgba(255, 255, 255, .8); }
+.table td { border-bottom-color: rgba(255, 255, 255, .6); }
+.table tbody tr:hover { background: rgba(255, 255, 255, .5); }
+.tag { border-color: currentColor; border-style: solid; }
+.avatar { background: rgba(224, 122, 31, .18); color: #8a4a10; }
+.feed-dot { background: radial-gradient(circle at 35% 30%, #ffe2a8, #e07a1f); box-shadow: 0 0 0 4px rgba(224, 122, 31, .14); }
+.check { border-color: var(--accent-2); border-radius: 50%; }
+.task.done .check { border-radius: 50%; }
+.col { background: rgba(255, 255, 255, .34); border-color: rgba(255, 255, 255, .6); backdrop-filter: var(--blur); }
+.deal-hot { border-color: var(--accent); box-shadow: var(--shadow), 0 0 0 1px rgba(224, 122, 31, .4); }
+.progress { background: rgba(255, 255, 255, .6); }
+.progress > i { background: linear-gradient(90deg, #f6b352, #e07a1f); }
+.stylebar { backdrop-filter: var(--blur); }
+
+@media (prefers-reduced-motion: reduce) { .fx-a, .fx-b, .fx-c { animation: none; } }

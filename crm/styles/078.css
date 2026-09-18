@@ -1,0 +1,134 @@
+/* 078 · The Keeper's Light — A Lighthouse in a Night Storm
+   Deep navy and teal sea under a half-hidden moon and drifting cloud bands; a warm lamp beam
+   rakes slowly across the frame, wind-driven rain streaks over everything, and the chrome is
+   frosted storm glass with lamp-gold accents and red-and-white tower banding. */
+
+:root {
+  --bg: #050a14;
+  --surface: rgba(5, 12, 24, .58);
+  --surface-2: rgba(255, 255, 255, .07);
+  --side-bg: rgba(3, 17, 27, .6);
+  --side-ink: rgba(233, 241, 247, .62);
+  --ink: #e9f1f7;
+  --ink-2: rgba(233, 241, 247, .74);
+  --ink-3: rgba(233, 241, 247, .46);
+  --line: rgba(255, 255, 255, .11);
+  --accent: #ffb347;
+  --accent-ink: #050a14;
+  --accent-2: #8fa2b1;
+  --accent-soft: rgba(255, 217, 138, .16);
+  --ok: #5cc4a5; --warn: #ffd98a; --danger: #c13a34; --info: #7fb0d8;
+  --ok-soft: rgba(92, 196, 165, .14); --warn-soft: rgba(255, 217, 138, .14);
+  --danger-soft: rgba(193, 58, 52, .22); --info-soft: rgba(127, 176, 216, .14);
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Iowan Old Style", Georgia, "Palatino Linotype", Palatino, ui-serif, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 13.5px;
+  --title-size: 34px; --title-weight: 400; --title-tracking: -.01em;
+  --label-case: uppercase; --label-tracking: .15em;
+  --kpi-size: 32px;
+  --radius: 14px; --radius-sm: 9px;
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 20px 46px -26px rgba(0, 0, 0, .95);
+  --shadow-hover: inset 0 1px 0 rgba(255, 255, 255, .16), 0 26px 52px -22px #000, 0 0 0 1px rgba(255, 179, 71, .35);
+  --blur: blur(14px) saturate(125%);
+  --chart-stroke: 2.2;
+}
+
+body { background: linear-gradient(#050a14 0%, #0b1a30 38%, #12314a 58%, #10384a 70%, #0a2a3a 82%, #03111b 100%); }
+
+/* moon + cloud bands drifting, then the rotating lamp beam */
+.fx { background-image: radial-gradient(circle at 82% 14%, rgba(233, 241, 247, .9) 0 8px, rgba(143, 162, 177, .5) 14px,
+      rgba(143, 162, 177, .14) 60px, transparent 190px),
+      radial-gradient(circle at 26% 34%, rgba(255, 217, 138, .5) 0 10px, rgba(255, 179, 71, .22) 60px, transparent 300px),
+      conic-gradient(from 196deg at 26% 34%, rgba(255, 217, 138, .16) 0 14deg, transparent 14deg 360deg); }
+.fx-a { left: -30vw; top: 4vh; width: 180vw; height: 30vh; filter: blur(26px); opacity: .85;
+        background: radial-gradient(45% 60% at 20% 50%, #1a2c44, transparent 70%),
+                    radial-gradient(38% 70% at 52% 40%, #1a2c44, transparent 72%),
+                    radial-gradient(40% 55% at 82% 60%, #1a2c44, transparent 70%);
+        animation: drift 90s linear infinite; }
+.fx-b { left: -30vw; top: 16vh; width: 180vw; height: 26vh; filter: blur(18px); opacity: .9;
+        background: radial-gradient(40% 65% at 30% 50%, #0f1d30, transparent 70%),
+                    radial-gradient(44% 60% at 70% 45%, #0f1d30, transparent 72%);
+        animation: drift 58s linear infinite reverse; }
+@keyframes drift { to { transform: translateX(28vw); } }
+/* the lamp: a narrow warm wedge sweeping the scene */
+.fx-c { left: 26%; top: 34%; width: 240vmax; height: 240vmax; margin: -120vmax 0 0 -120vmax;
+        mix-blend-mode: screen; filter: blur(22px); opacity: .55;
+        background: conic-gradient(from 0deg, rgba(255, 217, 138, .42) 0 3deg, rgba(255, 179, 71, .14) 3deg 11deg, transparent 11deg 100%);
+        animation: sweep 26s linear infinite; }
+.fx-c::before { content: ""; position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; margin: -110px 0 0 -110px;
+        border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 217, 138, .55), transparent 70%); }
+@keyframes sweep { to { transform: rotate(360deg); } }
+/* rain */
+.fx-over { opacity: .22; background-image: repeating-linear-gradient(74deg,
+           rgba(210, 232, 245, .85) 0 1px, transparent 1px 3px, rgba(210, 232, 245, .5) 3px 4px, transparent 4px 11px);
+           background-size: 200px 220px; animation: rain 1.1s linear infinite; }
+@keyframes rain { to { background-position: -60px 220px; } }
+
+/* red-and-white tower banding on the mark */
+.brand-mark { border-radius: 4px 4px 2px 2px; color: transparent;
+              background: linear-gradient(#e8ebef 0 18%, #c13a34 18% 32%, #e8ebef 32% 48%, #9a2c28 48% 62%, #e8ebef 62% 78%, #5a1c1c 78% 100%);
+              clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%); box-shadow: 0 0 20px rgba(255, 179, 71, .35); }
+.brand-name { font-family: var(--font-display); font-weight: 400; font-size: 17px; }
+.brand-sub { letter-spacing: .2em; text-transform: uppercase; font-size: 9px; color: #ffd98a; }
+.nav-label { letter-spacing: .26em; font-size: 9.5px; }
+.nav-item.active { background: linear-gradient(90deg, rgba(255, 217, 138, .22), transparent);
+                   border-color: rgba(255, 179, 71, .35); color: #ffd98a; }
+.side-card { background: rgba(255, 255, 255, .05); }
+.avatar { background: rgba(255, 217, 138, .18); color: #ffd98a; }
+
+.page-title { font-style: italic; color: #ffd98a; text-shadow: 0 0 30px rgba(255, 179, 71, .5); white-space: nowrap; }
+.page-sub { font-style: italic; font-size: 13px; }
+
+.btn { border-radius: 9px; }
+.btn-primary { background: linear-gradient(#ffd98a, #ffb347); color: #050a14; border-color: rgba(255, 217, 138, .6);
+               box-shadow: 0 0 26px -6px rgba(255, 179, 71, .7); }
+.btn-ghost { background: rgba(255, 255, 255, .06); backdrop-filter: var(--blur); }
+.input { background: rgba(3, 17, 27, .5); }
+.tabs { background: rgba(3, 17, 27, .5); }
+.tab.active { background: rgba(255, 217, 138, .18); color: #ffd98a; box-shadow: none; }
+
+.kpi::before { content: ""; position: absolute; inset: auto -10% -70% auto; left: -10%; height: 150px;
+               background: radial-gradient(60% 80% at 50% 100%, rgba(16, 56, 74, .9), transparent 72%); }
+.kpi::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -6px; height: 26px;
+              background: radial-gradient(50% 100% at 50% 100%, rgba(92, 196, 165, .35), transparent 70%);
+              filter: blur(3px); }
+.kpi > * { position: relative; }
+.kpi-value { font-family: var(--font-display); font-weight: 400; color: #e9f1f7; }
+.kpi-label { color: rgba(233, 241, 247, .55); }
+.spark-line { stroke: #ffd98a; filter: drop-shadow(0 0 6px rgba(255, 179, 71, .8)); }
+
+.panel-title { font-family: var(--font-display); font-weight: 400; font-size: 17px; }
+.panel-sub { font-style: italic; font-size: 12.5px; }
+.chart-grid line { stroke: rgba(255, 255, 255, .08); }
+.chart-area { fill: rgba(16, 56, 74, .55); }
+.chart-line { stroke: #ffd98a; filter: drop-shadow(0 0 8px rgba(255, 179, 71, .75)); }
+.chart-line-2 { stroke: #8fa2b1; stroke-dasharray: 4 6; }
+.chart-dot { fill: #050a14; stroke: #ffd98a; filter: drop-shadow(0 0 10px #ffb347); }
+.legend, .chart-x { color: rgba(233, 241, 247, .55); }
+
+/* stage bars banded like the tower */
+.bar-track { height: 9px; background: rgba(3, 17, 27, .6); }
+.bar { background: linear-gradient(90deg, rgba(143, 162, 177, .35), #8fa2b1); }
+.bar-accent { background: repeating-linear-gradient(90deg, #ffd98a 0 14px, #c13a34 14px 26px); box-shadow: 0 0 14px rgba(255, 179, 71, .5); }
+
+.table th { color: rgba(233, 241, 247, .5); }
+.table strong { font-family: var(--font-display); font-weight: 400; font-size: 14.5px; }
+.table tbody tr:hover { background: rgba(255, 217, 138, .07); }
+.tag { border-color: currentColor; }
+.tag-neutral { border-color: var(--line); }
+.tag-danger { background: rgba(193, 58, 52, .3); color: #ffb9b4; }
+.feed-dot { background: #ffd98a; box-shadow: 0 0 0 3px rgba(255, 217, 138, .14), 0 0 14px #ffb347; animation: lamp 4.2s ease-in-out infinite; }
+@keyframes lamp { 50% { opacity: .35; box-shadow: 0 0 0 3px rgba(255, 217, 138, .08), 0 0 6px #ffb347; } }
+.check { border-color: rgba(233, 241, 247, .4); }
+.task.done .check { background: #ffb347; border-color: #ffb347; color: #050a14; }
+
+.col { background: rgba(3, 17, 27, .45); backdrop-filter: var(--blur); }
+.col-title { font-family: var(--font-display); font-weight: 400; letter-spacing: .12em; }
+.deal-name { font-family: var(--font-display); font-weight: 400; font-size: 15.5px; }
+.deal-hot { border-color: rgba(255, 179, 71, .6); box-shadow: var(--shadow), 0 0 30px -10px rgba(255, 179, 71, .8); }
+.progress { background: rgba(3, 17, 27, .7); }
+.progress > i { background: linear-gradient(90deg, #8fa2b1, #ffd98a); }
+.stylebar { background: rgba(5, 12, 24, .8); backdrop-filter: var(--blur); }
+
+@media (prefers-reduced-motion: reduce) { .fx-a, .fx-b, .fx-c, .fx-over, .feed-dot { animation: none; } }

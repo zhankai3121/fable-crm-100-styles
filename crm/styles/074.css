@@ -1,0 +1,138 @@
+/* 074 · Vellmar Metro — Live Network Map
+   Beck-style wayfinding on warm paper: a 100-unit grid, a pale river band and 45° route
+   bars behind the app; the sidebar becomes a metro line with white interchange discs,
+   and every stage bar, tag and column head takes one of the six line colours. */
+
+:root {
+  --bg: #ebe7dc;
+  --surface: rgba(245, 242, 234, .93);
+  --surface-2: #e4e0d4;
+  --side-bg: rgba(245, 242, 234, .88);
+  --side-ink: #5a5f6b;
+  --ink: #1b1e24;
+  --ink-2: #5a5f6b;
+  --ink-3: #8d92a0;
+  --line: #d5d0c4;
+  --accent: #1f6fd6;
+  --accent-ink: #ffffff;
+  --accent-2: #3a8c96;
+  --accent-soft: rgba(31, 111, 214, .12);
+  --ok: #1e9e5a; --warn: #b87608; --danger: #d9363e; --info: #1f6fd6;
+  --ok-soft: rgba(30, 158, 90, .14); --warn-soft: rgba(240, 160, 32, .2);
+  --danger-soft: rgba(217, 54, 62, .12); --info-soft: rgba(31, 111, 214, .12);
+  --font-body: ui-sans-serif, system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: ui-sans-serif, system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 13.5px;
+  --title-size: 28px; --title-weight: 700; --title-tracking: -.02em;
+  --label-case: uppercase; --label-tracking: .14em;
+  --kpi-size: 30px;
+  --radius: 10px; --radius-sm: 7px;
+  --shadow: 0 1px 0 rgba(27, 30, 36, .06), 0 10px 22px -16px rgba(27, 30, 36, .3);
+  --shadow-hover: 0 2px 0 rgba(27, 30, 36, .08), 0 16px 30px -14px rgba(27, 30, 36, .38);
+  --chart-stroke: 5;
+  --side-w: 236px;
+}
+
+/* map plate: hairline 100-unit grid, a river, and three 45° route bars */
+.fx { background-image: linear-gradient(rgba(27, 30, 36, .055) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(27, 30, 36, .055) 1px, transparent 1px);
+      background-size: 100px 100px; }
+.fx-a { left: -12vw; right: -12vw; width: 124vw; top: 58%; height: 110px; background: #cfe3ec;
+        transform: rotate(-4deg); filter: blur(2px); opacity: 1; border-radius: 55px; }
+.fx-a::before { content: ""; position: absolute; left: 0; right: 0; top: 44px; height: 120px;
+        background: #cfe3ec; transform: rotate(7deg); border-radius: 40px; }
+.fx-b { left: 6vw; top: -20vh; width: 14px; height: 140vh; border-radius: 7px; background: #d9363e; opacity: .55;
+        transform: rotate(45deg); transform-origin: top left; }
+.fx-b::before { content: ""; position: absolute; left: 300px; top: 0; width: 14px; height: 140vh;
+        border-radius: 7px; background: #1e9e5a; }
+.fx-b::after { content: ""; position: absolute; left: -190px; top: 0; width: 14px; height: 140vh;
+        border-radius: 7px; background: #7b4fbf; }
+.fx-c { right: 2vw; top: -34vh; width: 14px; height: 160vh; border-radius: 7px; background: #f0a020; opacity: .55;
+        transform: rotate(-45deg); transform-origin: top right; }
+.fx-c::before { content: ""; position: absolute; left: 240px; top: 0; width: 14px; height: 160vh;
+        border-radius: 7px; background: #3a8c96; }
+.fx-c::after { content: ""; position: absolute; left: -210px; top: 0; width: 14px; height: 160vh;
+        border-radius: 7px; background: #1f6fd6; }
+.fx-over { background: linear-gradient(180deg, rgba(245, 242, 234, .45), transparent 16%); }
+
+/* sidebar = a metro line; nav icons become station discs, the active one an interchange */
+.sidebar { border-right: 1px solid var(--line); }
+.brand-mark { border-radius: 8px; background: #1b1e24; color: #f5f2ea; font-weight: 700; }
+.brand-name { font-weight: 700; letter-spacing: -.01em; font-size: 16px; }
+.brand-sub { text-transform: uppercase; letter-spacing: .24em; font-size: 9px; }
+.nav-label { letter-spacing: .28em; font-size: 9.5px; }
+.nav { position: relative; }
+.nav::before { content: ""; position: absolute; left: 17px; top: 14px; bottom: 14px; width: 7px;
+               border-radius: 4px; background: linear-gradient(#1f6fd6, #3a8c96); }
+.nav ~ .nav::before { background: linear-gradient(#7b4fbf, #f0a020); }
+.nav-item { font-weight: 500; padding-left: 8px; }
+.nav-ico { position: relative; z-index: 1; width: 20px; height: 20px; font-size: 0; border-radius: 50%;
+           background: #f5f2ea; box-shadow: inset 0 0 0 3px #1b1e24; }
+.nav-item.active { background: transparent; color: #1f6fd6; font-weight: 700; }
+.nav-item.active .nav-ico { box-shadow: inset 0 0 0 3px #1f6fd6, 0 0 0 3px rgba(31, 111, 214, .18); transform: scale(1.18); }
+.nav-item:hover { background: var(--surface-2); }
+.nav-count { font-weight: 500; }
+.side-card { border-radius: 10px; background: #e4e0d4; }
+.avatar { background: #1b1e24; color: #f5f2ea; font-weight: 700; box-shadow: 0 0 0 2px #f5f2ea; }
+
+.topbar { border-bottom: 3px solid #1b1e24; margin-bottom: 20px; }
+.page-sub { text-transform: uppercase; letter-spacing: .2em; font-size: 10px; color: var(--ink-2); }
+.btn { font-weight: 700; letter-spacing: .02em; }
+.btn-primary { box-shadow: 0 2px 0 #13508f; }
+.input { background: #fffdf7; }
+
+/* cards get a coloured line stripe along the top, as on a route diagram */
+.kpi { border-top: 4px solid #d9363e; }
+.kpi:nth-child(2) { border-top-color: #1f6fd6; }
+.kpi:nth-child(3) { border-top-color: #1e9e5a; }
+.kpi:nth-child(4) { border-top-color: #7b4fbf; }
+.kpi-value { font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.kpi-label { font-size: 10px; }
+.spark-line { stroke-width: 3; stroke: #d9363e; }
+.kpi:nth-child(2) .spark-line { stroke: #1f6fd6; }
+.kpi:nth-child(3) .spark-line { stroke: #1e9e5a; }
+.kpi:nth-child(4) .spark-line { stroke: #7b4fbf; }
+
+.panel-title { font-weight: 700; }
+.panel-sub { text-transform: uppercase; letter-spacing: .22em; font-size: 9.5px; }
+.tabs { background: #e4e0d4; } .tab { font-weight: 700; }
+.chart-grid line { stroke-dasharray: 3 5; }
+.chart-line { stroke-linecap: round; stroke-linejoin: round; }
+.chart-line-2 { stroke: #3a8c96; stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; }
+.chart-area { fill: rgba(31, 111, 214, .1); }
+.chart-dot { fill: #f5f2ea; stroke-width: 4; }
+.chart-x { font-weight: 500; }
+
+/* stage bars are the six lines, drawn with round caps */
+.bar-track { height: 9px; background: #e4e0d4; }
+.bar { background: #d9363e; }
+.bar-row:nth-child(2) .bar { background: #1f6fd6; }
+.bar-row:nth-child(3) .bar { background: #1e9e5a; }
+.bar-row:nth-child(4) .bar { background: #f0a020; }
+.bar-accent { background: #7b4fbf; }
+.bar-label { font-weight: 500; color: var(--ink); }
+
+.table th { font-size: 9.5px; letter-spacing: .16em; }
+.table strong { font-weight: 700; }
+.tag { font-weight: 700; letter-spacing: .04em; border-radius: 4px; padding: 3px 8px; }
+.tag-warn { color: #7a4d03; }
+.feed-dot { width: 11px; height: 11px; background: #f5f2ea; box-shadow: inset 0 0 0 3px #1b1e24; }
+.feed-item:nth-child(2) .feed-dot { box-shadow: inset 0 0 0 3px #1f6fd6; }
+.feed-item:nth-child(3) .feed-dot { box-shadow: inset 0 0 0 3px #1e9e5a; }
+.feed-item:nth-child(4) .feed-dot { box-shadow: inset 0 0 0 3px #f0a020; }
+.feed-item::before { left: 7px; width: 3px; background: var(--line); }
+.check { border-radius: 50%; border-width: 2.5px; }
+
+/* pipeline columns read as platforms with a line badge */
+.col { background: rgba(245, 242, 234, .72); }
+.col-head { border-bottom: 3px solid #d9363e; margin-bottom: 4px; }
+.col:nth-child(2) .col-head { border-bottom-color: #1f6fd6; }
+.col:nth-child(3) .col-head { border-bottom-color: #1e9e5a; }
+.col:nth-child(4) .col-head { border-bottom-color: #7b4fbf; }
+.col-title { font-weight: 700; letter-spacing: .12em; }
+.col-count { background: #1b1e24; color: #f5f2ea; }
+.deal-name { font-weight: 700; }
+.deal-hot { border-color: #f0a020; box-shadow: 0 0 0 2px rgba(240, 160, 32, .35); }
+.progress { height: 5px; background: #e4e0d4; }
+.pager { text-transform: uppercase; letter-spacing: .12em; font-size: 10.5px; }

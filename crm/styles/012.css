@@ -1,0 +1,133 @@
+/* 012 · Orbit — A CSS 3D Solar System
+   Near-black #02030a sky with violet and teal nebula washes, a generated starfield, tilted orbit
+   rings around a glowing corona, frosted rgba(10,14,30,.72) glass panels and an amber #ffb52e accent. */
+
+:root {
+  --bg: #02030a;
+  --surface: rgba(10, 14, 30, .55);
+  --surface-2: rgba(255, 255, 255, .06);
+  --side-bg: rgba(6, 9, 22, .74);
+  --side-ink: rgba(232, 236, 245, .62);
+  --top-bg: transparent;
+  --ink: #e8ecf5; --ink-2: rgba(232, 236, 245, .7); --ink-3: rgba(232, 236, 245, .45);
+  --line: rgba(255, 255, 255, .1);
+  --accent: #ffb52e; --accent-ink: #02030a; --accent-2: #6d95f5;
+  --accent-soft: rgba(255, 181, 46, .16);
+  --ok: #5bd6a0; --warn: #ffb52e; --danger: #e6845a; --info: #6d95f5;
+  --ok-soft: rgba(91, 214, 160, .14); --warn-soft: rgba(255, 181, 46, .14);
+  --danger-soft: rgba(230, 132, 90, .16); --info-soft: rgba(109, 149, 245, .16);
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", "Segoe UI", sans-serif;
+  --font-display: Georgia, "Iowan Old Style", Palatino, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs: 13.5px;
+  --title-size: 36px; --title-weight: 400; --title-tracking: -.01em;
+  --label-tracking: .18em;
+  --kpi-size: 32px;
+  --radius: 14px; --radius-sm: 10px;
+  --border-w: 1px;
+  --shadow: 0 20px 44px -26px #000;
+  --shadow-hover: 0 26px 52px -22px #000, 0 0 0 1px rgba(255, 181, 46, .3);
+  --blur: blur(16px) saturate(130%);
+  --pad: 18px; --gap: 16px;
+  --chart-stroke: 2;
+}
+
+body { background:
+  radial-gradient(60% 55% at 4% 104%, rgba(60, 30, 120, .25), transparent 70%),
+  radial-gradient(55% 50% at 98% -4%, rgba(20, 70, 120, .22), transparent 70%), #02030a; }
+
+/* starfield, three tilted orbit rings, the Sun with a counter-rotating corona */
+.fx { background:
+  radial-gradient(1.4px 1.4px at 11% 22%, #fff, transparent 60%), radial-gradient(1px 1px at 24% 68%, #cfe0ff, transparent 60%),
+  radial-gradient(1.7px 1.7px at 37% 16%, #ffe6c2, transparent 60%), radial-gradient(1px 1px at 49% 82%, #fff, transparent 60%),
+  radial-gradient(1.2px 1.2px at 61% 41%, #cfe0ff, transparent 60%), radial-gradient(1.8px 1.8px at 73% 9%, #fff, transparent 60%),
+  radial-gradient(1px 1px at 84% 63%, #ffe6c2, transparent 60%), radial-gradient(1.5px 1.5px at 93% 28%, #fff, transparent 60%),
+  radial-gradient(1px 1px at 17% 92%, #cfe0ff, transparent 60%), radial-gradient(1.3px 1.3px at 67% 94%, #fff, transparent 60%); }
+.fx-a { width: 128vmin; height: 128vmin; left: 50%; top: 56%; margin: -64vmin 0 0 -64vmin; border-radius: 50%;
+        border: 2px solid rgba(190, 212, 255, .5); box-shadow: 0 0 60px rgba(109,149,245,.4), inset 0 0 70px rgba(109,149,245,.3);
+        transform: rotateX(74deg); }
+.fx-a::before { content: ""; position: absolute; inset: 18%; border-radius: 50%; border: 2px solid rgba(190,212,255,.42);
+                box-shadow: 0 0 40px rgba(109,149,245,.35); }
+.fx-a::after { content: ""; position: absolute; inset: 34%; border-radius: 50%; border: 2px solid rgba(190,212,255,.36); }
+.fx-b { width: 80vmin; height: 80vmin; left: 50%; top: 56%; margin: -40vmin 0 0 -40vmin; border-radius: 50%;
+        border: 2px solid rgba(190,212,255,.4); box-shadow: 0 0 36px rgba(109,149,245,.3); transform: rotateX(68deg) rotateZ(6deg); }
+.fx-c { width: 120px; height: 120px; left: 50%; top: 56%; margin: -60px 0 0 -60px; border-radius: 50%;
+        background: radial-gradient(circle, #fff9d6 0 18%, #ffe28a 34%, #ffb428 56%, #ff7a12 76%, #ff4d00 100%);
+        box-shadow: 0 0 60px rgba(255,180,40,.75), 0 0 150px rgba(255,122,18,.55), 0 0 300px rgba(255,77,0,.4);
+        animation: pulse 5s ease-in-out infinite; }
+.fx-c::before { content: ""; position: absolute; inset: -110px; border-radius: 50%; filter: blur(30px); opacity: .7;
+                background: conic-gradient(from 0deg, transparent 0 18%, rgba(255,180,40,.5) 30%, transparent 44% 68%,
+                            rgba(255,122,18,.45) 80%, transparent 92%); animation: corona 60s linear infinite; }
+@keyframes corona { to { transform: rotate(-360deg); } }
+@keyframes pulse { 50% { filter: brightness(1.25); } }
+.fx-over { background: radial-gradient(120% 90% at 50% 50%, transparent 58%, rgba(2,3,10,.6) 100%); }
+
+.sidebar { border-right-color: rgba(255,255,255,.08); }
+.brand-mark { border-radius: 50%; color: #02030a; font-weight: 700;
+              background: radial-gradient(circle at 34% 28%, #fff9d6 0 14%, #ffe28a 34%, #ffb428 62%, #ff7a12 100%);
+              box-shadow: 0 0 22px rgba(255,180,40,.6); }
+.brand-name { font-family: var(--font-display); font-weight: 400; font-size: 17px; }
+.brand-name::after { content: "."; color: #ffb52e; }
+.brand-sub { text-transform: uppercase; letter-spacing: .2em; font-size: 8.5px; }
+.nav-item { border-radius: 999px; padding-left: 14px; }
+.nav-item.active { background: rgba(255,181,46,.14); color: #ffb52e; border-color: rgba(255,181,46,.32); }
+.nav-count { color: rgba(232,236,245,.5); }
+/* everyone gets a little planet */
+.avatar { background: radial-gradient(circle at 32% 26%, #9dbcff 0 12%, #6d95f5 44%, #142f8f 100%); color: #e8ecf5;
+          box-shadow: inset -5px -4px 9px rgba(0,0,0,.6), 0 0 12px rgba(109,149,245,.4); }
+.side-card .avatar { background: radial-gradient(circle at 32% 26%, #ffd9a0 0 12%, #e6845a 44%, #6a2810 100%); }
+
+.page-title { font-family: var(--font-display); }
+.page-title::after { content: "."; color: #ffb52e; }
+.page-sub { letter-spacing: .04em; }
+.btn, .input, .tabs, .tab, .stylebar { border-radius: 999px; }
+.btn-primary { background: linear-gradient(180deg, #ffc554, #ffb52e); border-color: rgba(255,181,46,.6);
+               box-shadow: 0 10px 26px -12px rgba(255,181,46,.8); }
+.btn-ghost { background: rgba(10,14,30,.6); backdrop-filter: var(--blur); }
+.input { background: rgba(10,14,30,.6); }
+
+.kpi { overflow: hidden; }
+.kpi::before { content: ""; position: absolute; right: -36px; top: -36px; width: 110px; height: 110px; border-radius: 50%;
+               background: radial-gradient(circle at 34% 30%, #d7bd9c 0 14%, #b18866 46%, #4a2c18 100%); opacity: .5;
+               box-shadow: inset -10px -8px 18px rgba(0,0,0,.7); }
+.kpi:nth-child(2)::before { background: radial-gradient(circle at 34% 30%, #7fd0d6 0 14%, #3a9aa3 46%, #12414a 100%); }
+.kpi:nth-child(3)::before { background: radial-gradient(circle at 34% 30%, #f0a37a 0 14%, #e6845a 42%, #6a2810 100%); }
+.kpi:nth-child(4)::before { background: radial-gradient(circle at 34% 30%, #9dbcff 0 14%, #6d95f5 44%, #142f8f 100%); }
+/* Saturn keeps her ring */
+.kpi:first-child::after { content: ""; position: absolute; right: -66px; top: -6px; width: 170px; height: 40px; border-radius: 50%;
+                          border: 2px solid rgba(215,189,156,.5); transform: rotate(-16deg); opacity: .6; }
+.kpi > * { position: relative; z-index: 1; }
+.kpi-value { font-family: var(--font-display); font-weight: 400; }
+.kpi-label { color: rgba(232,236,245,.5); }
+.spark-line { stroke: #ffb52e; stroke-width: 1.8; }
+.panel-title { font-family: var(--font-display); font-weight: 400; font-size: 17px; }
+.panel-title::before { content: "◦ "; color: #ffb52e; }
+.panel-sub { letter-spacing: .04em; }
+.tab.active { background: rgba(255,181,46,.18); color: #ffb52e; }
+
+.chart-grid line { stroke: rgba(255,255,255,.07); }
+.chart-line { stroke: #ffb52e; filter: drop-shadow(0 0 8px rgba(255,181,46,.6)); }
+.chart-line-2 { stroke: #6d95f5; stroke-dasharray: 4 6; }
+.chart-area { fill: rgba(255,181,46,.1); }
+.chart-dot { fill: #02030a; stroke: #ffb52e; filter: drop-shadow(0 0 10px #ffb52e); }
+.swatch { border-radius: 50%; background: #ffb52e; box-shadow: 0 0 8px rgba(255,181,46,.7); }
+.swatch-2 { background: #6d95f5; box-shadow: none; }
+.bar-track { background: rgba(255,255,255,.07); height: 6px; }
+.bar { background: linear-gradient(90deg, rgba(109,149,245,.35), #6d95f5); }
+.bar-accent { background: linear-gradient(90deg, #ff7a12, #ffb52e); box-shadow: 0 0 14px rgba(255,181,46,.6); }
+
+.table th { color: rgba(232,236,245,.45); }
+.table td { border-bottom-color: rgba(255,255,255,.07); }
+.table tbody tr:hover { background: rgba(109,149,245,.08); }
+.table strong { font-family: var(--font-display); font-weight: 400; font-size: 14.5px; }
+.tag { border-color: currentColor; }
+.feed-dot { background: radial-gradient(circle at 32% 28%, #fff9d6, #ffb428); box-shadow: 0 0 0 3px rgba(255,181,46,.14), 0 0 12px rgba(255,181,46,.7); }
+.check { border-radius: 50%; border-color: rgba(232,236,245,.35); }
+.task.done .check { background: #ffb52e; border-color: #ffb52e; color: #02030a; }
+.col { background: rgba(255,255,255,.04); backdrop-filter: var(--blur); }
+.col-title { font-family: var(--font-display); font-weight: 400; font-size: 12px; letter-spacing: .2em; }
+.deal-hot { border-color: rgba(255,181,46,.6); box-shadow: var(--shadow), 0 0 30px -10px rgba(255,181,46,.8); }
+.deal-name { font-family: var(--font-display); font-weight: 400; font-size: 15px; }
+.progress { height: 3px; background: rgba(255,255,255,.08); }
+.progress > i { background: linear-gradient(90deg, #6d95f5, #ffb52e); }
+.stylebar { background: rgba(10,14,30,.8); backdrop-filter: var(--blur); }

@@ -1,0 +1,133 @@
+/* 051 · Composer — A De Stijl Generator
+   The app hangs on a warm plaster gallery wall under a soft spotlight, inside a heavy black frame with a
+   diagonal glass glare. Every panel is an off-white canvas plane (#f6f3ec, faint weave) walled off by
+   10px black gutters; a few planes are painted red #d7301f, blue #1e4d9b or yellow #f2c40f. */
+
+:root {
+  --bg: #d9d3c7;
+  --surface: #f6f3ec;
+  --surface-2: #e9e5da;
+  --side-bg: #f6f3ec;
+  --side-ink: #161616;
+  --ink: #161616; --ink-2: #2e2e2e; --ink-3: #6f6a60;
+  --line: #1a1a1a;
+  --accent: #d7301f; --accent-ink: #f6f3ec; --accent-2: #1e4d9b; --accent-soft: #f2c40f;
+  --ok: #1e4d9b; --warn: #161616; --danger: #f6f3ec; --info: #161616;
+  --ok-soft: #f6f3ec; --warn-soft: #f2c40f; --danger-soft: #d7301f; --info-soft: #e9e5da;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: Georgia, "Iowan Old Style", Palatino, serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --fs: 13.5px;
+  --title-size: 38px; --title-weight: 400; --title-tracking: -.02em;
+  --label-tracking: .22em;
+  --kpi-size: 36px;
+  --radius: 0; --radius-sm: 0; --radius-pill: 0;
+  --border-w: 6px;
+  --shadow: none; --shadow-hover: none;
+  --gap: 10px; --pad: 16px;
+  --chart-stroke: 5;
+}
+
+body { background: linear-gradient(170deg, #cfc8bb 0%, #d9d3c7 45%, #c8c1b3 100%); }
+
+/* spotlight, floor band, plaster grain, then the frame + glare */
+.fx-a { inset: 0; background: radial-gradient(60% 46% at 50% 22%, rgba(255, 248, 230, .75), transparent 72%); }
+.fx-b { left: 0; right: 0; bottom: 0; height: 22vh; background: linear-gradient(180deg, #6b6358, #5a5248); }
+.fx-c { inset: 0; mix-blend-mode: multiply; opacity: .35; background-image:
+  repeating-linear-gradient(64deg, rgba(120, 112, 100, .16) 0 2px, transparent 2px 5px),
+  repeating-linear-gradient(-24deg, rgba(140, 132, 118, .12) 0 1px, transparent 1px 4px); }
+.fx-over { box-shadow: inset 0 0 0 9px #0d0d0d, inset 0 0 0 12px #2b2b2b, inset 0 0 0 14px #050505;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .1) 0 24%, transparent 40%); }
+
+/* canvas weave on every plane */
+.panel, .kpi, .deal, .side-card, .col { background-image:
+  repeating-linear-gradient(0deg, rgba(22, 22, 22, .035) 0 1px, transparent 1px 3px),
+  repeating-linear-gradient(90deg, rgba(22, 22, 22, .035) 0 1px, transparent 1px 3px); }
+.sidebar { border-right: 10px solid #1a1a1a; }
+.brand { border-bottom: 6px solid #1a1a1a; margin-bottom: 8px; padding-bottom: 12px; }
+.brand-mark { background: #d7301f; color: #f6f3ec; font-family: var(--font-display); font-weight: 700;
+              border: 3px solid #1a1a1a; }
+.brand-name { font-family: var(--font-display); font-size: 18px; }
+.brand-sub, .nav-label { text-transform: uppercase; letter-spacing: .22em; font-size: 9px; color: #161616; }
+.nav-item { border-width: 3px; text-transform: uppercase; letter-spacing: .1em; font-size: 11.5px; }
+.nav-item:hover { background: #f2c40f; }
+.nav-item.active { background: #1e4d9b; color: #f6f3ec; border-color: #1a1a1a; }
+.nav-item.active .nav-count { color: #f6f3ec; }
+/* the museum wall plate */
+.side-card { position: relative; background-color: #faf7f0; border: 3px solid #c9c2b4; padding: 14px 12px; }
+.side-card::before, .side-card::after { content: ""; position: absolute; top: 5px; width: 6px; height: 6px;
+  border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #9a9488); }
+.side-card::before { left: 6px; } .side-card::after { right: 6px; }
+.side-card-name { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 14px; }
+.side-card-role { text-transform: uppercase; letter-spacing: .18em; font-size: 8.5px; color: #6f6a60; }
+.avatar { background: #f2c40f; color: #161616; border: 3px solid #1a1a1a; border-radius: 0; font-weight: 800; }
+
+.topbar { border-bottom: 10px solid #1a1a1a; margin-bottom: 14px; }
+.page-title { font-family: var(--font-display); font-style: italic; white-space: nowrap; }
+.page-sub { text-transform: uppercase; letter-spacing: .22em; font-size: 9.5px; color: #161616; margin-top: 8px; }
+.btn { border: 3px solid #1a1a1a; box-shadow: 4px 4px 0 #1a1a1a; text-transform: uppercase;
+       letter-spacing: .14em; font-size: 10.5px; font-weight: 700; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #1a1a1a; filter: none; }
+.btn:active { transform: translate(4px, 4px); box-shadow: none; }
+.btn-primary { background: #d7301f; color: #f6f3ec; }
+.btn-ghost { background: #f6f3ec; color: #161616; }
+.btn-ghost.active { background: #161616; color: #f6f3ec; }
+.btn-sm { border-width: 2px; box-shadow: 3px 3px 0 #1a1a1a; }
+.input { border: 3px solid #1a1a1a; background: #f6f3ec; }
+.input:focus { box-shadow: inset 0 0 0 4px #f2c40f; }
+.link { color: #1e4d9b; text-decoration: underline; text-underline-offset: 3px; text-transform: uppercase;
+        letter-spacing: .12em; font-size: 10.5px; }
+
+/* painted planes */
+.kpi:nth-child(1) { background-color: #d7301f; }
+.kpi:nth-child(1) .kpi-value, .kpi:nth-child(1) .kpi-label, .kpi:nth-child(1) .kpi-note { color: #f6f3ec; }
+.kpi:nth-child(1) .kpi-delta { color: #f6f3ec; }
+.kpi:nth-child(1) .spark-line { stroke: #f6f3ec; }
+.kpi:nth-child(3) { background-color: #f2c40f; }
+.kpi:nth-child(3) .kpi-label, .kpi:nth-child(3) .kpi-note { color: #161616; }
+.kpi:nth-child(4) { background-color: #1e4d9b; }
+.kpi:nth-child(4) .kpi-value, .kpi:nth-child(4) .kpi-label, .kpi:nth-child(4) .kpi-note,
+.kpi:nth-child(4) .kpi-delta { color: #f6f3ec; }
+.kpi:nth-child(4) .spark-line { stroke: #f2c40f; }
+.kpi { transition: transform .38s; }
+.kpi:hover, .deal:hover { transform: scale(.985); }
+.kpi-value { font-family: var(--font-display); font-weight: 700; letter-spacing: -.03em; }
+.kpi-label { font-size: 9.5px; }
+.panel-title { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 19px; }
+.panel-sub { text-transform: uppercase; letter-spacing: .16em; font-size: 9px; }
+.panel-stages { background-color: #f2c40f; }
+.panel-feed { border-left: 14px solid #1e4d9b; }
+
+.chart-grid line { stroke: rgba(22, 22, 22, .18); }
+.chart-area { fill: rgba(242, 196, 15, .5); }
+.chart-line { stroke: #161616; stroke-linecap: butt; stroke-linejoin: miter; }
+.chart-line-2 { stroke: #1e4d9b; stroke-width: 3; stroke-dasharray: 12 8; }
+.chart-dot { fill: #d7301f; stroke: #161616; stroke-width: 4; }
+.swatch { background: #161616; border: 2px solid #1a1a1a; } .swatch-2 { background: #1e4d9b; }
+.bar-track { height: 20px; border: 3px solid #1a1a1a; background: #f6f3ec; }
+.bar { background: #1e4d9b; } .bar-accent { background: #d7301f; }
+.bar-val { font-weight: 700; }
+.progress { height: 8px; border: 2px solid #1a1a1a; background: #f6f3ec; }
+.progress > i { background: #d7301f; }
+
+.table th { color: #161616; border-bottom: 4px solid #1a1a1a; font-size: 9.5px; }
+.table td { border-bottom: 2px solid #1a1a1a; }
+.table tbody tr:hover { background: #f2c40f; }
+.table strong { font-family: var(--font-display); font-weight: 700; }
+.tag { border: 2px solid #1a1a1a; text-transform: uppercase; letter-spacing: .1em; font-size: 9.5px; font-weight: 700; }
+.tabs { background: #f6f3ec; border-width: 3px; padding: 0; gap: 0; }
+.tab { text-transform: uppercase; letter-spacing: .1em; font-size: 10px; }
+.tab.active { background: #1a1a1a; color: #f6f3ec; } .tab.active b { color: #f2c40f; }
+.feed-item::before { width: 4px; left: 4px; background: #1a1a1a; }
+.feed-dot { width: 11px; height: 11px; border-radius: 0; background: #d7301f; border: 2px solid #1a1a1a; box-shadow: none; }
+.check { border: 3px solid #1a1a1a; width: 19px; height: 19px; }
+.task.done .check { background: #1e4d9b; color: #f6f3ec; }
+.task:hover { background: #f2c40f; }
+.col { background: #e9e5da; border-width: 6px; }
+.col-title { font-family: var(--font-display); font-style: italic; font-size: 13px; letter-spacing: .02em; text-transform: none; }
+.col-count { background: #1a1a1a; color: #f6f3ec; }
+.col:nth-child(2) { background: #f6f3ec; }
+.deal-name { font-family: var(--font-display); font-weight: 700; }
+.deal-hot { background-color: #f2c40f; border-color: #1a1a1a; }
+.pager { border-top: 6px solid #1a1a1a; text-transform: uppercase; letter-spacing: .12em; }
+.stylebar { border: 3px solid #1a1a1a; box-shadow: 4px 4px 0 #1a1a1a; background: #f6f3ec; }

@@ -1,0 +1,130 @@
+/* 066 · Typographic Word Clock & Time Poem
+   A dusk sky (#26314f → #6b3d66 → #e0693f) with a star field, behind a full-bleed 11-column
+   grid of heavy 800-weight letters at 10% white where a few patches glow ember #ffd68a.
+   Panels are thin frosted glass frames with accent corner brackets; poem type is Georgia italic. */
+
+:root {
+  --bg: #26314f;
+  --surface: rgba(8, 10, 20, .54);
+  --surface-2: rgba(8, 10, 20, .4);
+  --side-bg: rgba(8, 10, 20, .58);
+  --side-ink: rgba(238, 242, 251, .6);
+  --ink: #eff2fb;
+  --ink-2: rgba(239, 242, 251, .76);
+  --ink-3: rgba(239, 242, 251, .46);
+  --line: rgba(255, 255, 255, .12);
+  --accent: #ffd68a;
+  --accent-ink: #1a1226;
+  --accent-2: #a8f0d4;
+  --accent-soft: rgba(255, 214, 138, .16);
+  --ok: #a8f0d4; --warn: #ffd68a; --danger: #e0693f; --info: #e6f0ff;
+  --ok-soft: rgba(168, 240, 212, .14); --warn-soft: rgba(255, 214, 138, .15);
+  --danger-soft: rgba(224, 105, 63, .18); --info-soft: rgba(230, 240, 255, .13);
+  --font-body: "Helvetica Neue", "Avenir Next", Futura, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Helvetica Neue", "Avenir Next", Futura, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, "Courier New", monospace;
+  --fs: 13.5px;
+  --title-size: 34px; --title-weight: 800; --title-tracking: .04em; --title-case: uppercase;
+  --label-case: uppercase; --label-tracking: .28em;
+  --kpi-size: 34px;
+  --radius: 4px; --radius-sm: 3px; --radius-pill: 3px;
+  --shadow: 0 26px 50px -28px rgba(0, 0, 0, .9);
+  --shadow-hover: 0 30px 56px -24px rgba(0, 0, 0, .95), 0 0 0 1px rgba(255, 214, 138, .35);
+  --blur: blur(14px) saturate(115%);
+  --chart-stroke: 2;
+}
+
+body { background: linear-gradient(180deg, #26314f 0%, #6b3d66 58%, #a8524e 82%, #e0693f 100%); }
+.fx { background: radial-gradient(70% 46% at 50% 108%, rgba(224,105,63,.5), transparent 70%),
+      radial-gradient(1px 1px at 12% 14%, rgba(255,255,255,.8), transparent 60%),
+      radial-gradient(1px 1px at 34% 7%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(1.4px 1.4px at 61% 18%, rgba(255,255,255,.7), transparent 60%),
+      radial-gradient(1px 1px at 82% 9%, rgba(255,255,255,.55), transparent 60%),
+      radial-gradient(1px 1px at 92% 28%, rgba(255,255,255,.6), transparent 60%); }
+
+/* the QLOCKTWO letter field — grid at 10% white, glowing patches masked over the top */
+.fx-a, .fx-b { inset: -2vh -2vw; display: block; font: 800 clamp(18px, 2.4vw, 34px)/1.5 var(--font-display);
+  letter-spacing: 0; text-transform: uppercase; word-break: break-all; text-align: center; overflow: hidden;
+  font-family: ui-monospace, Menlo, Consolas, monospace; }
+.fx-a::before, .fx-b::before { content: "ITLISASAMPMACQUARTERDCTWENTYFIVEXHALFSTENFTOPASTERUNINEONESIXTHREEFOURFIVETWOEIGHTELEVENSEVENTWELVETENSEOCLOCK";
+  display: block; margin: 0 auto; width: calc(11ch + 3.3em + 1px); }
+.fx-a { color: rgba(255, 255, 255, .11); letter-spacing: .3em; }
+.fx-b { letter-spacing: .3em; }
+.fx-b { color: #ffd68a; text-shadow: 0 0 10px rgba(255,214,138,.55), 0 0 30px rgba(255,214,138,.35);
+  -webkit-mask-image: radial-gradient(4ch .9em at 44% 3%, #000 62%, transparent), radial-gradient(6ch .9em at 53% 9.5%, #000 62%, transparent),
+    radial-gradient(4.6ch .9em at 46% 16%, #000 62%, transparent), radial-gradient(4ch .9em at 57% 29%, #000 62%, transparent),
+    radial-gradient(5ch .9em at 48% 48%, #000 62%, transparent), radial-gradient(5.4ch .9em at 52% 74%, #000 62%, transparent);
+  mask-image: radial-gradient(4ch .9em at 44% 3%, #000 62%, transparent), radial-gradient(6ch .9em at 53% 9.5%, #000 62%, transparent),
+    radial-gradient(4.6ch .9em at 46% 16%, #000 62%, transparent), radial-gradient(4ch .9em at 57% 29%, #000 62%, transparent),
+    radial-gradient(5ch .9em at 48% 48%, #000 62%, transparent), radial-gradient(5.4ch .9em at 52% 74%, #000 62%, transparent);
+  animation: minute 18s ease-in-out infinite alternate; }
+.fx-c { inset: 0; background: radial-gradient(120% 80% at 50% 0%, transparent 40%, rgba(6,8,18,.55)); }
+@keyframes minute { from { opacity: .55; } to { opacity: 1; } }
+
+/* grain */
+.fx-over { opacity: .045; background-image: repeating-conic-gradient(#fff 0 25%, #000 0 50%); background-size: 3px 3px; }
+
+.sidebar { backdrop-filter: var(--blur); border-right-color: rgba(255,255,255,.12); }
+.brand-mark { background: none; border: 1px solid rgba(255,214,138,.6); color: #ffd68a; font-weight: 800;
+              text-shadow: 0 0 12px rgba(255,214,138,.6); }
+.brand-name { font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: 13px; }
+.brand-sub { letter-spacing: .28em; text-transform: uppercase; font-size: 9px; }
+.nav-item { text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 600; }
+.nav-item.active { color: #ffd68a; text-shadow: 0 0 12px rgba(255,214,138,.55); border-color: rgba(255,214,138,.28); background: rgba(255,214,138,.1); }
+.side-card { background: rgba(8,10,20,.45); }
+.side-card-role { font-family: Georgia, "Iowan Old Style", Palatino, serif; font-style: italic; font-size: 12px; }
+.avatar { border-radius: 3px; background: rgba(255,214,138,.16); color: #ffd68a; }
+
+.page-title { text-shadow: 0 0 14px rgba(255,214,138,.35), 0 0 40px rgba(255,214,138,.2); white-space: nowrap; }
+.page-sub { font-family: Georgia, "Iowan Old Style", Palatino, serif; font-style: italic; font-size: 14px; letter-spacing: 0;
+            color: rgba(239,242,251,.66); margin-top: 7px; }
+.input { backdrop-filter: var(--blur); }
+.btn { text-transform: uppercase; letter-spacing: .22em; font-size: 10.5px; font-weight: 700; padding: 10px 16px; }
+.btn-primary { background: #ffd68a; color: #1a1226; border-color: #ffd68a; box-shadow: 0 0 22px -6px rgba(255,214,138,.8); }
+.btn-ghost { background: rgba(8,10,20,.45); backdrop-filter: var(--blur); }
+.tab { text-transform: uppercase; letter-spacing: .16em; font-size: 10px; }
+.tab.active { background: rgba(255,214,138,.18); color: #ffd68a; }
+
+/* every panel is the clock's frosted frame: two thin ember corner brackets */
+.panel, .kpi { position: relative; }
+.panel::before, .kpi::before { content: ""; position: absolute; left: -1px; top: -1px; width: 18px; height: 18px;
+  border-left: 1px solid rgba(255,214,138,.55); border-top: 1px solid rgba(255,214,138,.55); }
+.panel::after, .kpi::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 18px; height: 18px;
+  border-right: 1px solid rgba(255,214,138,.55); border-bottom: 1px solid rgba(255,214,138,.55); }
+.panel-title { text-transform: uppercase; letter-spacing: .28em; font-size: 11px; font-weight: 800; }
+.panel-sub { font-family: Georgia, "Iowan Old Style", Palatino, serif; font-style: italic; font-size: 12.5px; letter-spacing: 0; text-transform: none; }
+.kpi-label { font-size: 9.5px; font-weight: 700; }
+.kpi-value { font-weight: 800; letter-spacing: -.01em; text-shadow: 0 0 18px rgba(255,214,138,.3); }
+.kpi-note { font-family: Georgia, "Iowan Old Style", Palatino, serif; font-style: italic; }
+.spark-line { stroke: #ffd68a; filter: drop-shadow(0 0 5px rgba(255,214,138,.7)); }
+.kpi:nth-child(2) .spark-line { stroke: #a8f0d4; } .kpi:nth-child(4) .spark-line { stroke: #e6f0ff; }
+
+.chart-area { fill: rgba(255,214,138,.12); }
+.chart-line { stroke: #ffd68a; filter: drop-shadow(0 0 6px rgba(255,214,138,.6)); }
+.chart-line-2 { stroke: #a8f0d4; stroke-dasharray: 2 7; }
+.chart-dot { fill: #26314f; stroke: #ffd68a; filter: drop-shadow(0 0 8px rgba(255,214,138,.8)); }
+.chart-grid line { stroke: rgba(255,255,255,.1); }
+.bar-track { height: 6px; background: rgba(255,255,255,.1); }
+.bar { background: rgba(255,214,138,.45); }
+.bar-accent { background: #ffd68a; box-shadow: 0 0 14px rgba(255,214,138,.6); }
+.bar-label { text-transform: uppercase; letter-spacing: .18em; font-size: 10px; }
+.swatch { background: #ffd68a; } .swatch-2 { background: #a8f0d4; }
+
+.table th { font-size: 9px; font-weight: 700; }
+.table strong { font-weight: 800; letter-spacing: .01em; }
+.table tbody tr:hover { background: rgba(255,214,138,.08); }
+.tag { text-transform: uppercase; letter-spacing: .14em; font-size: 9.5px; border-color: currentColor; }
+.feed-item p { font-family: Georgia, "Iowan Old Style", Palatino, serif; font-size: 13.5px; }
+.feed-dot { border-radius: 2px; background: #ffd68a; box-shadow: 0 0 12px rgba(255,214,138,.7); }
+.feed-item time { text-transform: uppercase; letter-spacing: .2em; font-size: 9.5px; }
+.check { border-radius: 2px; border-color: rgba(255,255,255,.38); }
+.task.done .check { background: #ffd68a; border-color: #ffd68a; color: #1a1226; }
+
+.col { background: rgba(8,10,20,.34); backdrop-filter: var(--blur); }
+.col-title { font-weight: 800; letter-spacing: .28em; font-size: 10.5px; }
+.deal-name { font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: 13.5px; }
+.deal-co { font-family: Georgia, "Iowan Old Style", Palatino, serif; font-style: italic; font-size: 13px; }
+.deal-hot { border-color: rgba(255,214,138,.7); box-shadow: var(--shadow), 0 0 26px -10px rgba(255,214,138,.8); }
+.progress { background: rgba(255,255,255,.12); } .progress > i { background: #ffd68a; }
+.pager { text-transform: uppercase; letter-spacing: .2em; font-size: 10px; }
+.stylebar { background: rgba(8,10,20,.7); backdrop-filter: var(--blur); }

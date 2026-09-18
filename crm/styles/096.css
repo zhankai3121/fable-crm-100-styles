@@ -1,0 +1,139 @@
+/* 096 · THERMA-1 — Thermal Vision Heatmap
+   Near-black instrument body, machined bezels with corner brackets and tiny screws, the IRON false-colour
+   ramp (#14003c → #78008c → #d22832 → #fa8214 → #ffdc3c → #fff) driving bars, KPI strips and the legend,
+   warm ghosts diffusing behind everything, sage-grey uppercase monospace HUD and scanline grain. */
+
+:root {
+  --bg: #07080a;
+  --surface: #16181c;
+  --surface-2: #1c1f24;
+  --side-bg: #101216;
+  --top-bg: transparent;
+  --side-ink: #9aa294;
+  --ink: #d7dbd2; --ink-2: #9aa294; --ink-3: #7c8378;
+  --line: rgba(215, 219, 210, .14);
+  --accent: #ffb347; --accent-ink: #0c0d10; --accent-2: #c58cff; --accent-soft: rgba(255, 179, 71, .16);
+  --ok: #46a0dc; --warn: #ffdc3c; --danger: #d22832; --info: #c58cff;
+  --ok-soft: rgba(70, 160, 220, .14); --warn-soft: rgba(255, 220, 60, .14);
+  --danger-soft: rgba(210, 40, 50, .18); --info-soft: rgba(197, 140, 255, .14);
+  --font-body: ui-monospace, Menlo, Consolas, "Cascadia Mono", monospace;
+  --font-display: ui-monospace, Menlo, Consolas, "Cascadia Mono", monospace;
+  --font-mono: ui-monospace, Menlo, Consolas, "Cascadia Mono", monospace;
+  --fs: 12.5px;
+  --title-size: 24px; --title-weight: 700; --title-tracking: .14em; --title-case: uppercase;
+  --label-tracking: .18em;
+  --kpi-size: 28px;
+  --radius: 16px; --radius-sm: 6px; --radius-pill: 4px;
+  --border-w: 1px;
+  --shadow: inset 0 0 0 1px rgba(215, 219, 210, .05), 0 20px 34px -24px #000;
+  --shadow-hover: inset 0 0 0 1px rgba(255, 179, 71, .3), 0 24px 40px -22px #000;
+  --pad: 16px; --gap: 14px;
+  --chart-stroke: 2;
+}
+
+body { background: radial-gradient(120% 90% at 50% 30%, #16181c 0%, #07080a 78%); }
+
+/* warm bodies drifting behind a thin wall */
+.fx-a { width: 46vw; height: 60vh; left: 8vw; top: 18vh; filter: blur(60px); opacity: .5;
+        background: radial-gradient(closest-side, rgba(250, 130, 20, .5), rgba(120, 0, 140, .3) 55%, transparent 76%);
+        animation: pace 46s ease-in-out infinite alternate; }
+.fx-b { width: 38vw; height: 48vh; right: 6vw; bottom: 10vh; filter: blur(66px); opacity: .42;
+        background: radial-gradient(closest-side, rgba(255, 220, 60, .34), rgba(210, 40, 50, .3) 52%, transparent 74%);
+        animation: pace 61s ease-in-out infinite alternate-reverse; }
+.fx-c { width: 70vw; height: 30vh; left: 15vw; top: 46vh; filter: blur(70px); opacity: .3;
+        background: radial-gradient(closest-side, rgba(20, 0, 60, .9), transparent 70%); }
+@keyframes pace { from { transform: translateX(-12vw); } to { transform: translateX(14vw); } }
+/* bolometer scanlines + grain + vignette */
+.fx-over { opacity: .22; background:
+  repeating-linear-gradient(0deg, rgba(0, 0, 0, .8) 0 1px, transparent 1px 3px),
+  radial-gradient(120% 100% at 50% 50%, transparent 52%, rgba(0, 0, 0, .9)); }
+
+.sidebar { border-right: 1px solid rgba(215, 219, 210, .1);
+           background: linear-gradient(180deg, #14161a, #0b0d10); }
+.brand-mark { border-radius: 5px; background: linear-gradient(160deg, #ffdc3c, #fa8214 55%, #d22832);
+              color: #0c0d10; font-weight: 800; box-shadow: 0 0 18px rgba(250, 130, 20, .4); }
+.brand-name { text-transform: uppercase; letter-spacing: .14em; font-size: 13px; }
+.brand-sub { text-transform: uppercase; letter-spacing: .2em; color: #7c8378; }
+.nav-item { text-transform: uppercase; letter-spacing: .1em; border-radius: 4px; }
+.nav-item.active { background: rgba(255, 179, 71, .12); color: #ffb347; border-color: rgba(255, 179, 71, .35);
+                   box-shadow: inset 3px 0 0 #ffb347; }
+.side-card { border-radius: 6px; background: #14161a; }
+.avatar { border-radius: 5px; background: rgba(255, 179, 71, .16); color: #ffb347; }
+
+.page-title { text-shadow: 0 0 18px rgba(255, 179, 71, .25); }
+.page-sub { text-transform: uppercase; letter-spacing: .14em; }
+.page-sub::before { content: "● REC"; margin-right: 10px; color: #d22832; font-weight: 700;
+                    animation: rec 1.6s steps(1, end) infinite; }
+.page-sub::after { content: " · ε 0.95 · 30 fps"; color: #7c8378; }
+@keyframes rec { 50% { opacity: .15; } }
+
+.btn { text-transform: uppercase; letter-spacing: .12em; font-weight: 700; border-radius: 4px; }
+.btn-primary { box-shadow: 0 0 20px -4px rgba(255, 179, 71, .5); }
+.btn-ghost { background: #1c1f24; }
+.input { border-radius: 4px; background: #101216; }
+.tabs { border-radius: 4px; background: #101216; }
+.tab { text-transform: uppercase; letter-spacing: .1em; border-radius: 3px; }
+.tab.active { background: rgba(255, 179, 71, .15); color: #ffb347; }
+
+/* the chart panel is the sensor viewport: machined bezel, screws, corner brackets */
+.panel-chart { position: relative; padding: 20px; border-radius: 22px;
+  background: linear-gradient(180deg, #2b2e34 0%, #1a1c20 40%, #0c0d10 100%);
+  background-image:
+    radial-gradient(circle at 14px 14px, #3a3e45 2.6px, transparent 3px),
+    radial-gradient(circle at calc(100% - 14px) 14px, #3a3e45 2.6px, transparent 3px),
+    radial-gradient(circle at 14px calc(100% - 14px), #3a3e45 2.6px, transparent 3px),
+    radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), #3a3e45 2.6px, transparent 3px),
+    linear-gradient(180deg, #2b2e34 0%, #1a1c20 40%, #0c0d10 100%); }
+.panel-chart::before, .panel-chart::after { content: ""; position: absolute; width: 22px; height: 22px; pointer-events: none;
+  border: 2px solid rgba(255, 179, 71, .55); }
+.panel-chart::before { left: 8px; top: 8px; border-right: 0; border-bottom: 0; }
+.panel-chart::after { right: 8px; bottom: 8px; border-left: 0; border-top: 0; }
+.chart { background:
+  repeating-linear-gradient(0deg, rgba(215, 219, 210, .05) 0 1px, transparent 1px 4px),
+  radial-gradient(120% 100% at 50% 50%, rgba(120, 0, 140, .16), rgba(7, 8, 10, .9) 78%); }
+.chart-grid line { stroke: rgba(215, 219, 210, .12); stroke-dasharray: 4 6; }
+.chart-area { fill: rgba(250, 130, 20, .14); }
+.chart-line { stroke: #ffb347; filter: drop-shadow(0 0 7px rgba(255, 179, 71, .7)); }
+.chart-line-2 { stroke: #46a0dc; stroke-dasharray: 3 6; }
+.chart-dot { fill: #fff; stroke: #d22832; stroke-width: 3; }
+.chart-x, .legend { text-transform: uppercase; letter-spacing: .14em; }
+
+/* every KPI wears a slice of the IRON ramp */
+.kpi::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, #14003c, #78008c 25%, #d22832 50%, #fa8214 72%, #ffdc3c 88%, #fff); }
+.kpi::after { content: "▲"; position: absolute; right: var(--pad); bottom: 12px; font-size: 10px; color: #ffd7a1; letter-spacing: .1em; }
+.kpi:nth-child(3)::after { content: "▼"; color: #a9c4ff; }
+.kpi-value { letter-spacing: -.01em; }
+.kpi-label { color: #7c8378; }
+.spark-line { stroke: #ffb347; stroke-width: 1.6; }
+.kpi:nth-child(3) .spark-line { stroke: #46a0dc; }
+
+/* the stage panel carries the false-colour legend bar */
+.panel-stages { position: relative; padding-right: 34px; }
+.panel-stages::after { content: ""; position: absolute; right: 12px; top: 16px; bottom: 16px; width: 10px; border-radius: 2px;
+  border: 1px solid rgba(215, 219, 210, .18);
+  background: linear-gradient(0deg, #000, #14003c 14%, #78008c 34%, #d22832 54%, #fa8214 72%, #ffdc3c 88%, #fff); }
+.bar-track { height: 9px; border-radius: 2px; background: #101216; border: 1px solid rgba(215, 219, 210, .1); }
+.bar { border-radius: 0; background: linear-gradient(90deg, #14003c, #78008c 30%, #d22832 60%, #fa8214 85%, #ffdc3c); }
+.bar-accent { background: linear-gradient(90deg, #d22832, #fa8214 45%, #ffdc3c 78%, #fff); }
+.bar-label, .bar-val { text-transform: uppercase; letter-spacing: .08em; }
+
+.table th { color: #7c8378; }
+.table strong { color: #d7dbd2; font-weight: 700; }
+.tag { border-radius: 2px; text-transform: uppercase; letter-spacing: .1em; border-color: currentColor; font-weight: 700; }
+.feed-dot { border-radius: 2px; transform: rotate(45deg); background: #ffd7a1; box-shadow: 0 0 10px rgba(255, 215, 161, .6); }
+.feed-item::before { background: repeating-linear-gradient(180deg, rgba(215, 219, 210, .3) 0 2px, transparent 2px 5px); }
+.check { border-radius: 2px; border-color: #7c8378; }
+.task.done .check { background: #ffb347; border-color: #ffb347; }
+
+.col { background: #101216; border-radius: 8px; }
+.col-title { letter-spacing: .16em; }
+.col-count { background: rgba(255, 179, 71, .14); color: #ffb347; border-radius: 3px; }
+.deal { border-radius: 6px; }
+.deal-hot { border-color: #d22832; box-shadow: var(--shadow), 0 0 26px -8px rgba(210, 40, 50, .7); }
+.progress { border-radius: 2px; background: #07080a; }
+.progress > i { border-radius: 0; background: linear-gradient(90deg, #78008c, #d22832 45%, #fa8214 78%, #ffdc3c); }
+.pager { text-transform: uppercase; letter-spacing: .1em; }
+.stylebar { border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) { .fx-a, .fx-b, .page-sub::before { animation: none; } }

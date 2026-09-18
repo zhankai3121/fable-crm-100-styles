@@ -1,0 +1,146 @@
+/* 037 · Northern Lights over Lake Inari — Aurora Field Station
+   Near-black indigo sky with drifting green and violet curtains, a jagged black pine treeline,
+   a frozen lake mirroring the light, frosted glass field cards and serif field-note captions. */
+
+:root {
+  --bg: #02030a;
+  --surface: rgba(9, 20, 36, .68);
+  --surface-2: rgba(5, 12, 24, .72);
+  --side-bg: rgba(3, 8, 18, .72);
+  --side-ink: rgba(226, 236, 255, .66);
+  --ink: #e2ecff;
+  --ink-2: rgba(226, 236, 255, .74);
+  --ink-3: rgba(226, 236, 255, .46);
+  --line: rgba(200, 255, 228, .16);
+  --accent: #3cf5a0;
+  --accent-ink: #02030a;
+  --accent-2: #a86bff;
+  --accent-soft: rgba(60, 245, 160, .14);
+  --ok: #3cf5a0; --warn: #ffd8a0; --danger: #ff7aa8; --info: #a86bff;
+  --ok-soft: rgba(60, 245, 160, .14); --warn-soft: rgba(255, 216, 160, .14);
+  --danger-soft: rgba(255, 122, 168, .16); --info-soft: rgba(168, 107, 255, .18);
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: Georgia, "Iowan Old Style", Palatino, ui-serif, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 13.5px;
+  --title-size: 32px; --title-weight: 400; --title-tracking: -.01em;
+  --label-case: uppercase; --label-tracking: .18em;
+  --kpi-size: 31px;
+  --radius: 14px; --radius-sm: 10px;
+  --border-w: 1px;
+  --shadow: 0 1px 0 rgba(200, 255, 228, .07) inset, 0 22px 44px -26px #000;
+  --shadow-hover: 0 1px 0 rgba(200, 255, 228, .14) inset, 0 26px 48px -22px #000, 0 0 0 1px rgba(60, 245, 160, .35);
+  --blur: blur(14px) saturate(130%);
+  --pad: 18px; --gap: 16px;
+  --chart-stroke: 2;
+}
+
+/* sky, horizon glow, frozen lake */
+.fx { background:
+  radial-gradient(90% 26% at 38% 4%, rgba(60, 245, 160, .38) 0%, transparent 70%),
+  radial-gradient(70% 22% at 76% 1%, rgba(168, 107, 255, .3) 0%, transparent 70%),
+  radial-gradient(150% 40% at 50% 66%, rgba(60, 245, 160, .2) 0%, transparent 60%),
+  linear-gradient(180deg, #02030a 0%, #061021 44%, #0b1a30 66%, #08121f 66%, #020409 100%); }
+/* two noise-striated curtains */
+.fx-a { left: -25%; top: -30%; width: 150%; height: 56%; opacity: .8; filter: blur(15px); mix-blend-mode: screen;
+        background: repeating-linear-gradient(93deg, rgba(60, 245, 160, 0) 0 14px, rgba(60, 245, 160, .55) 22px, rgba(60, 245, 160, 0) 40px);
+        -webkit-mask: linear-gradient(180deg, transparent 6%, rgba(0, 0, 0, .5) 30%, #000 70%, transparent 95%);
+        mask: linear-gradient(180deg, transparent 6%, rgba(0, 0, 0, .5) 30%, #000 70%, transparent 95%);
+        animation: curtain-a 54s ease-in-out infinite alternate; }
+.fx-b { left: -20%; top: -24%; width: 130%; height: 44%; opacity: .62; filter: blur(19px); mix-blend-mode: screen;
+        background: repeating-linear-gradient(86deg, rgba(168, 107, 255, 0) 0 22px, rgba(168, 107, 255, .5) 34px,
+                    rgba(255, 122, 168, .35) 44px, rgba(168, 107, 255, 0) 62px);
+        -webkit-mask: linear-gradient(180deg, transparent 2%, #000 60%, transparent 100%);
+        mask: linear-gradient(180deg, transparent 2%, #000 60%, transparent 100%);
+        animation: curtain-b 78s ease-in-out infinite alternate; }
+@keyframes curtain-a { from { transform: translateX(-4vw) scaleY(1); } to { transform: translateX(6vw) scaleY(1.12); } }
+@keyframes curtain-b { from { transform: translateX(5vw); } to { transform: translateX(-7vw); } }
+/* the pine treeline on the horizon */
+.fx-c { left: 0; right: 0; top: 58%; height: 9%; background: #02040a;
+        clip-path: polygon(0% 100%, 0% 58%, 4% 14%, 8% 60%, 12% 32%, 16% 64%, 20% 6%, 24% 62%, 28% 40%, 32% 68%, 36% 20%,
+          40% 60%, 44% 46%, 48% 72%, 52% 12%, 56% 58%, 60% 36%, 64% 66%, 68% 22%, 72% 62%, 76% 48%, 80% 70%, 84% 10%,
+          88% 60%, 92% 38%, 96% 64%, 100% 24%, 100% 100%); }
+/* lake ripple glints + mirrored glow */
+.fx::after { content: ""; position: absolute; left: 0; right: 0; top: 66%; bottom: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 9px, rgba(200, 255, 228, .07) 9px 10px, transparent 10px 22px);
+  -webkit-mask: linear-gradient(180deg, #000, transparent 70%); mask: linear-gradient(180deg, #000, transparent 70%); }
+.fx-over { background: radial-gradient(120% 90% at 50% 40%, transparent 52%, rgba(0, 0, 0, .5)); }
+
+.brand-mark { border-radius: 50%; background: radial-gradient(circle at 36% 30%, #c8ffe4 0 18%, #3cf5a0 55%, #0d7a52 100%);
+              color: #02030a; box-shadow: 0 0 18px rgba(60, 245, 160, .55); }
+.brand-name { font-family: var(--font-display); font-weight: 400; font-size: 16px; }
+.brand-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .2em; font-size: 8.5px; color: #c8ffe4; }
+.nav-label { font-family: var(--font-mono); font-size: 9px; }
+.nav-item { border-radius: 999px; }
+.nav-item.active { color: #c8ffe4; background: rgba(60, 245, 160, .14); border-color: rgba(60, 245, 160, .3); font-weight: 500; }
+.side-card { border-radius: 999px; padding: 8px 12px 8px 8px; background: rgba(9, 20, 36, .6); }
+.avatar { background: rgba(60, 245, 160, .16); color: #c8ffe4; }
+
+.page-title { font-family: var(--font-display); }
+.page-sub { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; margin-top: 7px; }
+.page-sub::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%;
+  background: #3cf5a0; box-shadow: 0 0 0 0 rgba(60, 245, 160, .55); animation: kp 2.8s ease-out infinite; vertical-align: 0; }
+@keyframes kp { to { box-shadow: 0 0 0 9px rgba(60, 245, 160, 0); } }
+
+/* frosted pills */
+.btn, .input, .tabs, .tab, .search { border-radius: 999px; }
+.btn-primary { background: linear-gradient(100deg, #3cf5a0, #c8ffe4); border: 0; color: #02120c;
+               box-shadow: 0 8px 22px -10px rgba(60, 245, 160, .8); }
+.btn-ghost { background: rgba(9, 20, 36, .6); backdrop-filter: var(--blur); border-color: rgba(200, 255, 228, .2); }
+.btn-ghost:hover { border-color: #3cf5a0; color: #c8ffe4; }
+.input { background: rgba(3, 8, 18, .7); backdrop-filter: var(--blur); }
+.tabs { background: rgba(3, 8, 18, .6); }
+.tab.active { background: rgba(60, 245, 160, .18); color: #c8ffe4; }
+.link { color: #3cf5a0; }
+
+.panel-title, .col-title { font-family: var(--font-display); font-weight: 400; font-size: 16px; letter-spacing: -.01em; }
+.panel-sub { font-family: var(--font-display); font-style: italic; color: #c8ffe4; opacity: .8; }
+.kpi-label { font-family: var(--font-mono); font-size: 9.5px; }
+.kpi-value { font-family: var(--font-display); font-weight: 400; color: #eef5ff; }
+.kpi:nth-child(2) .spark-line { stroke: #a86bff; } .kpi:nth-child(3) .spark-line { stroke: #ff7aa8; }
+.kpi:nth-child(4) .spark-line { stroke: #ffd8a0; }
+.spark-line { filter: drop-shadow(0 0 5px rgba(60, 245, 160, .8)); }
+.kpi::before { content: ""; position: absolute; left: -10%; bottom: -60%; width: 120%; height: 90%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(60, 245, 160, .28), transparent 70%); filter: blur(12px); }
+.kpi:nth-child(2)::before { background: radial-gradient(closest-side, rgba(168, 107, 255, .3), transparent 70%); }
+.kpi:nth-child(3)::before { background: radial-gradient(closest-side, rgba(255, 122, 168, .26), transparent 70%); }
+.kpi:nth-child(4)::before { background: radial-gradient(closest-side, rgba(255, 216, 160, .24), transparent 70%); }
+.kpi > * { position: relative; }
+
+.chart-grid line { stroke: rgba(200, 255, 228, .1); }
+.chart-line { stroke: #3cf5a0; filter: drop-shadow(0 0 7px rgba(60, 245, 160, .85)); }
+.chart-line-2 { stroke: #a86bff; stroke-dasharray: 5 5; }
+.chart-area { fill: rgba(60, 245, 160, .12); }
+.chart-dot { fill: #02030a; stroke: #c8ffe4; filter: drop-shadow(0 0 7px #3cf5a0); }
+.chart-x, .legend { font-family: var(--font-mono); letter-spacing: .1em; }
+.swatch { background: #3cf5a0; } .swatch-2 { background: #a86bff; }
+/* the intensity slider */
+.bar-track { height: 8px; background: rgba(3, 8, 18, .8); box-shadow: inset 0 0 0 1px rgba(200, 255, 228, .14); overflow: visible; }
+.bar { position: relative; background: linear-gradient(90deg, #c8ffe4, #3cf5a0 55%, #a86bff); }
+.bar::after { content: ""; position: absolute; right: -5px; top: 50%; width: 12px; height: 12px; transform: translateY(-50%);
+  border-radius: 50%; background: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, .85), 0 0 18px rgba(60, 245, 160, .7); }
+.bar-accent { background: linear-gradient(90deg, #3cf5a0, #c8ffe4); }
+.bar-val { font-family: var(--font-mono); color: #c8ffe4; }
+
+.table th { font-family: var(--font-mono); font-size: 9.5px; color: rgba(200, 255, 228, .55); }
+.table strong { font-family: var(--font-display); font-weight: 400; font-size: 14.5px; }
+.table tbody tr:hover { background: rgba(60, 245, 160, .07); }
+.tag { border-color: currentColor; font-weight: 500; letter-spacing: .06em; }
+.feed-dot { background: #3cf5a0; box-shadow: 0 0 0 3px rgba(60, 245, 160, .16), 0 0 10px #3cf5a0; }
+.feed-item strong { color: #c8ffe4; font-weight: 500; }
+.check { border-radius: 50%; border-color: rgba(200, 255, 228, .35); }
+.task.done .check { background: #3cf5a0; border-color: #3cf5a0; }
+
+.col { background: rgba(3, 8, 18, .5); backdrop-filter: var(--blur); border-radius: 16px; }
+.col-title { font-family: var(--font-mono); font-size: 11px; }
+.col-count { background: rgba(60, 245, 160, .16); color: #c8ffe4; }
+.deal { border-radius: 14px; }
+.deal-name { font-family: var(--font-display); font-weight: 400; font-size: 15px; }
+.deal-amt { color: #c8ffe4; }
+.deal-hot { border-color: rgba(60, 245, 160, .6); box-shadow: var(--shadow), 0 0 26px -8px rgba(60, 245, 160, .6); }
+.progress { background: rgba(3, 8, 18, .8); }
+.progress > i { background: linear-gradient(90deg, #3cf5a0, #a86bff); }
+.pager { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; }
+.stylebar { backdrop-filter: var(--blur); background: rgba(9, 20, 36, .8); }
+
+@media (prefers-reduced-motion: reduce) { .fx-a, .fx-b { animation: none; } }

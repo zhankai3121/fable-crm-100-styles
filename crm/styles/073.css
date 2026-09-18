@@ -1,0 +1,130 @@
+/* 073 · Still Flame — Candlelit Room
+   One flame lighting a warm-dark room: an orange glow that breathes on a 4-7-8 cycle,
+   a tilted table plane catching a pool of light, ivory wax surfaces and parchment
+   small-caps serif, with an ember accent and a heavy edge vignette. */
+
+:root {
+  --bg: #120a07;
+  --surface: rgba(42, 23, 16, .60);
+  --surface-2: rgba(18, 10, 7, .66);
+  --side-bg: rgba(12, 7, 5, .72);
+  --side-ink: rgba(233, 216, 195, .60);
+  --ink: #e9d8c3;
+  --ink-2: rgba(233, 216, 195, .74);
+  --ink-3: rgba(233, 216, 195, .46);
+  --line: rgba(233, 216, 195, .15);
+  --accent: #ff9b3d;
+  --accent-ink: #120a07;
+  --accent-2: #c9a789;
+  --accent-soft: rgba(255, 150, 60, .16);
+  --ok: #a8bf82; --warn: #f2d06b; --danger: #e0644f; --info: #d8b9e0;
+  --ok-soft: rgba(168, 191, 130, .14); --warn-soft: rgba(242, 208, 107, .14);
+  --danger-soft: rgba(224, 100, 79, .15); --info-soft: rgba(216, 185, 224, .14);
+  --font-body: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 14px;
+  --title-size: 27px; --title-weight: 300; --title-tracking: .26em; --title-case: uppercase;
+  --label-case: uppercase; --label-tracking: .16em;
+  --kpi-size: 30px;
+  --radius: 4px; --radius-sm: 3px;
+  --border-w: 1px;
+  --shadow: 0 18px 44px -26px rgba(0, 0, 0, .95);
+  --shadow-hover: 0 22px 52px -22px rgba(0, 0, 0, 1), 0 0 0 1px rgba(255, 155, 61, .28);
+  --blur: blur(10px) saturate(115%);
+  --pad: 20px;
+  --chart-stroke: 2;
+}
+
+body { background: linear-gradient(#2a1710 0%, #1c0f0a 46%, #120a07 100%); }
+
+/* the room: candle glow low-centre, wall wash, tilted table plane with its light pool */
+.fx-a { left: 50%; top: 58%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax;
+        background: radial-gradient(closest-side, rgba(255, 150, 60, .42), rgba(255, 120, 40, .16) 42%, transparent 72%);
+        animation: breathe 19s ease-in-out infinite; }
+.fx-b { left: -10vw; top: -20vh; width: 120vw; height: 90vh; filter: blur(50px); opacity: .5;
+        background: radial-gradient(60% 70% at 50% 100%, rgba(255, 138, 48, .28), transparent 70%); }
+.fx-c { left: -20vw; right: -20vw; bottom: -6vh; height: 46vh; width: 140vw;
+        background: linear-gradient(#2c180f, #1c0f0a 40%, #0d0705);
+        clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); }
+.fx-c::before { content: ""; position: absolute; left: 50%; top: 10%; width: 58%; height: 44%;
+        transform: translateX(-50%); border-radius: 50%; filter: blur(34px);
+        background: radial-gradient(closest-side, rgba(255, 168, 82, .55), transparent 72%);
+        animation: breathe 19s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { opacity: .78; transform: scale(.94); }
+                     21% { opacity: 1; transform: scale(1.06); }
+                     58% { opacity: 1; transform: scale(1.06); } }
+.fx-over { background: radial-gradient(110% 80% at 50% 58%, transparent 34%, rgba(10, 5, 3, .5) 78%, rgba(8, 4, 2, .82) 100%); }
+
+/* brand mark: a wick flame */
+.brand-mark { background: radial-gradient(60% 70% at 50% 74%, #fff6e2 0 14%, #ffd27a 32%, #ff9b3d 62%, rgba(255, 90, 20, .25) 100%);
+              border-radius: 50% 50% 40% 40% / 62% 62% 38% 38%; color: transparent;
+              box-shadow: 0 0 26px rgba(255, 150, 60, .6); animation: flicker 3.4s ease-in-out infinite; }
+@keyframes flicker { 0%, 100% { transform: scale(1) skewX(0deg); } 30% { transform: scale(1.06) skewX(-3deg); }
+                     55% { transform: scale(.97) skewX(2deg); } 78% { transform: scale(1.04) skewX(-1deg); } }
+.brand-name, .side-card-name { font-weight: 400; letter-spacing: .12em; text-transform: uppercase; font-size: 13px; }
+.brand-sub, .side-card-role { letter-spacing: .2em; text-transform: uppercase; font-size: 9.5px; }
+.nav-label { letter-spacing: .3em; font-weight: 400; }
+.nav-item { letter-spacing: .1em; }
+.nav-item.active { background: linear-gradient(90deg, rgba(255, 150, 60, .2), transparent 80%);
+                   border-color: rgba(255, 155, 61, .3); color: #ffc98a; font-weight: 400; }
+.nav-item.active .nav-ico { text-shadow: 0 0 12px rgba(255, 155, 61, .9); }
+.side-card { background: rgba(233, 216, 195, .05); }
+.avatar { border-radius: 50%; background: linear-gradient(160deg, #c9a789, #b8977a); color: #120a07; }
+
+.page-title { color: #f2dcc2; text-shadow: 0 0 34px rgba(255, 150, 60, .45); white-space: nowrap; }
+.page-sub { letter-spacing: .14em; text-transform: uppercase; font-size: 11px; }
+
+/* wax-cylinder buttons and hairline inputs */
+.btn { letter-spacing: .14em; text-transform: uppercase; font-weight: 400; font-size: 11.5px; }
+.btn-primary { color: #2a1710; background: linear-gradient(180deg, #ffc98a, #ff9b3d);
+               border-color: rgba(255, 201, 138, .6); box-shadow: 0 0 22px -4px rgba(255, 150, 60, .55); }
+.btn-ghost { background: rgba(233, 216, 195, .06); }
+.input { background: rgba(0, 0, 0, .3); }
+.tabs { background: rgba(0, 0, 0, .28); }
+.tab { letter-spacing: .1em; text-transform: uppercase; font-size: 11px; }
+.tab.active { background: rgba(255, 150, 60, .18); color: #ffc98a; box-shadow: none; }
+
+/* KPI cards read as candles: a lit top rim and a slow wax drip down the left edge */
+.kpi { border-top: 1px solid rgba(251, 233, 212, .3); }
+.kpi::before { content: ""; position: absolute; left: 0; top: 0; width: 3px; height: 34%;
+               background: linear-gradient(#fbe9d4, rgba(201, 167, 137, .1)); border-radius: 0 0 3px 3px; }
+.kpi::after { content: ""; position: absolute; right: -30%; top: -60%; width: 220px; height: 220px;
+              border-radius: 50%; filter: blur(38px); background: rgba(255, 150, 60, .2); }
+.kpi > * { position: relative; }
+.kpi-value { font-weight: 300; letter-spacing: .01em; color: #fbe9d4; }
+.kpi-label { font-weight: 400; }
+.spark-line { stroke-width: 1.4; filter: drop-shadow(0 0 5px rgba(255, 155, 61, .8)); }
+
+.panel-title { font-weight: 400; text-transform: uppercase; letter-spacing: .22em; font-size: 12px; color: #e9d8c3; }
+.panel-sub { font-style: italic; letter-spacing: .02em; font-size: 12.5px; }
+.chart-grid line { stroke-dasharray: 1 7; }
+.chart-area { fill: rgba(255, 150, 60, .13); }
+.chart-line { filter: drop-shadow(0 0 7px rgba(255, 155, 61, .75)); }
+.chart-line-2 { stroke-dasharray: 2 6; }
+.chart-dot { fill: #fff6e2; stroke: #ff9b3d; r: 4; filter: drop-shadow(0 0 9px #ff9b3d); }
+.bar-track { height: 6px; background: rgba(0, 0, 0, .34); }
+.bar { background: linear-gradient(90deg, rgba(201, 167, 137, .35), #c9a789); }
+.bar-accent { background: linear-gradient(90deg, rgba(255, 150, 60, .4), #ff9b3d); box-shadow: 0 0 12px rgba(255, 150, 60, .5); }
+.swatch { border-radius: 50%; } .swatch-2 { background: var(--accent-2); }
+
+.table th { font-weight: 400; }
+.table strong { font-weight: 400; letter-spacing: .04em; color: #fbe9d4; }
+.tag { border-color: currentColor; font-weight: 400; letter-spacing: .1em; text-transform: uppercase;
+       font-size: 9.5px; padding: 2px 10px; }
+.tag-neutral { border-color: var(--line); }
+.feed-dot { background: #ff9b3d; box-shadow: 0 0 0 3px rgba(255, 150, 60, .14), 0 0 12px #ff9b3d; }
+.feed-item::before { background: linear-gradient(rgba(233, 216, 195, .3), transparent); }
+.check { border-radius: 50%; border-color: rgba(233, 216, 195, .35); }
+.task.done .check { background: #ff9b3d; border-color: #ff9b3d; }
+
+.col { background: rgba(0, 0, 0, .26); }
+.col-title { font-weight: 400; letter-spacing: .18em; }
+.deal-name { font-weight: 400; letter-spacing: .05em; color: #fbe9d4; }
+.deal-hot { border-color: rgba(255, 155, 61, .55); box-shadow: var(--shadow), 0 0 30px -10px rgba(255, 150, 60, .6); }
+.progress { height: 3px; background: rgba(0, 0, 0, .4); }
+.progress > i { background: linear-gradient(90deg, #c9a789, #ff9b3d); }
+.pager { letter-spacing: .1em; text-transform: uppercase; }
+.stylebar { background: rgba(18, 10, 7, .85); }
+
+@media (prefers-reduced-motion: reduce) { .fx-a, .fx-c::before, .brand-mark { animation: none; } }

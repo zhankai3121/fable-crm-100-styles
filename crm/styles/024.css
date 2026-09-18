@@ -1,0 +1,122 @@
+/* 024 · Rose of Cells — Voronoi Stained Glass
+   A dim stone wall with mortar courses, a pointed lancet rose window burning behind the app,
+   a slow sheet of warm light sweeping across it and coloured light pooling on the floor.
+   Panels are jewel panes: dark glass, heavy 3px lead lines, a pale reveal highlight. */
+
+:root {
+  --bg: #1d1a18;
+  --surface: rgba(11, 18, 40, .88);
+  --surface-2: rgba(8, 12, 28, .8);
+  --side-bg: rgba(20, 17, 15, .9);
+  --side-ink: #cfc6a8;
+  --ink: #f1f0e8;
+  --ink-2: #ddd3b4;
+  --ink-3: #a79c7e;
+  --line: #17130f;
+  --accent: #d8b25c;
+  --accent-ink: #17130f;
+  --accent-2: #2b64c8;
+  --accent-soft: rgba(216, 178, 92, .2);
+  --ok: #3fbf9a; --warn: #e8b23a; --danger: #d4543f; --info: #6f94ff;
+  --ok-soft: rgba(63, 191, 154, .16); --warn-soft: rgba(232, 178, 58, .16);
+  --danger-soft: rgba(192, 57, 43, .28); --info-soft: rgba(43, 100, 200, .28);
+  --font-body: Georgia, Palatino, "Palatino Linotype", ui-serif, serif;
+  --font-display: Georgia, Palatino, "Palatino Linotype", ui-serif, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 13.5px;
+  --title-size: 34px; --title-weight: 400; --title-tracking: .16em; --title-case: uppercase;
+  --label-tracking: .16em;
+  --kpi-size: 34px;
+  --radius: 4px; --radius-sm: 3px; --radius-pill: 3px;
+  --border-w: 3px;
+  --shadow: inset 0 0 0 1px rgba(241, 240, 232, .16), inset 0 18px 40px -26px rgba(255, 246, 214, .6), 0 18px 34px -18px #000;
+  --shadow-hover: inset 0 0 0 1px rgba(241, 240, 232, .34), 0 22px 40px -14px #000, 0 0 26px -6px rgba(216, 178, 92, .5);
+  --chart-stroke: 3;
+}
+
+body { background: linear-gradient(180deg, #3a3531 0%, #2b2724 46%, #1d1a18 100%); }
+
+/* stone wall: mortar courses offset every other row, diagonal grain, corner vignette */
+.fx { background-image:
+    repeating-linear-gradient(0deg, transparent 0 90px, rgba(23, 20, 15, .95) 90px 92px),
+    repeating-linear-gradient(90deg, transparent 0 218px, rgba(23, 20, 15, .8) 218px 220px),
+    repeating-linear-gradient(46deg, rgba(255, 255, 255, .02) 0 3px, transparent 3px 9px); }
+/* the rose window: six-fold conic panes bound by lead rings, inside a pointed arch */
+.fx-a { left: 50%; top: -6vh; width: 74vh; height: 116vh; margin-left: -37vh; opacity: .6;
+        clip-path: polygon(0% 100%, 0% 46%, 12% 26%, 30% 10%, 50% 0%, 70% 10%, 88% 26%, 100% 46%, 100% 100%);
+        background:
+          repeating-radial-gradient(circle at 50% 36%, transparent 0 52px, #17130f 52px 59px),
+          repeating-conic-gradient(from 10deg at 50% 36%,
+            #1b2f8f 0 10deg, #17130f 10deg 11.6deg, #8f1626 11.6deg 21deg, #17130f 21deg 22.6deg,
+            #d8b25c 22.6deg 32deg, #17130f 32deg 33.6deg, #1d6e6b 33.6deg 43deg, #17130f 43deg 44.6deg,
+            #4b2a7a 44.6deg 54deg, #17130f 54deg 55.6deg, #c0392b 55.6deg 64deg, #17130f 64deg 66deg);
+        filter: saturate(140%) blur(.4px); }
+/* sheet of warm light sweeping the glass */
+.fx-b { inset: -20% -40%; opacity: .5; mix-blend-mode: screen;
+        background: linear-gradient(64deg, transparent 38%, rgba(255, 250, 235, .3) 50%, transparent 62%);
+        background-size: 260% 100%; animation: sheet 9s linear infinite; }
+/* coloured light pooled on the flagstone floor */
+.fx-c { left: 0; right: 0; bottom: 0; height: 26vh; mix-blend-mode: screen; filter: blur(26px); opacity: .55;
+        background: radial-gradient(60% 100% at 50% 100%, rgba(43, 100, 200, .7), rgba(143, 22, 38, .5) 45%, transparent 75%); }
+@keyframes sheet { from { background-position: 120% 0; } to { background-position: -160% 0; } }
+.fx-over { background: radial-gradient(90% 70% at 50% 42%, transparent 40%, rgba(0, 0, 0, .55) 100%); }
+
+.sidebar { border-right: 3px solid #17130f; box-shadow: inset -1px 0 0 rgba(241, 240, 232, .1); }
+.brand-mark { background: radial-gradient(circle at 34% 28%, #f6e6b6, #d8b25c 55%, #8a6a22 100%); color: #17130f;
+              border: 2px solid #17130f; font-family: var(--font-display); }
+.brand-name { letter-spacing: .12em; text-transform: uppercase; font-size: 13.5px; color: #d7b36a; }
+.brand-sub { font-style: italic; }
+.nav-item.active { background: linear-gradient(90deg, rgba(216, 178, 92, .32), rgba(27, 47, 143, .28)); color: #f6e6b6;
+                   border-color: #17130f; }
+.nav-item:hover { background: rgba(241, 240, 232, .07); }
+.side-card { border-color: #17130f; background: rgba(11, 18, 40, .8); }
+
+.page-title { color: #d7b36a; }
+.page-sub { font-style: italic; }
+.btn { border-width: 2px; }
+.btn-primary { border-color: #17130f; background: linear-gradient(180deg, #e8c777, #c39a3f); }
+.btn-ghost { border-color: #17130f; background: rgba(241, 240, 232, .06); }
+.input { border-color: #17130f; }
+
+/* every pane is glass: highlight offset up-left, darkened rim, diagonal streaks */
+.panel, .kpi, .deal, .col {
+  background-image:
+    radial-gradient(130% 120% at 30% 14%, rgba(255, 255, 255, .17), transparent 58%),
+    repeating-linear-gradient(58deg, rgba(255, 255, 255, .06) 0 2px, transparent 2px 16px); }
+.kpi:nth-child(1) { background-color: rgba(27, 47, 143, .78); }
+.kpi:nth-child(2) { background-color: rgba(29, 110, 107, .72); }
+.kpi:nth-child(3) { background-color: rgba(143, 22, 38, .72); }
+.kpi:nth-child(4) { background-color: rgba(75, 42, 122, .78); }
+.kpi-value { color: #f6efd8; font-weight: 400; letter-spacing: -.01em; }
+.kpi-label, .kpi-note { color: rgba(241, 240, 232, .68); }
+.spark-line { stroke: #e8d6a2; stroke-width: 2.5; }
+
+.panel-title { font-size: 16px; letter-spacing: .1em; text-transform: uppercase; color: #d7b36a; }
+.panel-sub { font-style: italic; }
+.chart-grid line { stroke: rgba(241, 240, 232, .14); }
+.chart-area { fill: rgba(216, 178, 92, .14); }
+.chart-line { stroke: #e8c777; }
+.chart-line-2 { stroke: #6f94ff; stroke-dasharray: 6 6; }
+.chart-dot { fill: #17130f; stroke: #c0392b; stroke-width: 4; }
+.swatch { border-radius: 0; box-shadow: 0 0 0 1.5px #17130f; }
+.swatch-2 { background: #6f94ff; }
+.bar-track { height: 13px; border: 2px solid #17130f; background: rgba(8, 12, 28, .8); border-radius: 2px; }
+.bar { background: linear-gradient(90deg, #233fa8, #2b64c8); }
+.bar-accent { background: linear-gradient(90deg, #8f1626, #c0392b); }
+
+.table th { color: #d7b36a; border-bottom: 2px solid #17130f; }
+.table td { border-bottom-color: rgba(23, 19, 15, .9); }
+.table tbody tr:hover { background: rgba(216, 178, 92, .1); }
+.tag { border-radius: 2px; border-color: rgba(23, 19, 15, .9); letter-spacing: .06em; text-transform: uppercase; }
+.avatar { border-radius: 2px; background: rgba(216, 178, 92, .22); color: #f6e6b6; border: 1px solid #17130f; }
+.feed-item::before { background: #17130f; width: 2px; }
+.feed-dot { border-radius: 2px; background: #d8b25c; box-shadow: 0 0 0 2px #17130f, 0 0 12px rgba(216, 178, 92, .7); }
+.check { border-radius: 0; border-color: #d8b25c; }
+.col { background-color: rgba(8, 12, 28, .62); border-color: #17130f; }
+.col-count { background: #17130f; color: #d7b36a; border-radius: 2px; }
+.deal-hot { border-color: #8f1626; background-color: rgba(143, 22, 38, .3); }
+.progress { border: 1px solid #17130f; height: 6px; background: rgba(8, 12, 28, .9); }
+.progress > i { background: linear-gradient(90deg, #d8b25c, #e8d6a2); }
+.pager { border-top: 2px solid #17130f; }
+
+@media (prefers-reduced-motion: reduce) { .fx-b { animation: none; } }

@@ -1,0 +1,156 @@
+/* 035 · The Meridian Ball — Art Deco Gala
+   Jet-black ground, gold-leaf gradient shimmer, stepped double frames and chevron bands,
+   a slowly turning sunburst medallion behind the app and champagne bubbles rising in the dark. */
+
+:root {
+  --bg: #070605;
+  --surface: #121010;
+  --surface-2: #0d0b0a;
+  --side-bg: #0b0a09;
+  --side-ink: #b6a882;
+  --ink: #f5e6c4;
+  --ink-2: #d8c69c;
+  --ink-3: #9b8c68;
+  --line: rgba(201, 162, 39, .42);
+  --accent: #c9a227;
+  --accent-ink: #070605;
+  --accent-2: #f3dc8a;
+  --accent-soft: rgba(201, 162, 39, .14);
+  --ok: #86b39a; --warn: #c9a227; --danger: #cf4f3c; --info: #b9b4a0;
+  --ok-soft: rgba(134, 179, 154, .14); --warn-soft: rgba(201, 162, 39, .16);
+  --danger-soft: rgba(207, 79, 60, .16); --info-soft: rgba(185, 180, 160, .12);
+  --font-body: "Palatino Linotype", Palatino, "Iowan Old Style", "Book Antiqua", Georgia, ui-serif, serif;
+  --font-display: "Palatino Linotype", Palatino, "Iowan Old Style", "Book Antiqua", Georgia, ui-serif, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 14px;
+  --title-size: 33px; --title-weight: 400; --title-tracking: .22em; --title-case: uppercase;
+  --label-case: uppercase; --label-tracking: .42em;
+  --kpi-size: 30px;
+  --radius: 0px; --radius-sm: 0px; --radius-pill: 0px;
+  --border-w: 1px;
+  --shadow: 0 0 0 1px rgba(201, 162, 39, .12), 0 24px 44px -28px #000;
+  --shadow-hover: 0 0 0 1px rgba(243, 220, 138, .5), 0 26px 46px -24px #000;
+  --pad: 20px; --gap: 18px; --side-w: 240px;
+  --chart-stroke: 1.6;
+}
+
+/* two counter-rotating sunburst ray layers behind a champagne bubble field */
+.fx { background: radial-gradient(90% 70% at 50% 42%, #0f0d0b 0%, #070605 70%); }
+.fx-a, .fx-b { left: 50%; top: 46%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax; border-radius: 50%;
+               -webkit-mask: radial-gradient(closest-side, transparent 0 16%, #000 24%, transparent 46%);
+               mask: radial-gradient(closest-side, transparent 0 16%, #000 24%, transparent 46%); }
+.fx-a { opacity: .5; background: repeating-conic-gradient(from 0deg, #c9a227 0 1.2deg, transparent 1.2deg 7.5deg);
+        animation: rays-cw 90s linear infinite; }
+.fx-b { opacity: .34; background: repeating-conic-gradient(from 3.75deg, #f3dc8a 0 .6deg, transparent .6deg 15deg);
+        animation: rays-ccw 140s linear infinite reverse; }
+@keyframes rays-cw { to { transform: rotate(360deg); } }
+@keyframes rays-ccw { to { transform: rotate(360deg); } }
+.fx-c { inset: -20% 0 0; opacity: .5; background-repeat: repeat;
+        background-image:
+          radial-gradient(circle at 12% 14%, transparent 3px, rgba(243, 220, 138, .55) 3px 3.8px, transparent 4px),
+          radial-gradient(circle at 37% 62%, transparent 2px, rgba(243, 220, 138, .45) 2px 2.7px, transparent 3px),
+          radial-gradient(circle at 63% 28%, transparent 4px, rgba(245, 230, 196, .4) 4px 4.8px, transparent 5px),
+          radial-gradient(circle at 84% 78%, transparent 2.5px, rgba(243, 220, 138, .5) 2.5px 3.3px, transparent 4px);
+        background-size: 240px 300px, 170px 220px, 310px 380px, 200px 260px;
+        animation: bubbles 42s linear infinite; }
+@keyframes bubbles { to { background-position: 10px -300px, -14px -220px, 8px -380px, -6px -260px; } }
+.fx-over { background: radial-gradient(120% 90% at 50% 45%, transparent 48%, rgba(0, 0, 0, .55)); }
+
+/* stepped geometric frame on every surface */
+.panel, .kpi, .deal, .side-card, .col { position: relative; }
+.panel::before, .kpi::before, .deal::before, .col::before { content: ""; position: absolute; inset: 5px; pointer-events: none;
+  border: 1px solid rgba(201, 162, 39, .28); }
+.kpi { overflow: visible; }
+
+/* chevron band under the top bar */
+.topbar { position: relative; padding-bottom: 26px; margin-bottom: 8px; }
+.topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 10px;
+  background: repeating-linear-gradient(45deg, #c9a227 0 1px, transparent 1px 10px),
+              repeating-linear-gradient(135deg, #c9a227 0 1px, transparent 1px 10px);
+  opacity: .55; -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+
+/* the compass medallion */
+.brand { justify-content: center; padding-bottom: 18px; }
+.brand-mark { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #1a1613 0%, #0a0806 100%);
+              border: 2px solid #c9a227; color: #f3dc8a; font-size: 15px; letter-spacing: .04em;
+              box-shadow: 0 0 0 3px #070605, 0 0 0 4px rgba(201, 162, 39, .7), 0 0 22px rgba(201, 162, 39, .45); }
+.brand-name { letter-spacing: .2em; text-transform: uppercase; font-size: 12.5px; font-weight: 400; color: #f3dc8a; }
+.brand-sub { letter-spacing: .3em; text-transform: uppercase; font-size: 8.5px; }
+.nav-label { font-size: 8.5px; color: #8a7c5c; }
+.nav-item { border-radius: 0; text-transform: uppercase; letter-spacing: .16em; font-size: 11px; border-bottom: 1px solid transparent; }
+.nav-item:hover { background: rgba(201, 162, 39, .07); }
+.nav-item.active { background: none; color: #f3dc8a; border-bottom-color: #c9a227; font-weight: 400; }
+.side-card { border-radius: 0; background: #0d0b0a; }
+.avatar { border-radius: 50%; border: 1px solid rgba(201, 162, 39, .55); background: #14110e; color: #f3dc8a; }
+
+/* gold-leaf shimmer */
+.page-title, .kpi-value {
+  background: linear-gradient(135deg, #7a5c10, #c9a227 22%, #f3dc8a 42%, #c9a227 58%, #8a6a14 76%, #e2c46a);
+  background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: leaf 7s ease-in-out infinite alternate; }
+.kpi-value { background-image: linear-gradient(135deg, #c9a227, #f3dc8a 38%, #f5e6c4 55%, #e2c46a 78%, #c9a227); }
+@keyframes leaf { to { background-position: 100% 0; } }
+.page-title { white-space: nowrap; }
+.page-sub { font-style: italic; letter-spacing: .06em; font-size: 12.5px; }
+.page-sub::after { content: " ◆"; color: #c9a227; font-style: normal; }
+
+.btn { border-radius: 0; border: 1px solid #c9a227; text-transform: uppercase; letter-spacing: .2em; font-size: 10.5px;
+       font-weight: 400; padding: 10px 16px; position: relative; overflow: hidden; }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: scaleX(0); transform-origin: left;
+               background: linear-gradient(135deg, #7a5c10, #c9a227 30%, #f3dc8a 55%, #c9a227 80%); transition: transform .35s ease; }
+.btn:hover::before { transform: scaleX(1); }
+.btn:hover { color: #070605; }
+.btn { z-index: 0; }
+.btn-primary { background: none; color: #f3dc8a; }
+.btn-ghost { background: none; color: #d8c69c; }
+.btn-ghost.active { color: #070605; background: #c9a227; }
+.btn-sm { padding: 5px 10px; letter-spacing: .14em; }
+.input { border-radius: 0; background: #0b0a09; border-color: rgba(201, 162, 39, .4); letter-spacing: .06em; }
+.link { color: #f3dc8a; letter-spacing: .14em; text-transform: uppercase; font-size: 10.5px; font-weight: 400; }
+
+.panel-title, .col-title { text-transform: uppercase; letter-spacing: .2em; font-size: 11.5px; font-weight: 400; color: #f3dc8a; }
+.panel-title::before { content: "◆ "; color: #c9a227; font-size: 8px; vertical-align: 2px; }
+.panel-sub { font-style: italic; letter-spacing: .04em; }
+.tabs { border-radius: 0; background: none; border-color: rgba(201, 162, 39, .35); }
+.tab { border-radius: 0; text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 400; }
+.tab.active { background: #c9a227; color: #070605; box-shadow: none; }
+
+.kpi-label { font-size: 8.5px; color: #9b8c68; }
+.kpi-value { font-weight: 400; letter-spacing: .01em; }
+.kpi-delta { font-family: var(--font-body); letter-spacing: .1em; }
+.spark-line { stroke: #c9a227; stroke-width: 1.2; }
+
+.chart-grid line { stroke: rgba(201, 162, 39, .16); }
+.chart-line { stroke: #f3dc8a; }
+.chart-line-2 { stroke: #86b39a; stroke-dasharray: 4 6; stroke-width: 1; }
+.chart-area { fill: rgba(201, 162, 39, .1); }
+.chart-dot { fill: #070605; stroke: #f3dc8a; stroke-width: 1.6; }
+.chart-x, .legend { letter-spacing: .18em; text-transform: uppercase; font-size: 9.5px; }
+.swatch, .swatch-2 { border-radius: 0; transform: rotate(45deg); width: 8px; height: 8px; }
+.bar-track { height: 6px; border-radius: 0; background: #0b0a09; box-shadow: inset 0 0 0 1px rgba(201, 162, 39, .3); }
+.bar { border-radius: 0; background: linear-gradient(90deg, #7a5c10, #c9a227); }
+.bar-accent { background: linear-gradient(90deg, #c9a227, #f3dc8a); }
+
+.table th { color: #9b8c68; font-size: 8.5px; font-weight: 400; border-bottom-color: rgba(201, 162, 39, .5); }
+.table td { border-bottom-color: rgba(201, 162, 39, .16); }
+.table strong { font-weight: 400; color: #f5e6c4; letter-spacing: .04em; }
+.table tbody tr:hover { background: rgba(201, 162, 39, .07); }
+.tag { border-radius: 0; border-color: currentColor; text-transform: uppercase; letter-spacing: .16em; font-size: 9px; font-weight: 400; padding: 3px 9px; }
+.feed-dot { border-radius: 0; transform: rotate(45deg); background: #c9a227; box-shadow: none; }
+.feed-item strong { font-style: italic; font-weight: 400; color: #f3dc8a; }
+.check { border-radius: 0; border-color: rgba(201, 162, 39, .6); }
+.task.done .check { background: #c9a227; }
+
+.col { background: #0b0a09; border-radius: 0; }
+.col-count { border-radius: 0; background: #c9a227; color: #070605; }
+.col-sum { letter-spacing: .1em; }
+.deal-name { font-weight: 400; letter-spacing: .08em; text-transform: uppercase; font-size: 12.5px; color: #f3dc8a; }
+.deal-co { font-style: italic; }
+.deal-hot { border-color: #f3dc8a; }
+.progress { border-radius: 0; background: #0b0a09; }
+.progress > i { border-radius: 0; background: linear-gradient(90deg, #c9a227, #f3dc8a); }
+.pager { text-transform: uppercase; letter-spacing: .18em; font-size: 10px; border-top-color: rgba(201, 162, 39, .4); }
+.stylebar { border-radius: 0; background: #121010; }
+
+@media (prefers-reduced-motion: reduce) { .fx-a, .fx-b, .fx-c, .page-title { animation: none; } }

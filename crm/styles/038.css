@@ -1,0 +1,152 @@
+/* 038 · Origami Fold Menu — Kami & Fold Paper Studio
+   Warm off-white studio light, every surface a creased sheet: fibre texture, a shaded fold band,
+   two-tone paper edges in kraft / cream / coral / sage, and folded corner tabs on the kanban. */
+
+:root {
+  --bg: #f7f3ec;
+  --surface: #fdfbf6;
+  --surface-2: #f0ebe1;
+  --side-bg: #f3efe6;
+  --side-ink: #7a716a;
+  --ink: #2a2622;
+  --ink-2: #57504a;
+  --ink-3: #8c837b;
+  --line: #ddd5c8;
+  --accent: #e8846b;
+  --accent-ink: #fffdf8;
+  --accent-2: #9fb096;
+  --accent-soft: rgba(232, 132, 107, .14);
+  --ok: #5f7a56; --warn: #a9865a; --danger: #c4644e; --info: #5f7183;
+  --ok-soft: rgba(159, 176, 150, .26); --warn-soft: rgba(201, 166, 119, .26);
+  --danger-soft: rgba(232, 132, 107, .2); --info-soft: rgba(95, 113, 131, .14);
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: Georgia, "Iowan Old Style", Palatino, ui-serif, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 13.5px;
+  --title-size: 34px; --title-weight: 400; --title-tracking: -.02em;
+  --label-case: uppercase; --label-tracking: .2em;
+  --kpi-size: 31px;
+  --radius: 2px; --radius-sm: 2px; --radius-pill: 999px;
+  --border-w: 1px;
+  --shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 10px 20px -14px rgba(42, 38, 34, .55);
+  --shadow-hover: 0 1px 0 rgba(255, 255, 255, .95) inset, 0 18px 30px -14px rgba(42, 38, 34, .5);
+  --pad: 18px; --gap: 17px; --side-w: 240px;
+  --chart-stroke: 2;
+  --fibre: repeating-linear-gradient(90deg, rgba(42, 38, 34, .035) 0 1px, transparent 1px 3px);
+}
+
+/* three big sheets swinging on their hinges, over a blurred ground shadow */
+.fx { background: radial-gradient(90% 60% at 50% -8%, #fffdf8, #f7f3ec 60%); }
+.fx > i { transform-origin: left center; }
+.fx-a { left: 6vw; top: 8vh; width: 26vw; height: 62vh; opacity: .5; transform: rotate(-6deg);
+        background: linear-gradient(104deg, #a9865a, #c9a677 34%, #e2c79b 60%, #a9865a);
+        box-shadow: 0 30px 50px -30px rgba(42, 38, 34, .8); animation: hinge-a 26s ease-in-out infinite alternate; }
+.fx-b { right: 10vw; top: -4vh; width: 22vw; height: 54vh; opacity: .42; transform: rotate(9deg);
+        background: linear-gradient(96deg, #c4644e, #e8846b 40%, #f4b4a1 66%, #c4644e);
+        box-shadow: 0 30px 50px -30px rgba(42, 38, 34, .8); animation: hinge-b 34s ease-in-out infinite alternate; }
+.fx-c { left: 30vw; bottom: -10vh; width: 34vw; height: 46vh; opacity: .38; transform: rotate(-3deg);
+        background: linear-gradient(88deg, #7d8f75, #9fb096 38%, #c6d2be 62%, #7d8f75);
+        box-shadow: 0 -20px 60px -30px rgba(42, 38, 34, .7); animation: hinge-c 42s ease-in-out infinite alternate; }
+@keyframes hinge-a { to { transform: rotate(-2deg) translateY(-2vh); } }
+@keyframes hinge-b { to { transform: rotate(4deg) translateY(3vh); } }
+@keyframes hinge-c { to { transform: rotate(1deg); } }
+.fx::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 4vh; height: 12vh; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(42, 38, 34, .3), transparent 72%); filter: blur(22px); }
+.fx-over { opacity: .1; background: var(--fibre); }
+
+/* every surface is a folded sheet */
+.panel, .kpi, .deal, .col, .side-card { position: relative; background-image: var(--fibre); }
+.panel::before, .kpi::before, .deal::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(42, 38, 34, .11) 0, rgba(42, 38, 34, 0) 14%,
+              rgba(255, 255, 255, .85) 36%, rgba(42, 38, 34, .07) 38%, rgba(255, 255, 255, .5) 44%, transparent 70%); }
+.panel > *, .kpi > *, .deal > * { position: relative; }
+.kpi { overflow: hidden; }
+
+.brand-mark { border-radius: 0; background: #c9a677; color: #2a2622; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 62%);
+              box-shadow: 3px 3px 0 rgba(232, 132, 107, .55); }
+.brand-name { font-family: var(--font-display); font-weight: 400; font-size: 17px; }
+.brand-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .22em; font-size: 8.5px; color: #a9865a; }
+.nav-label { font-family: var(--font-mono); font-size: 9px; }
+.nav-item { border-radius: 0; border-left: 4px solid #ddd5c8; padding-left: 12px; }
+.nav:first-of-type .nav-item:nth-child(1) { border-left-color: #c9a677; }
+.nav:first-of-type .nav-item:nth-child(2) { border-left-color: #e8846b; }
+.nav:first-of-type .nav-item:nth-child(3) { border-left-color: #9fb096; }
+.nav:last-of-type .nav-item:nth-child(1) { border-left-color: #d9ccb2; }
+.nav:last-of-type .nav-item:nth-child(2) { border-left-color: #a9865a; }
+.nav:last-of-type .nav-item:nth-child(3) { border-left-color: #7d8f75; }
+.nav-item:hover { background: #ece5d8; }
+.nav-item.active { background: #2a2622; color: #fdfbf6; border-left-color: #e8846b; font-weight: 500; }
+.nav-item.active .nav-count { color: #e8846b; }
+.side-card { border-radius: 0; background: #fdfbf6; box-shadow: 4px 4px 0 rgba(201, 166, 119, .45); }
+.avatar { border-radius: 0; background: #e8846b; color: #fffdf8; clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%); }
+
+.page-title { font-family: var(--font-display); }
+.page-sub { margin-top: 8px; }
+.page-sub::before { content: "NAVIGATION EXPERIMENT · No. 038"; display: inline-block; margin-right: 10px; padding: 3px 9px;
+  border: 1px solid #ddd5c8; background: #fdfbf6; color: #7a716a; font-family: var(--font-mono);
+  font-size: 9px; letter-spacing: .2em; vertical-align: 1px; }
+
+.btn { border-radius: 999px; font-weight: 500; }
+.btn-primary { background: #e8846b; border-color: #c4644e; box-shadow: 0 3px 0 #c4644e; }
+.btn-primary:active { box-shadow: 0 0 0 #c4644e; }
+.btn-ghost { background: #fdfbf6; box-shadow: 0 2px 0 #ddd5c8; }
+.btn-ghost.active { background: #2a2622; color: #fdfbf6; border-color: #2a2622; }
+.input { border-radius: 999px; background: #fdfbf6; }
+.link { color: #c4644e; font-style: italic; font-family: var(--font-display); }
+
+.panel-title, .col-title { font-family: var(--font-display); font-weight: 400; font-size: 17px; letter-spacing: -.02em; }
+.panel-sub { font-family: var(--font-display); font-style: italic; color: #c4644e; font-size: 12.5px; }
+.tabs { border-radius: 999px; background: #ece5d8; }
+.tab { border-radius: 999px; }
+.tab.active { background: #fdfbf6; }
+
+.kpi-label { font-family: var(--font-mono); font-size: 9.5px; }
+.kpi-value { font-family: var(--font-display); font-weight: 400; letter-spacing: -.03em; }
+.kpi:nth-child(1) { background-color: #f6ecdc; }
+.kpi:nth-child(2) { background-color: #fdf1ec; }
+.kpi:nth-child(3) { background-color: #eef2ea; }
+.kpi:nth-child(4) { background-color: #f7f3ea; }
+.kpi:nth-child(2) .spark-line { stroke: #c4644e; }
+.kpi:nth-child(3) .spark-line { stroke: #7d8f75; }
+.kpi:nth-child(4) .spark-line { stroke: #a9865a; }
+
+.chart-grid line { stroke: #e4ddd0; stroke-dasharray: 2 4; }
+.chart-line { stroke: #e8846b; }
+.chart-line-2 { stroke: #9fb096; stroke-dasharray: 6 4; }
+.chart-area { fill: rgba(232, 132, 107, .16); }
+.chart-dot { fill: #fdfbf6; stroke: #2a2622; }
+.chart-x { font-family: var(--font-mono); letter-spacing: .1em; }
+.swatch { background: #e8846b; } .swatch-2 { background: #9fb096; }
+.bar-track { height: 9px; border-radius: 0; background: #ece5d8; }
+.bar { border-radius: 0; background: #c9a677; }
+.bar-accent { background: #e8846b; }
+.bar-val { font-family: var(--font-mono); }
+
+.table th { font-family: var(--font-mono); font-size: 9.5px; }
+.table strong { font-family: var(--font-display); font-weight: 400; font-size: 14.5px; }
+.table tbody tr:hover { background: #f5efe4; }
+.tag { border-radius: 999px; font-weight: 600; }
+.feed-item::before { background: #ddd5c8; }
+.feed-dot { border-radius: 0; background: #e8846b; box-shadow: none; clip-path: polygon(50% 0, 100% 100%, 0 100%); width: 10px; height: 10px; }
+.check { border-radius: 0; border-color: #a9865a; }
+.task.done .check { background: #9fb096; border-color: #7d8f75; color: #fffdf8; }
+
+/* kanban columns are coloured sheets with a folded corner */
+.col { border-radius: 0; overflow: hidden; }
+.col:nth-child(1) { background: #f3e9d6; border-color: #d9ccb2; }
+.col:nth-child(2) { background: #fdf1ec; border-color: #f0c3b5; }
+.col:nth-child(3) { background: #eef2ea; border-color: #c6d2be; }
+.col:nth-child(4) { background: #f6ecdc; border-color: #ddc9a4; }
+.col::after { content: ""; position: absolute; right: 0; top: 0; width: 26px; height: 26px;
+  background: linear-gradient(225deg, #f7f3ec 0 50%, rgba(42, 38, 34, .22) 50% 54%, rgba(42, 38, 34, .06) 54%); }
+.col-title { font-family: var(--font-mono); font-size: 11px; }
+.col-count { border-radius: 0; background: #2a2622; color: #fdfbf6; }
+.deal-name { font-family: var(--font-display); font-weight: 400; font-size: 15px; }
+.deal-co { font-style: italic; }
+.deal-hot { border-color: #e8846b; box-shadow: 4px 4px 0 rgba(232, 132, 107, .4); }
+.progress { border-radius: 0; background: #ece5d8; }
+.progress > i { border-radius: 0; background: #e8846b; }
+.pager { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; }
+.stylebar { border-radius: 0; box-shadow: 4px 4px 0 rgba(201, 166, 119, .5); }
+
+@media (prefers-reduced-motion: reduce) { .fx > i { animation: none; } }

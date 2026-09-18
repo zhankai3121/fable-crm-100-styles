@@ -1,0 +1,146 @@
+/* 013 · Sumi Field — Generative Flow-Field Ink
+   Warm rice paper with grain and fibre, three tonal passes of dry-brush strokes curling behind
+   the panels, quiet serif display over tiny tracked sans labels, and a vermilion seal for the brand. */
+
+:root {
+  --bg: #f3eee3;
+  --surface: rgba(253, 251, 246, .94);
+  --surface-2: #ece5d6;
+  --side-bg: #faf7f0;
+  --side-ink: #55555c;
+  --ink: #16161a;
+  --ink-2: #3d3d45;
+  --ink-3: rgba(22, 22, 26, .45);
+  --line: rgba(22, 22, 26, .12);
+  --accent: #2a2a30;
+  --accent-ink: #faf7f0;
+  --accent-2: #4a63b8;
+  --accent-soft: rgba(22, 22, 26, .07);
+  --ok: #2f6144; --warn: #8a6a12; --danger: #b8321e; --info: #1b2a5e;
+  --ok-soft: rgba(47, 97, 68, .1); --warn-soft: rgba(138, 106, 18, .12);
+  --danger-soft: rgba(184, 50, 30, .1); --info-soft: rgba(27, 42, 94, .1);
+  --font-body: ui-sans-serif, system-ui, "Helvetica Neue", Helvetica, sans-serif;
+  --font-display: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", ui-serif, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 13.5px;
+  --title-size: 34px; --title-weight: 400; --title-tracking: .005em;
+  --label-tracking: .22em;
+  --kpi-size: 34px;
+  --radius: 3px; --radius-sm: 2px; --radius-pill: 2px;
+  --border-w: 1px;
+  --shadow: 0 1px 0 rgba(22, 22, 26, .04);
+  --shadow-hover: 0 8px 22px -14px rgba(22, 22, 26, .45);
+  --pad: 20px;
+}
+
+/* rice paper: base tint + per-pixel grain + faint fibre lines */
+body { background: #f3eee3; }
+.fx { background-image:
+    repeating-conic-gradient(rgba(22,22,26,.028) 0 25%, transparent 0 50%),
+    repeating-conic-gradient(rgba(255,255,255,.5) 0 25%, transparent 0 50%),
+    repeating-linear-gradient(97deg, transparent 0 34px, rgba(22,22,26,.035) 34px 35px, transparent 35px 74px),
+    repeating-linear-gradient(3deg, transparent 0 51px, rgba(22,22,26,.028) 51px 52px, transparent 52px 96px),
+    radial-gradient(120% 90% at 50% 40%, transparent 42%, rgba(120, 96, 62, .16) 100%);
+  background-size: 3px 3px, 5px 5px, auto, auto, auto; }
+
+/* three tonal passes of flow-field strokes */
+.fx > i { inset: -20%; }
+.fx-a { opacity: .68; filter: blur(.6px);
+  background: repeating-linear-gradient(68deg, transparent 0 9px, rgba(22,22,26,.16) 9px 11px, transparent 11px 21px);
+  -webkit-mask-image: radial-gradient(64% 56% at 26% 34%, #000 0 26%, transparent 80%);
+  mask-image: radial-gradient(64% 56% at 26% 34%, #000 0 26%, transparent 80%);
+  animation: sumi-a 90s ease-in-out infinite alternate; }
+.fx-b { opacity: .75;
+  background: repeating-linear-gradient(104deg, transparent 0 5px, rgba(42,42,48,.2) 5px 6.4px, transparent 6.4px 14px);
+  -webkit-mask-image: radial-gradient(56% 62% at 76% 68%, #000 0 20%, transparent 76%);
+  mask-image: radial-gradient(56% 62% at 76% 68%, #000 0 20%, transparent 76%);
+  animation: sumi-b 120s ease-in-out infinite alternate; }
+.fx-c { opacity: .5; filter: blur(14px);
+  background: radial-gradient(34% 22% at 62% 16%, rgba(22,22,26,.6), transparent 72%),
+              radial-gradient(26% 18% at 16% 84%, rgba(74,99,184,.5), transparent 74%); }
+@keyframes sumi-a { to { transform: translate(-2.5%, 1.5%) rotate(1.2deg); } }
+@keyframes sumi-b { to { transform: translate(2%, -2%) rotate(-1.4deg); } }
+
+/* brand mark as the vertical vermilion seal */
+.brand-mark { width: 30px; height: 44px; border-radius: 1px; background: #b8321e; color: #faf7f0;
+  font-family: var(--font-display); font-weight: 400; font-size: 19px; transform: rotate(-2deg);
+  box-shadow: inset 0 0 0 1px #b8321e, inset 0 0 0 3px rgba(250,247,240,.9); }
+.brand-name { font-family: var(--font-display); font-weight: 400; font-size: 19px; letter-spacing: .01em; }
+.brand-sub, .nav-label { text-transform: uppercase; letter-spacing: .28em; font-size: 9.5px; }
+.sidebar { background: linear-gradient(180deg, #faf7f0, #f6f1e6); border-right: 0; }
+/* the hairline rule that fades at both ends */
+.sidebar { box-shadow: 1px 0 0 -0 transparent; position: relative; }
+.sidebar::after { content: ""; position: absolute; right: 0; top: 8%; bottom: 8%; width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(22,22,26,.16) 18%, rgba(22,22,26,.16) 82%, transparent); }
+.nav-item { border-radius: 2px; }
+.nav-item.active { background: rgba(22,22,26,.05); color: var(--ink); box-shadow: inset 2px 0 0 #b8321e; }
+.side-card { background: rgba(255,255,255,.6); }
+.avatar { border-radius: 2px; background: rgba(22,22,26,.08); color: #16161a; font-family: var(--font-display); font-weight: 400; }
+
+.page-title { font-style: normal; }
+.page-sub { font-family: var(--font-display); font-style: italic; font-size: 14px; color: var(--ink-2); }
+.topbar { position: relative; }
+.topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(22,22,26,.18) 12%, rgba(22,22,26,.18) 88%, transparent); }
+.kpi-label, .table th, .col-title { font-family: var(--font-body); font-size: 9.5px; }
+
+.btn { border-radius: 2px; position: relative; overflow: hidden; }
+.btn-ghost { background: transparent; border-color: rgba(22,22,26,.35); }
+.btn-ghost::before, .btn-primary::before { content: ""; position: absolute; inset: 0; background: var(--ink);
+  transform: translateY(101%); transition: transform .35s cubic-bezier(.22,1,.36,1); z-index: -1; }
+.btn-ghost:hover { color: #faf7f0; border-color: var(--ink); }
+.btn-ghost:hover::before { transform: translateY(0); }
+.btn-primary { background: #16161a; border-color: #16161a; }
+.btn-primary:hover { filter: none; background: #b8321e; border-color: #b8321e; }
+.input { background: transparent; border-color: rgba(22,22,26,.2); border-radius: 2px; }
+.input:focus { border-color: #b8321e; box-shadow: 0 0 0 2px rgba(184,50,30,.12); }
+.link { color: #b8321e; }
+.tabs { background: transparent; border-color: rgba(22,22,26,.16); border-radius: 2px; padding: 2px; }
+.tab { border-radius: 1px; font-weight: 500; }
+.tab.active { background: #16161a; color: #faf7f0; box-shadow: none; }
+.tab.active b { color: rgba(250,247,240,.7); }
+
+.panel, .kpi, .deal { box-shadow: var(--shadow); }
+.panel-head { position: relative; padding-bottom: 12px; }
+.panel-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(22,22,26,.14) 10%, rgba(22,22,26,.14) 90%, transparent); }
+.panel-title { font-weight: 400; font-size: 17px; letter-spacing: .01em; }
+.panel-sub { font-family: var(--font-display); font-style: italic; }
+.kpi-value { font-weight: 400; letter-spacing: -.01em; }
+.kpi:hover { transform: none; box-shadow: var(--shadow-hover); }
+
+/* ink-wash chart: tapering brush line, wash fill, indigo target */
+.chart-grid line { stroke: rgba(22,22,26,.1); stroke-dasharray: 1 5; }
+.chart-area { fill: rgba(22,22,26,.07); }
+.chart-line { stroke: #16161a; stroke-width: 3.2; stroke-linecap: round; }
+.chart-line-2 { stroke: #4a63b8; stroke-dasharray: 2 7; }
+.chart-dot { fill: #b8321e; stroke: #faf7f0; stroke-width: 2; }
+.spark-line { stroke: #3d3d45; stroke-width: 1.6; }
+.kpi:nth-child(4) .spark-line { stroke: #4a63b8; }
+.swatch { border-radius: 1px; background: #16161a; } .swatch-2 { background: #4a63b8; }
+.bar-track { height: 5px; border-radius: 0; background: rgba(22,22,26,.08); }
+.bar { border-radius: 0; background: linear-gradient(90deg, rgba(22,22,26,.3), #3d3d45); }
+.bar-accent { background: linear-gradient(90deg, rgba(184,50,30,.4), #b8321e); }
+
+.table th { border-bottom-color: rgba(22,22,26,.22); }
+.table td { border-bottom-color: rgba(22,22,26,.08); }
+.table strong { font-family: var(--font-display); font-weight: 400; font-size: 15px; }
+.table tbody tr:hover { background: rgba(22,22,26,.035); }
+.tag { border-radius: 2px; border-color: currentColor; text-transform: uppercase; letter-spacing: .1em; font-size: 9.5px; padding: 3px 7px; }
+.tag-neutral { border-color: rgba(22,22,26,.25); }
+.feed-item::before { background: rgba(22,22,26,.14); }
+.feed-dot { border-radius: 1px; width: 7px; height: 7px; background: #b8321e; box-shadow: none; transform: rotate(-2deg); }
+.check { border-radius: 1px; border-color: rgba(22,22,26,.3); }
+.task.done .check { background: #16161a; border-color: #16161a; }
+
+.col { background: rgba(22,22,26,.035); border-color: rgba(22,22,26,.1); border-radius: 3px; }
+.col-title { font-family: var(--font-body); font-weight: 600; }
+.col-sum { color: var(--ink-2); }
+.deal-name { font-family: var(--font-display); font-weight: 400; font-size: 16px; }
+.deal-hot { border-color: #b8321e; box-shadow: inset 3px 0 0 #b8321e; }
+.progress { height: 3px; border-radius: 0; background: rgba(22,22,26,.1); }
+.progress > i { background: #3d3d45; }
+.pager { border-top-color: rgba(22,22,26,.14); }
+.stylebar { border-radius: 2px; }
+
+@media (prefers-reduced-motion: reduce) { .fx > i { animation: none; } }

@@ -1,0 +1,149 @@
+/* 041 · NGC 7741 Meridian — Spiral Galaxy Observatory
+   Pure black plate, a tilted additive-glow disk with two winding arms, a warm core, wine-red outer
+   dust and a faint starfield, under a hushed observatory HUD of serif names and mono readouts. */
+
+:root {
+  --bg: #000000;
+  --surface: rgba(10, 12, 20, .66);
+  --surface-2: rgba(18, 21, 32, .7);
+  --side-bg: rgba(6, 7, 12, .72);
+  --side-ink: #8d97a8;
+  --ink: #e8ecf6;
+  --ink-2: #a9b3c6;
+  --ink-3: #6d7787;
+  --line: rgba(205, 215, 255, .14);
+  --accent: #ffd9a0;
+  --accent-ink: #0a0806;
+  --accent-2: #91c3ff;
+  --accent-soft: rgba(255, 217, 160, .14);
+  --ok: #91c3ff; --warn: #ffcd82; --danger: #d25058; --info: #aa7882;
+  --ok-soft: rgba(145, 195, 255, .14); --warn-soft: rgba(255, 205, 130, .14);
+  --danger-soft: rgba(210, 80, 88, .18); --info-soft: rgba(170, 120, 130, .2);
+  --font-body: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, ui-serif, serif;
+  --font-display: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, ui-serif, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 14px;
+  --title-size: 34px; --title-weight: 400; --title-tracking: -.01em;
+  --label-case: uppercase; --label-tracking: .32em;
+  --kpi-size: 31px;
+  --radius: 10px; --radius-sm: 999px;
+  --border-w: 1px;
+  --shadow: 0 0 0 1px rgba(205, 215, 255, .05), 0 26px 50px -30px #000;
+  --shadow-hover: 0 0 0 1px rgba(255, 217, 160, .35), 0 26px 50px -26px #000;
+  --blur: blur(10px) saturate(120%);
+  --pad: 18px; --gap: 16px; --side-w: 240px;
+  --chart-stroke: 1.8;
+}
+
+/* starfield + distant blurred galaxies */
+.fx { background:
+  radial-gradient(1px 1px at 9% 14%, #dfe7ff, transparent 60%), radial-gradient(1px 1px at 23% 61%, #cdd7ff, transparent 60%),
+  radial-gradient(1.4px 1.4px at 37% 22%, #fff, transparent 60%), radial-gradient(1px 1px at 51% 77%, #ffebbe, transparent 60%),
+  radial-gradient(1px 1px at 66% 36%, #cdd7ff, transparent 60%), radial-gradient(1.4px 1.4px at 79% 12%, #fff, transparent 60%),
+  radial-gradient(1px 1px at 88% 58%, #ffcd82, transparent 60%), radial-gradient(1px 1px at 96% 31%, #cdd7ff, transparent 60%),
+  radial-gradient(1px 1px at 15% 88%, #fff, transparent 60%), radial-gradient(1px 1px at 44% 47%, #91c3ff, transparent 60%),
+  radial-gradient(28px 9px at 12% 74%, rgba(205, 215, 255, .1), transparent 70%),
+  radial-gradient(22px 12px at 84% 82%, rgba(170, 120, 130, .12), transparent 70%),
+  radial-gradient(18px 7px at 71% 8%, rgba(255, 235, 190, .1), transparent 70%),
+  #000000; }
+/* the disk: two arm sweeps, tilted and turning differentially */
+.fx-a, .fx-b { left: 50%; top: 54%; border-radius: 50%; mix-blend-mode: screen; }
+.fx-a { width: 120vmax; height: 120vmax; margin: -60vmax 0 0 -60vmax; opacity: .5; filter: blur(26px);
+        background: conic-gradient(from 10deg, transparent 0 4%, rgba(205, 215, 255, .55) 13%, rgba(145, 195, 255, .3) 22%,
+          transparent 34% 54%, rgba(205, 215, 255, .55) 63%, rgba(170, 120, 130, .35) 72%, transparent 84%);
+        -webkit-mask: radial-gradient(closest-side, transparent 3%, #000 13%, rgba(0, 0, 0, .5) 34%, transparent 50%);
+        mask: radial-gradient(closest-side, transparent 3%, #000 13%, rgba(0, 0, 0, .5) 34%, transparent 50%);
+        transform: rotate(-17deg) scaleY(.46); animation: spin-out 260s linear infinite; }
+.fx-b { width: 72vmax; height: 72vmax; margin: -36vmax 0 0 -36vmax; opacity: .55; filter: blur(16px);
+        background: conic-gradient(from 74deg, transparent 0 5%, rgba(255, 235, 190, .5) 14%, rgba(255, 205, 130, .3) 24%,
+          transparent 36% 56%, rgba(255, 235, 190, .5) 65%, rgba(210, 80, 88, .3) 75%, transparent 86%);
+        -webkit-mask: radial-gradient(closest-side, transparent 4%, #000 16%, transparent 52%);
+        mask: radial-gradient(closest-side, transparent 4%, #000 16%, transparent 52%);
+        transform: rotate(-17deg) scaleY(.46); animation: spin-in 130s linear infinite; }
+@keyframes spin-out { from { transform: rotate(-17deg) scaleY(.46) rotate(0); } to { transform: rotate(-17deg) scaleY(.46) rotate(360deg); } }
+@keyframes spin-in { from { transform: rotate(-17deg) scaleY(.46) rotate(0); } to { transform: rotate(-17deg) scaleY(.46) rotate(-360deg); } }
+/* warm core glow + nebula dust */
+.fx-c { left: 50%; top: 54%; width: 64vmax; height: 20vmax; margin: -10vmax 0 0 -32vmax; opacity: .7; filter: blur(28px);
+        transform: rotate(-17deg);
+        background: radial-gradient(closest-side, rgba(255, 235, 190, .85), rgba(255, 205, 130, .32) 42%, transparent 72%); }
+.fx-over { background: radial-gradient(110% 85% at 50% 50%, transparent 40%, rgba(0, 0, 0, .72)); }
+
+.brand-mark { border-radius: 50%; background: radial-gradient(circle at 42% 38%, #fff 0 10%, #ffebbe 34%, #ffcd82 62%, #7a4a1c 100%);
+              color: #241503; box-shadow: 0 0 22px rgba(255, 217, 160, .55); }
+.brand-name { font-weight: 400; font-size: 16px; letter-spacing: .02em; }
+.brand-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .3em; font-size: 8px; color: #6d7787; }
+.nav-label { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .3em; color: #6d7787; }
+.nav-item { border-radius: 999px; }
+.nav-item.active { background: rgba(255, 217, 160, .12); color: #ffd9a0; border-color: rgba(255, 217, 160, .28); font-weight: 400; }
+.nav-count { color: #6d7787; }
+.side-card { border-radius: 999px; padding: 8px 12px 8px 8px; background: rgba(10, 12, 20, .6); }
+.avatar { background: rgba(255, 217, 160, .14); color: #ffd9a0; }
+
+.page-title { color: #ffd9a0; text-shadow: 0 0 18px rgba(255, 217, 160, .45); }
+.page-sub { font-style: italic; font-size: 13px; margin-top: 8px; }
+.page-sub::before { content: "NGC 7741 · MERIDIAN SURVEY"; display: block; margin-bottom: 5px; font-family: var(--font-mono);
+  font-style: normal; font-size: 8.5px; letter-spacing: .32em; text-transform: uppercase; color: #6d7787; }
+
+/* round glass instrument buttons */
+.btn { border-radius: 999px; font-weight: 400; letter-spacing: .1em; font-size: 12.5px; backdrop-filter: var(--blur); }
+.btn:hover { transform: scale(1.06); }
+.btn-primary { background: rgba(255, 217, 160, .16); color: #ffd9a0; border-color: rgba(255, 217, 160, .55);
+               box-shadow: 0 0 20px -6px rgba(255, 217, 160, .7); }
+.btn-primary:hover { filter: none; box-shadow: 0 0 26px -4px rgba(255, 217, 160, .9); }
+.btn-ghost { background: rgba(18, 21, 32, .55); border-color: rgba(205, 215, 255, .18); }
+.btn-ghost:hover { border-color: rgba(255, 217, 160, .6); color: #ffd9a0; }
+.input { border-radius: 999px; background: rgba(6, 7, 12, .7); backdrop-filter: var(--blur); }
+.link { color: #ffd9a0; font-weight: 400; font-style: italic; }
+.tabs { border-radius: 999px; background: rgba(6, 7, 12, .6); }
+.tab { border-radius: 999px; font-weight: 400; letter-spacing: .08em; }
+.tab.active { background: rgba(255, 217, 160, .16); color: #ffd9a0; }
+
+.panel-title, .col-title { font-weight: 400; font-size: 16px; letter-spacing: .01em; }
+.panel-sub { font-style: italic; color: #a9b3c6; }
+.kpi-label { font-family: var(--font-mono); font-size: 8.5px; color: #6d7787; }
+.kpi-value { font-family: var(--font-mono); font-weight: 400; color: #ffd9a0; font-variant-numeric: tabular-nums;
+             text-shadow: 0 0 14px rgba(255, 217, 160, .35); }
+.kpi-delta { font-size: 11px; }
+.spark-line { stroke: #91c3ff; filter: drop-shadow(0 0 5px rgba(145, 195, 255, .8)); }
+.kpi:nth-child(2) .spark-line { stroke: #ffcd82; filter: drop-shadow(0 0 5px rgba(255, 205, 130, .8)); }
+.kpi:nth-child(3) .spark-line { stroke: #d25058; filter: drop-shadow(0 0 5px rgba(210, 80, 88, .8)); }
+.kpi:nth-child(4) .spark-line { stroke: #cdd7ff; filter: drop-shadow(0 0 5px rgba(205, 215, 255, .8)); }
+
+.chart-grid line { stroke: rgba(205, 215, 255, .08); }
+.chart-line { stroke: #ffd9a0; filter: drop-shadow(0 0 8px rgba(255, 217, 160, .7)); }
+.chart-line-2 { stroke: #91c3ff; stroke-dasharray: 4 6; stroke-width: 1.2; }
+.chart-area { fill: rgba(255, 217, 160, .08); }
+.chart-dot { fill: #000; stroke: #ffebbe; stroke-width: 1.8; filter: drop-shadow(0 0 8px #ffd9a0); }
+.chart-x, .legend { font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+.swatch { background: #ffd9a0; box-shadow: 0 0 8px rgba(255, 217, 160, .8); border-radius: 50%; }
+.swatch-2 { background: #91c3ff; box-shadow: 0 0 8px rgba(145, 195, 255, .8); border-radius: 50%; }
+.bar-track { height: 6px; background: rgba(6, 7, 12, .8); box-shadow: inset 0 0 0 1px rgba(205, 215, 255, .1); }
+.bar { background: linear-gradient(90deg, rgba(170, 120, 130, .8), #91c3ff); }
+.bar-accent { background: linear-gradient(90deg, #ffcd82, #ffebbe); box-shadow: 0 0 12px rgba(255, 217, 160, .6); }
+.bar-val { font-family: var(--font-mono); color: #ffd9a0; }
+.bar-label { font-size: 13px; }
+
+.table th { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .18em; color: #6d7787; }
+.table strong { font-weight: 400; font-size: 14.5px; }
+.table .num { color: #ffd9a0; }
+.table tbody tr:hover { background: rgba(255, 217, 160, .06); }
+.tag { border-color: currentColor; font-weight: 400; letter-spacing: .1em; font-size: 10px; text-transform: uppercase; }
+.feed-dot { background: #ffd9a0; box-shadow: 0 0 0 3px rgba(255, 217, 160, .12), 0 0 10px #ffd9a0; }
+.feed-item strong { color: #ffd9a0; font-weight: 400; }
+.check { border-radius: 50%; border-color: rgba(205, 215, 255, .3); }
+.task.done .check { background: rgba(255, 217, 160, .8); border-color: #ffd9a0; color: #0a0806; }
+
+.col { background: rgba(6, 7, 12, .5); backdrop-filter: var(--blur); border-radius: 12px; }
+.col-title { font-family: var(--font-mono); font-size: 10px; letter-spacing: .26em; }
+.col-count { background: rgba(255, 217, 160, .14); color: #ffd9a0; }
+.col-sum { color: #6d7787; }
+.deal-name { font-weight: 400; font-size: 15px; }
+.deal-co { font-style: italic; }
+.deal-amt { color: #ffd9a0; }
+.deal-hot { border-color: rgba(255, 217, 160, .55); box-shadow: 0 0 26px -8px rgba(255, 217, 160, .7); }
+.progress { background: rgba(6, 7, 12, .9); }
+.progress > i { background: linear-gradient(90deg, #aa7882, #ffd9a0); }
+.pager { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em; }
+.stylebar { backdrop-filter: var(--blur); background: rgba(10, 12, 20, .8); }
+
+@media (prefers-reduced-motion: reduce) { .fx-a, .fx-b { animation: none; } }

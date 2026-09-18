@@ -1,0 +1,135 @@
+/* 016 · Ether — Fluid Smoke Canvas
+   Ink dropped into black water: hue-cycling dye clouds curl behind frosted HUD cards, a faint 96²
+   simulation lattice and a multiply vignette sit on top, serif wide-tracked title, cyan readouts. */
+
+:root {
+  --bg: #04050a;
+  --surface: rgba(14, 16, 28, .62);
+  --surface-2: rgba(255, 255, 255, .06);
+  --side-bg: rgba(8, 9, 18, .55);
+  --side-ink: rgba(232, 230, 242, .6);
+  --ink: #e8e6f2;
+  --ink-2: rgba(232, 230, 242, .7);
+  --ink-3: rgba(232, 230, 242, .45);
+  --line: rgba(255, 255, 255, .1);
+  --accent: #8ad4ff;
+  --accent-ink: #04050a;
+  --accent-2: #b7c4ff;
+  --accent-soft: rgba(138, 212, 255, .16);
+  --ok: #6ff0c0; --warn: #ffd27a; --danger: #ff7aa8; --info: #8ad4ff;
+  --ok-soft: rgba(111, 240, 192, .14); --warn-soft: rgba(255, 210, 122, .14);
+  --danger-soft: rgba(255, 122, 168, .14); --info-soft: rgba(138, 212, 255, .14);
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: Georgia, "Iowan Old Style", Palatino, ui-serif, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs: 13.5px;
+  --title-size: 36px; --title-weight: 400; --title-tracking: .14em;
+  --label-tracking: .32em;
+  --kpi-size: 32px;
+  --radius: 18px; --radius-sm: 11px;
+  --shadow: 0 24px 60px -28px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .09);
+  --shadow-hover: 0 30px 70px -26px rgba(0, 0, 0, 1), inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 0 1px rgba(138, 212, 255, .28);
+  --blur: blur(18px) saturate(140%);
+  --pad: 18px;
+  --chart-stroke: 2;
+}
+
+body { background: #04050a; }
+
+/* three dye clouds cycling hue through the void */
+.fx > i { mix-blend-mode: screen; filter: blur(52px); }
+.fx-a { width: 76vw; height: 76vw; left: 6vw; top: -18vh; opacity: .55;
+  background: radial-gradient(closest-side, #2f7bff, rgba(47, 123, 255, .35) 48%, transparent 74%);
+  animation: dye-a 44s ease-in-out infinite alternate, hue 26s linear infinite; }
+.fx-b { width: 58vw; height: 58vw; right: -8vw; bottom: -20vh; opacity: .5;
+  background: radial-gradient(closest-side, #00e0d0, rgba(0, 224, 208, .3) 50%, transparent 76%);
+  animation: dye-b 58s ease-in-out infinite alternate, hue 34s linear infinite reverse; }
+.fx-c { width: 46vw; height: 46vw; left: 32vw; bottom: -6vh; opacity: .42;
+  background: radial-gradient(closest-side, #b14bff, rgba(177, 75, 255, .28) 52%, transparent 78%);
+  animation: dye-c 70s ease-in-out infinite alternate, hue 48s linear infinite; }
+@keyframes dye-a { to { transform: translate(14vw, 16vh) scale(1.25); } }
+@keyframes dye-b { to { transform: translate(-18vw, -12vh) scale(.82); } }
+@keyframes dye-c { to { transform: translate(8vw, -22vh) scale(1.3); } }
+@keyframes hue { to { filter: blur(52px) hue-rotate(360deg); } }
+/* the 96² lattice + vignette */
+.fx-over { background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 14px);
+  opacity: .5; }
+.fx-over::after { content: ""; position: absolute; inset: 0; mix-blend-mode: multiply;
+  background: radial-gradient(130% 100% at 50% 45%, transparent 42%, rgba(4, 5, 10, .92) 100%); }
+
+.sidebar { border-right-color: rgba(255, 255, 255, .07); }
+.brand-mark { border-radius: 50%; background: conic-gradient(from 0deg, #8ad4ff, #b14bff, #00e0d0, #8ad4ff);
+  color: #04050a; box-shadow: 0 0 22px rgba(138, 212, 255, .6); animation: swirl 14s linear infinite; }
+@keyframes swirl { to { transform: rotate(360deg); } }
+.brand-name { font-family: var(--font-display); font-weight: 400; letter-spacing: .12em; font-size: 14px; }
+.brand-sub, .nav-label { text-transform: uppercase; letter-spacing: .32em; font-size: 9px; }
+.nav-item { border-radius: 11px; }
+.nav-item.active { background: rgba(138, 212, 255, .14); color: #8ad4ff; box-shadow: inset 0 0 0 1px rgba(138, 212, 255, .3); }
+.avatar { background: rgba(138, 212, 255, .16); color: #8ad4ff; }
+.nav-count { color: #8ad4ff; }
+
+/* title in serif, filled white → periwinkle, with a cyan bloom */
+.page-title { background: linear-gradient(180deg, #ffffff 0%, #b7c4ff 58%, #6d7fd6 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 16px rgba(138, 212, 255, .45)); white-space: nowrap; }
+.page-sub { text-transform: uppercase; letter-spacing: .32em; font-size: 10px; color: rgba(232, 230, 242, .55); }
+
+.btn { border-radius: 11px; }
+.btn-primary { background: linear-gradient(180deg, rgba(138, 212, 255, .95), rgba(109, 127, 214, .9));
+  border-color: rgba(255, 255, 255, .25); box-shadow: 0 10px 26px -12px rgba(138, 212, 255, .9); }
+.btn-ghost { background: rgba(255, 255, 255, .05); backdrop-filter: var(--blur); border-color: rgba(255, 255, 255, .12); }
+.btn-ghost:hover { background: radial-gradient(60% 140% at 50% 0%, rgba(138, 212, 255, .28), rgba(255, 255, 255, .05)); }
+.input { background: rgba(255, 255, 255, .05); border-radius: 11px; backdrop-filter: var(--blur); }
+.tabs { background: rgba(255, 255, 255, .05); border-radius: 999px; }
+.tab { border-radius: 999px; }
+.tab.active { background: rgba(138, 212, 255, .18); color: #8ad4ff; box-shadow: 0 0 14px -4px rgba(138, 212, 255, .8); }
+
+.panel-title { font-family: var(--font-display); font-weight: 400; font-size: 16px; letter-spacing: .06em; }
+.panel-sub { text-transform: uppercase; letter-spacing: .2em; font-size: 9.5px; }
+.kpi-label { font-size: 9.5px; }
+.kpi-value { font-family: var(--font-mono); font-weight: 400; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.kpi-delta { color: #8ad4ff; }
+.kpi::before { content: ""; position: absolute; inset: auto auto -30% -20%; width: 180px; height: 180px; border-radius: 50%;
+  filter: blur(40px); opacity: .5; background: #2f7bff; }
+.kpi:nth-child(2)::before { background: #00e0d0; } .kpi:nth-child(3)::before { background: #b14bff; }
+.kpi:nth-child(4)::before { background: #ff5fa8; }
+.kpi > * { position: relative; }
+
+.chart-grid line { stroke: rgba(255, 255, 255, .06); }
+.chart-area { fill: rgba(138, 212, 255, .12); }
+.chart-line { stroke: #8ad4ff; filter: drop-shadow(0 0 8px rgba(138, 212, 255, .9)); }
+.chart-line-2 { stroke: #b14bff; stroke-dasharray: 3 6; }
+.chart-dot { fill: #04050a; stroke: #8ad4ff; filter: drop-shadow(0 0 10px #8ad4ff); }
+.spark-line { stroke: #b7c4ff; }
+.kpi:nth-child(2) .spark-line { stroke: #00e0d0; } .kpi:nth-child(3) .spark-line { stroke: #b14bff; }
+.chart-x, .legend { letter-spacing: .1em; }
+.swatch { border-radius: 50%; box-shadow: 0 0 10px rgba(138, 212, 255, .9); }
+.swatch-2 { background: #b14bff; box-shadow: 0 0 10px rgba(177, 75, 255, .9); }
+
+/* stage bars styled as the HUD's gradient sliders, with a glowing white thumb */
+.bars { gap: 18px; }
+.bar-track { height: 2px; overflow: visible; background: rgba(255, 255, 255, .12); }
+.bar { position: relative; height: 2px; background: linear-gradient(90deg, #6d7fd6, #8ad4ff); }
+.bar::after { content: ""; position: absolute; right: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px;
+  border-radius: 50%; background: #fff; box-shadow: 0 0 12px rgba(138, 212, 255, .95); }
+.bar-accent { background: linear-gradient(90deg, #00e0d0, #8ad4ff); }
+.bar-val { color: #8ad4ff; }
+
+.table th { letter-spacing: .24em; font-size: 9.5px; }
+.table tbody tr:hover { background: rgba(138, 212, 255, .07); }
+.tag { border-color: currentColor; background-clip: padding-box; }
+.tag-neutral { border-color: var(--line); }
+.feed-dot { box-shadow: 0 0 0 3px rgba(138, 212, 255, .14), 0 0 14px #8ad4ff; }
+.check { border-radius: 50%; border-color: rgba(232, 230, 242, .35); }
+.task.done .check { background: #8ad4ff; border-color: #8ad4ff; }
+
+.col { background: rgba(255, 255, 255, .03); backdrop-filter: var(--blur); border-radius: 18px; }
+.col-title { letter-spacing: .28em; font-size: 10.5px; }
+.deal-hot { border-color: rgba(138, 212, 255, .55); box-shadow: var(--shadow), 0 0 34px -10px rgba(138, 212, 255, .8); }
+.progress { height: 2px; background: rgba(255, 255, 255, .12); }
+.progress > i { background: linear-gradient(90deg, #b14bff, #8ad4ff); }
+.stylebar { backdrop-filter: var(--blur); }
+
+@media (prefers-reduced-motion: reduce) { .fx > i, .brand-mark { animation: none; } }

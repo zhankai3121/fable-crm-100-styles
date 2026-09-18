@@ -1,0 +1,120 @@
+/* 027 · Groovy Glow — Three CSS Lava Lamps
+   A dim 1970s room: brown striped wallpaper with corner medallions, a dark plank floor and three
+   wax lamps (sunset, orchid, lagoon) whose blobs rise and squash behind the panels. Brass hairlines,
+   fat 22px corners and a lowercase Georgia italic title filled with a groovy gradient. */
+
+:root {
+  --bg: #3b2417;
+  --surface: rgba(29, 16, 10, .84);
+  --surface-2: rgba(18, 10, 6, .72);
+  --side-bg: rgba(22, 13, 8, .92);
+  --side-ink: #e0c19a;
+  --ink: #ffeacb;
+  --ink-2: #e0c19a;
+  --ink-3: #b18d67;
+  --line: rgba(201, 155, 60, .42);
+  --accent: #ff9f3d;
+  --accent-ink: #2b1a0f;
+  --accent-2: #ff6ad5;
+  --accent-soft: rgba(255, 159, 61, .2);
+  --ok: #c6ff3d; --warn: #ffb347; --danger: #ff5c5c; --info: #c74bff;
+  --ok-soft: rgba(198, 255, 61, .16); --warn-soft: rgba(255, 179, 71, .18);
+  --danger-soft: rgba(255, 46, 46, .2); --info-soft: rgba(199, 75, 255, .2);
+  --font-body: ui-sans-serif, system-ui, "Segoe UI", Helvetica, sans-serif;
+  --font-display: Georgia, "Iowan Old Style", Palatino, ui-serif, serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --title-size: 42px; --title-weight: 700; --title-tracking: -.02em; --title-case: lowercase;
+  --label-tracking: .12em;
+  --kpi-size: 34px;
+  --radius: 22px; --radius-sm: 16px;
+  --border-w: 1px;
+  --shadow: inset 0 1px 0 rgba(246, 227, 161, .22), 0 20px 40px -22px #000;
+  --shadow-hover: inset 0 1px 0 rgba(246, 227, 161, .35), 0 26px 46px -18px #000, 0 0 30px -10px rgba(255, 159, 61, .7);
+  --blur: blur(10px) saturate(130%);
+  --chart-stroke: 3;
+}
+
+body { background: #2b1a0f; }
+
+/* wallpaper tile + plank floor, then three lamps of rising wax */
+.fx { background-color: #3b2417; background-size: 120px 120px, 120px 120px, 100% 100%;
+      background-image:
+        repeating-linear-gradient(46deg, rgba(90, 52, 32, .95) 0 14px, transparent 14px 34px),
+        radial-gradient(circle at 60px 60px, rgba(138, 90, 43, .5) 0 9px, transparent 11px),
+        linear-gradient(180deg, rgba(0, 0, 0, .55) 0%, transparent 28%, transparent 62%, rgba(255, 159, 61, .12) 84%, #1d120b 84.5%, #2b1a0f 100%); }
+.fx > i { border-radius: 50% 50% 46% 54% / 60% 58% 42% 40%; filter: blur(34px); mix-blend-mode: screen; }
+.fx-a { left: 8vw; bottom: -12vh; width: 26vw; height: 52vh; opacity: .8;
+        background: linear-gradient(180deg, #ff2e2e, #ffb347); animation: wax 17s ease-in-out infinite alternate; }
+.fx-b { left: 42vw; bottom: -16vh; width: 22vw; height: 46vh; opacity: .7;
+        background: linear-gradient(180deg, #7a1fff, #ff6ad5); animation: wax 13s ease-in-out infinite alternate-reverse; }
+.fx-c { right: 6vw; bottom: -10vh; width: 24vw; height: 50vh; opacity: .62;
+        background: linear-gradient(180deg, #00c2a8, #c6ff3d); animation: wax 21s ease-in-out infinite alternate; }
+@keyframes wax { 0% { transform: translateY(0) scale(1.1, .72); } 55% { transform: translateY(-46vh) scale(.78, 1.18); }
+                 100% { transform: translateY(-8vh) scale(1.04, .9); } }
+
+.sidebar { border-right: 1px solid rgba(201, 155, 60, .35); backdrop-filter: var(--blur); }
+/* the brand mark is a tiny lamp: brass cap over glowing glass */
+.brand-mark { border-radius: 4px 4px 9px 9px; color: #2b1a0f; font-family: var(--font-display); font-style: italic;
+              background: linear-gradient(180deg, #f6e3a1 0 22%, #ff9f3d 24%, #ff2e2e 100%);
+              box-shadow: 0 0 18px -4px rgba(255, 159, 61, .9), inset 0 -3px 6px rgba(0, 0, 0, .4); }
+.brand-name { font-family: var(--font-display); font-style: italic; font-size: 17px; color: #ffe08a; }
+.nav-item, .btn, .input, .tabs, .tab, .col-count { border-radius: 999px; }
+.nav-item.active { background: linear-gradient(90deg, rgba(255, 159, 61, .35), rgba(255, 106, 213, .18)); color: #ffe6c2;
+                   border-color: rgba(246, 227, 161, .35); }
+.side-card { border-radius: 18px; background: rgba(18, 10, 6, .8); }
+.avatar { background: linear-gradient(140deg, #ff9f3d, #ff5c8a); color: #2b1a0f; font-weight: 800; }
+
+/* groovy gradient headline */
+.page-title { font-family: var(--font-display); font-style: italic;
+              background: linear-gradient(180deg, #ffe08a 0%, #ff9f3d 38%, #ff5c8a 70%, #c74bff 100%);
+              -webkit-background-clip: text; background-clip: text; color: transparent;
+              filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, .55)) drop-shadow(0 0 18px rgba(255, 159, 61, .5)); }
+.page-sub { letter-spacing: .06em; }
+.btn-primary { border: 0; color: #2b1a0f; background: linear-gradient(100deg, #ffb347, #ff2e2e);
+               box-shadow: 0 10px 26px -12px rgba(255, 46, 46, .9); }
+.btn-ghost { background: rgba(246, 227, 161, .08); border-color: rgba(201, 155, 60, .5); }
+.btn-ghost.active { background: linear-gradient(100deg, #ff6ad5, #c74bff); color: #fff; }
+.btn { font-family: var(--font-display); font-style: italic; font-size: 14px; }
+.tab { font-family: var(--font-display); font-style: italic; }
+.tab.active { background: rgba(246, 227, 161, .16); color: #ffe08a; }
+
+.panel, .kpi, .deal, .col { backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+/* a warm light leak at the foot of every card, like the base of the glass */
+.kpi::after, .col::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 0; height: 26px; border-radius: 50%;
+                           background: radial-gradient(closest-side, rgba(255, 159, 61, .45), transparent 72%); }
+.col { position: relative; }
+.kpi:nth-child(2)::after { background: radial-gradient(closest-side, rgba(255, 106, 213, .45), transparent 72%); }
+.kpi:nth-child(3)::after { background: radial-gradient(closest-side, rgba(198, 255, 61, .38), transparent 72%); }
+.kpi:nth-child(4)::after { background: radial-gradient(closest-side, rgba(199, 75, 255, .42), transparent 72%); }
+.kpi-value { font-family: var(--font-display); font-style: italic; font-weight: 700; color: #ffe08a; }
+.kpi:nth-child(2) .spark-line { stroke: #ff6ad5; } .kpi:nth-child(3) .spark-line { stroke: #c6ff3d; }
+.kpi:nth-child(4) .spark-line { stroke: #c74bff; }
+.spark-line { filter: drop-shadow(0 0 5px currentColor); }
+
+.panel-title { font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: 18px; color: #ffe08a; }
+.chart-grid line { stroke: rgba(246, 227, 161, .14); }
+.chart-area { fill: rgba(255, 159, 61, .16); }
+.chart-line { stroke: #ff9f3d; filter: drop-shadow(0 0 8px rgba(255, 159, 61, .8)); }
+.chart-line-2 { stroke: #ff6ad5; stroke-dasharray: 6 6; }
+.chart-dot { fill: #2b1a0f; stroke: #ffe08a; stroke-width: 3; }
+.bar-track { height: 12px; background: rgba(0, 0, 0, .45); }
+.bar { background: linear-gradient(90deg, #7a1fff, #ff6ad5); }
+.bar-accent { background: linear-gradient(90deg, #ffb347, #ff2e2e); box-shadow: 0 0 14px rgba(255, 46, 46, .6); }
+
+.table th { color: #d9b07a; }
+.table td { border-bottom-color: rgba(201, 155, 60, .2); }
+.table tbody tr:hover { background: rgba(255, 159, 61, .1); }
+.table strong { color: #ffeacb; }
+.tag { border-color: currentColor; }
+.feed-dot { background: radial-gradient(circle at 34% 30%, #ffe08a, #ff2e2e); box-shadow: 0 0 12px rgba(255, 46, 46, .8); }
+.check { border-color: rgba(246, 227, 161, .55); }
+.col { background: rgba(18, 10, 6, .6); border-radius: 22px; }
+.col-title { font-family: var(--font-display); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 16px; color: #ffe08a; }
+.deal { border-radius: 20px; }
+.deal-hot { border-color: #ff6ad5; box-shadow: var(--shadow), 0 0 26px -8px rgba(255, 106, 213, .8); }
+.deal-name { font-family: var(--font-display); font-style: italic; font-size: 16px; }
+.progress { background: rgba(0, 0, 0, .5); }
+.progress > i { background: linear-gradient(90deg, #ffb347, #ff2e2e); }
+.stylebar { backdrop-filter: var(--blur); }
+
+@media (prefers-reduced-motion: reduce) { .fx > i { animation: none; } }

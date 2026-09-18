@@ -1,0 +1,132 @@
+/* 048 · ARCHIVE / 1972–2026 — Brutalist Index
+   Pure white paper, pure black ink, one-pixel hairlines, zero radius and zero shadow enforced globally.
+   Monospace data at 13px with tabular figures against a bold Helvetica masthead at -0.05em / 0.86.
+   Rows invert to black on hover; a procedural two-colour artifact sits on the ruled index paper behind. */
+
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f2f2f2;
+  --side-bg: #ffffff;
+  --side-ink: #000000;
+  --ink: #000000; --ink-2: #000000; --ink-3: #6b6b6b;
+  --line: #000000;
+  --accent: #000000; --accent-ink: #ffffff; --accent-2: #6b6b6b; --accent-soft: #e6e6e6;
+  --ok: #00b37a; --warn: #000000; --danger: #ff3b00; --info: #0033ff;
+  --ok-soft: #e6e6e6; --warn-soft: #ffe600; --danger-soft: #ffffff; --info-soft: #ffffff;
+  --font-body: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --fs: 13px;
+  --title-size: 54px; --title-weight: 700; --title-tracking: -.05em; --title-case: uppercase;
+  --label-tracking: .14em;
+  --kpi-size: 40px;
+  --radius: 0; --radius-sm: 0; --radius-pill: 0;
+  --border-w: 1px;
+  --shadow: none; --shadow-hover: none;
+  --pad: 16px; --gap: 10px; --chart-stroke: 1.5;
+}
+
+*, *::before, *::after { border-radius: 0 !important; box-shadow: none !important; }
+::selection { background: #000; color: #fff; }
+body { background: transparent; font-variant-numeric: tabular-nums; }
+
+/* ruled index paper + one deterministic artifact */
+.fx { background: #fff; }
+.fx-a { inset: 0; background-image:
+  repeating-linear-gradient(0deg, #ececec 0 1px, transparent 1px 34px),
+  repeating-linear-gradient(90deg, #f2f2f2 0 1px, transparent 1px 34px); }
+.fx-b { right: 0; bottom: 0; width: 46vmin; height: 46vmin; opacity: .5; background-image:
+  repeating-linear-gradient(27deg, #000 0 8px, transparent 8px 22px),
+  radial-gradient(circle at 68% 30%, #ff3b00 0 22%, transparent 22.5%),
+  radial-gradient(circle at 24% 74%, #000 0 14%, transparent 14.5%),
+  linear-gradient(135deg, #ffe600 0 46%, #fff 46%); mix-blend-mode: difference; }
+.fx-c { left: 0; top: 0; width: 34vmin; height: 20vmin; opacity: .25; mix-blend-mode: difference;
+  background: conic-gradient(from 180deg at 0 0, #0033ff 0 25%, #fff 25% 50%, #0033ff 50% 75%, #fff 75%);
+  background-size: 26px 26px; }
+
+.sidebar { border-right: 1px solid #000; }
+.brand { border-bottom: 1px solid #000; margin-bottom: 4px; }
+.brand-mark { background: #000; color: #fff; font-family: var(--font-display); font-weight: 700; letter-spacing: -.05em; }
+.brand-name { font-family: var(--font-display); text-transform: uppercase; font-weight: 700; letter-spacing: -.05em; font-size: 18px; }
+.brand-sub { text-transform: uppercase; letter-spacing: .14em; font-size: 9px; color: #000; }
+.nav-label { color: #000; font-size: 9px; border-bottom: 1px solid #000; padding-bottom: 4px; margin-bottom: 4px; }
+.nav-item { text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px; padding: 7px 8px; }
+.nav-item:hover { background: #000; color: #fff; }
+.nav-item:hover .nav-count { color: #fff; }
+.nav-item.active { background: #000; color: #fff; font-weight: 400; }
+.nav-item.active .nav-count { color: #fff; }
+.side-card { background: #000; border: 0; padding: 14px 12px; }
+.side-card-name, .side-card-role { color: #fff; text-transform: uppercase; letter-spacing: .08em; font-size: 10.5px; }
+.avatar { background: #fff; color: #000; font-family: var(--font-display); font-weight: 700; }
+
+/* masthead */
+.topbar { border-bottom: 1px solid #000; padding: 26px 0 12px; margin-bottom: 18px; background: #fff; }
+.page-title { line-height: .86; white-space: nowrap; }
+.page-sub { color: #000; text-transform: uppercase; letter-spacing: .12em; font-size: 10px; margin-top: 10px; }
+.topbar-titles::after { content: "Index · Fonds A–K · Holding 40 items"; display: block; margin-top: 3px;
+  text-transform: uppercase; letter-spacing: .12em; font-size: 9.5px; color: #6b6b6b; }
+.btn { border: 1px solid #000; text-transform: uppercase; letter-spacing: .14em; font-size: 10.5px; font-weight: 400; }
+.btn:hover { background: #000; color: #fff; filter: none; border-color: #000; }
+.btn-ghost { background: #fff; color: #000; }
+.btn-ghost.active { background: #000; color: #fff; }
+.input { border: 1px solid #000; background: #fff; text-transform: uppercase; letter-spacing: .1em; font-size: 11px; }
+.link { text-decoration: underline; text-transform: uppercase; letter-spacing: .12em; font-size: 10.5px; }
+.link:hover { background: #000; color: #fff; }
+
+.panel, .kpi, .deal, .col { border: 1px solid #000; background: #fff; }
+.panel-title { font-family: var(--font-display); text-transform: uppercase; font-weight: 700; letter-spacing: -.04em; font-size: 19px; line-height: .9; }
+.panel-sub, .kpi-note { text-transform: uppercase; letter-spacing: .1em; font-size: 9.5px; }
+.kpi-label { color: #000; font-size: 9.5px; }
+.kpi-value { font-family: var(--font-display); font-weight: 700; letter-spacing: -.05em; line-height: .86; }
+.kpi:hover { background: #000; color: #fff; }
+.kpi:hover *, .kpi:hover .kpi-label, .kpi:hover .kpi-note { color: #fff; }
+.kpi:hover .spark-line { stroke: #fff; }
+.kpi-delta { border: 1px solid currentColor; padding: 0 5px; }
+.spark-line { stroke: #000; stroke-width: 1.5; stroke-linecap: butt; stroke-linejoin: miter; }
+.tabs { background: #fff; border: 1px solid #000; padding: 0; gap: 0; }
+.tab { text-transform: uppercase; letter-spacing: .1em; font-size: 10px; padding: 5px 10px; border-right: 1px solid #000; }
+.tab:last-child { border-right: 0; }
+.tab.active { background: #000; color: #fff; } .tab.active b { color: #fff; }
+
+.chart-grid line { stroke: #d6d6d6; }
+.chart-area { fill: #f2f2f2; }
+.chart-line { stroke: #000; stroke-linecap: butt; stroke-linejoin: miter; stroke-width: 2; }
+.chart-line-2 { stroke: #ff3b00; stroke-dasharray: 6 4; }
+.chart-dot { fill: #ff3b00; stroke: #000; stroke-width: 1.5; }
+.swatch { background: #000; } .swatch-2 { background: #ff3b00; }
+.bar-track { height: 13px; border: 1px solid #000; background: #fff; }
+.bar { background: repeating-linear-gradient(45deg, #000 0 3px, #fff 3px 6px); }
+.bar-accent { background: #000; }
+.progress { height: 6px; border: 1px solid #000; background: #fff; }
+.progress > i { background: #000; }
+
+/* the index table: hairlines, Helvetica titles, full inversion on hover */
+.table th { color: #000; font-size: 9.5px; border-bottom: 1px solid #000; }
+.table td { border-bottom: 1px solid #d6d6d6; padding: 9px 10px; }
+.table strong { font-family: var(--font-display); font-weight: 500; font-size: 14px; letter-spacing: -.02em; }
+.table tbody tr:hover { background: #000; }
+.table tbody tr:hover td, .table tbody tr:hover strong, .table tbody tr:hover .num,
+.table tbody tr:hover small, .table tbody tr:hover .tag { color: #fff; background: transparent; }
+.table tbody tr:hover .avatar { background: #fff; color: #000; }
+.tag { border: 1px solid #000; text-transform: uppercase; letter-spacing: .1em; font-size: 9.5px; padding: 1px 7px; }
+.tag-danger { background: #ff3b00; color: #fff; }
+.tag-warn { background: #ffe600; color: #000; }
+.tag-ok { background: #00b37a; color: #fff; }
+.tag-info { background: #0033ff; color: #fff; }
+
+.feed-item::before { background: #000; }
+.feed-dot { width: 7px; height: 7px; background: #000; }
+.check { border: 1px solid #000; width: 16px; height: 16px; }
+.task.done .check { background: #000; color: #fff; }
+.task:hover { background: #000; color: #fff; }
+.col { background: #fff; }
+.col-head { border-bottom: 1px solid #000; }
+.col-title { font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: .04em; }
+.col-count { border: 1px solid #000; }
+.deal-name { font-family: var(--font-display); font-weight: 500; letter-spacing: -.02em; }
+.deal:hover { background: #000; color: #fff; }
+.deal:hover * { color: #fff; }
+.deal-hot { border: 2px solid #000; }
+.pager { border-top: 1px solid #000; text-transform: uppercase; letter-spacing: .1em; }
+.stylebar { border: 1px solid #000; background: #fff; }

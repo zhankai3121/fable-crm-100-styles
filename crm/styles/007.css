@@ -1,0 +1,130 @@
+/* 007 · The Quiet Architecture of Fog — Editorial Magazine Spread
+   Cream stock #f4efe6, black serif setting, hairline rules instead of boxes, a slate #6d7f8a
+   kicker voice, fog banks drifting behind the page, fixed folio and a reading-progress rule. */
+
+:root {
+  --bg: #f4efe6;
+  --surface: rgba(244, 239, 230, .84);
+  --surface-2: #ece5d8;
+  --side-bg: rgba(236, 229, 216, .8);
+  --side-ink: #3d3934;
+  --top-bg: transparent;
+  --ink: #151311; --ink-2: #3d3934; --ink-3: #857d72;
+  --line: rgba(21, 19, 17, .18);
+  --accent: #6d7f8a; --accent-ink: #f4efe6; --accent-2: #857d72;
+  --accent-soft: rgba(109, 127, 138, .14);
+  --ok: #4a6b53; --warn: #8a6a2f; --danger: #8f3b33; --info: #40606f;
+  --ok-soft: rgba(74, 107, 83, .12); --warn-soft: rgba(138, 106, 47, .12);
+  --danger-soft: rgba(143, 59, 51, .1); --info-soft: rgba(109, 127, 138, .14);
+  --font-body: "Iowan Old Style", Palatino, "Book Antiqua", Georgia, serif;
+  --font-display: "Iowan Old Style", Palatino, "Book Antiqua", Georgia, serif;
+  --font-mono: ui-monospace, "Courier New", Consolas, monospace;
+  --fs: 14.5px;
+  --title-size: 52px; --title-weight: 400; --title-tracking: -.03em;
+  --label-tracking: .3em;
+  --kpi-size: 40px;
+  --radius: 0px; --radius-sm: 0px; --radius-pill: 0px;
+  --border-w: 1px;
+  --shadow: none;
+  --shadow-hover: 0 14px 28px -20px rgba(21, 19, 17, .5);
+  --pad: 20px; --gap: 24px; --side-w: 220px;
+  --chart-stroke: 1.4;
+}
+
+/* paper stock, two slow fog banks, one slate plate */
+.fx { background: radial-gradient(90% 70% at 22% 6%, #fbf7f0 0%, #f4efe6 46%, #ece5d8 100%); }
+.fx-a { left: -20%; right: -20%; top: 18%; height: 34vh; opacity: .5; filter: blur(30px);
+        background: linear-gradient(to bottom, transparent, rgba(255,255,255,.95) 45%, transparent);
+        animation: haar 70s ease-in-out infinite alternate; }
+.fx-b { left: -20%; right: -20%; bottom: 4%; height: 26vh; opacity: .4; filter: blur(26px);
+        background: linear-gradient(to bottom, transparent, rgba(109,127,138,.4) 60%, transparent);
+        animation: haar 96s ease-in-out infinite alternate-reverse; }
+@keyframes haar { to { transform: translate(6vw, -5vh); } }
+.fx-c { right: -6vw; top: 8vh; width: 34vw; height: 42vh; opacity: .16;
+        -webkit-mask: radial-gradient(130% 115% at 100% 0%, #000 42%, transparent 88%);
+        mask: radial-gradient(130% 115% at 100% 0%, #000 42%, transparent 88%);
+        background: radial-gradient(120% 90% at 50% 10%, #dfe3e5 0%, #9aa7ae 42%, #46525a 100%);
+        clip-path: polygon(0 62%, 14% 48%, 26% 57%, 40% 34%, 55% 52%, 68% 40%, 82% 55%, 100% 44%, 100% 100%, 0 100%); }
+.fx-over { opacity: .06; background: repeating-linear-gradient(to bottom, rgba(21,19,17,.8) 0 1px, transparent 1px 4px); }
+/* reading-progress rule and the fixed folio of a printed page */
+.fx-over::before { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 38%; background: #151311; opacity: .9; }
+.fx-over::after { content: "42 · Margin — Overcast"; position: absolute; right: 22px; bottom: 16px;
+                  font: 400 10px/1 ui-sans-serif, "Helvetica Neue", sans-serif; letter-spacing: .3em;
+                  text-transform: uppercase; color: #857d72; opacity: .9; }
+
+.sidebar { border-right-color: rgba(21,19,17,.18); }
+.brand-mark { background: #151311; color: #f4efe6; font-family: var(--font-display); font-weight: 400; font-size: 19px; }
+.brand-name { font-weight: 400; font-size: 17px; letter-spacing: -.01em; }
+.brand-sub { font-family: ui-sans-serif, "Helvetica Neue", sans-serif; text-transform: uppercase; letter-spacing: .26em; font-size: 8.5px; }
+.nav-label { font-family: ui-sans-serif, "Helvetica Neue", sans-serif; font-size: 9px; color: #6d7f8a;
+             border-bottom: 1px solid rgba(21,19,17,.18); margin-bottom: 4px; }
+.nav-item { padding-left: 2px; border-left: 2px solid transparent; border-radius: 0; }
+.nav-item:hover { background: transparent; color: #151311; border-left-color: rgba(21,19,17,.25); }
+.nav-item.active { background: transparent; color: #151311; border-left: 2px solid #6d7f8a; font-weight: 400; font-style: italic; }
+.nav-count { font-size: 10px; }
+.side-card { border: 0; border-top: 1px solid rgba(21,19,17,.18); background: transparent; border-radius: 0; padding-left: 0; }
+.avatar { border-radius: 0; background: #ece5d8; color: #3d3934; font-family: var(--font-display); font-weight: 400; }
+
+.topbar { border-bottom: 1px solid #151311; margin-bottom: 8px; }
+.page-title { line-height: .92; }
+.page-title::before { content: "Feature — "; font-family: ui-sans-serif, "Helvetica Neue", sans-serif; font-size: 10px;
+                      letter-spacing: .34em; text-transform: uppercase; color: #6d7f8a; display: block; margin-bottom: 8px; }
+.page-sub { font-style: italic; font-size: 15px; color: #3d3934; }
+.btn { font-family: ui-sans-serif, "Helvetica Neue", sans-serif; text-transform: uppercase; letter-spacing: .2em; font-size: 9.5px; font-weight: 500; }
+.btn-primary { background: #151311; border-color: #151311; }
+.btn-ghost { background: transparent; border-color: rgba(21,19,17,.35); }
+.btn-ghost.active { background: #151311; color: #f4efe6; }
+.input { background: transparent; border: 0; border-bottom: 1px solid rgba(21,19,17,.35); padding-left: 28px; }
+.input:focus { box-shadow: none; border-bottom-color: #6d7f8a; }
+.link { color: #6d7f8a; font-style: italic; font-weight: 400; }
+
+/* panels are columns of a spread: a black top rule, no box */
+.panel, .kpi, .deal { background: transparent; border: 0; border-top: 1px solid #151311; padding-top: 14px; }
+.panel { padding-left: 0; padding-right: 0; }
+.kpi:hover, .deal:hover { transform: none; box-shadow: none; }
+.panel-title { font-weight: 400; font-size: 20px; letter-spacing: -.015em; }
+.panel-sub { font-family: ui-sans-serif, "Helvetica Neue", sans-serif; text-transform: uppercase; letter-spacing: .24em; font-size: 8.5px; color: #6d7f8a; }
+.tabs { background: transparent; border: 0; padding: 0; gap: 14px; }
+.tab { font-family: ui-sans-serif, "Helvetica Neue", sans-serif; text-transform: uppercase; letter-spacing: .18em; font-size: 9px; padding: 4px 0; }
+.tab.active { background: transparent; box-shadow: none; border-bottom: 1px solid #151311; }
+
+.kpi-label { font-family: ui-sans-serif, "Helvetica Neue", sans-serif; color: #6d7f8a; font-size: 9px; }
+.kpi-value { font-weight: 400; letter-spacing: -.035em; }
+.kpi:first-child .kpi-value::first-letter { font-size: 1.3em; }
+.kpi-delta { font-family: var(--font-body); font-style: italic; font-size: 12.5px; }
+.spark-line { stroke: #6d7f8a; stroke-width: 1.2; }
+.chart-grid line { stroke: rgba(21,19,17,.12); }
+.chart-line { stroke: #151311; }
+.chart-line-2 { stroke: #6d7f8a; stroke-width: 1; stroke-dasharray: 3 4; }
+.chart-area { fill: rgba(109,127,138,.1); }
+.chart-dot { fill: #f4efe6; stroke: #151311; stroke-width: 1.4; }
+.chart-x, .legend { font-family: ui-sans-serif, "Helvetica Neue", sans-serif; text-transform: uppercase; letter-spacing: .18em; font-size: 8.5px; }
+.swatch { border-radius: 0; height: 2px; width: 16px; background: #151311; } .swatch-2 { background: #6d7f8a; }
+.bar-track { height: 1px; background: rgba(21,19,17,.18); }
+.bar { height: 3px; margin-top: -1px; background: #857d72; } .bar-accent { background: #151311; }
+.bar-label, .bar-val { font-family: var(--font-body); }
+
+.table th { font-family: ui-sans-serif, "Helvetica Neue", sans-serif; color: #6d7f8a; font-size: 8.5px;
+            border-bottom-color: #151311; }
+.table td { border-bottom-color: rgba(21,19,17,.14); }
+.table tbody tr:hover { background: rgba(109,127,138,.08); }
+.table strong { font-weight: 400; font-size: 15.5px; }
+.tag { border-radius: 0; font-family: ui-sans-serif, "Helvetica Neue", sans-serif; text-transform: uppercase;
+       letter-spacing: .14em; font-size: 8.5px; font-weight: 500; padding: 3px 7px; }
+.feed-item::before { background: rgba(21,19,17,.2); }
+.feed-dot { border-radius: 0; width: 7px; height: 7px; background: #6d7f8a; box-shadow: none; }
+.feed-item strong { font-weight: 400; font-style: italic; }
+.check { border-radius: 0; border-color: rgba(21,19,17,.4); }
+.task.done .check { background: #151311; border-color: #151311; color: #f4efe6; }
+
+.col { background: transparent; border: 0; border-top: 1px solid #151311; border-radius: 0; padding: 12px 0 0; }
+.col-title { font-family: ui-sans-serif, "Helvetica Neue", sans-serif; font-size: 9.5px; font-weight: 600; }
+.col-count { background: transparent; color: #6d7f8a; font-family: var(--font-body); }
+.deal { border-top: 1px solid rgba(21,19,17,.18); padding: 12px 0 14px; }
+.deal-name { font-weight: 400; font-size: 16px; }
+.deal-co { font-style: italic; }
+.deal-hot { border-top: 2px solid #6d7f8a; }
+.progress { height: 1px; background: rgba(21,19,17,.18); }
+.progress > i { background: #151311; }
+.pager { border-top-color: #151311; font-family: ui-sans-serif, "Helvetica Neue", sans-serif; text-transform: uppercase; letter-spacing: .2em; font-size: 9px; }
+.stylebar { border-radius: 0; background: #f4efe6; box-shadow: 0 10px 24px -18px rgba(21,19,17,.6); }

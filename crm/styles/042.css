@@ -1,0 +1,167 @@
+/* 042 · Marconi Meridian 55 — Vintage Bakelite Radio
+   Walnut cabinet showing through every gutter, a cream Bakelite face, an amber-lit dial strip
+   for the top bar with brass ticks and a red needle, a woven speaker grille sidebar, glowing vents. */
+
+:root {
+  --bg: #2d2119;
+  --surface: linear-gradient(180deg, #efe2c4, #d9c79f);
+  --surface-2: #e3d3ae;
+  --side-bg: #c9a97a;
+  --side-ink: #3a1c0e;
+  --top-bg: transparent;
+  --ink: #3a1c0e;
+  --ink-2: #5a3a20;
+  --ink-3: #8a6a48;
+  --line: #a3835a;
+  --accent: #c8322a;
+  --accent-ink: #efe2c4;
+  --accent-2: #8a6a3a;
+  --accent-soft: rgba(200, 50, 42, .14);
+  --ok: #4f7a46; --warn: #b06c12; --danger: #c8322a; --info: #4a6b86;
+  --ok-soft: rgba(79, 122, 70, .16); --warn-soft: rgba(255, 179, 71, .26);
+  --danger-soft: rgba(200, 50, 42, .14); --info-soft: rgba(74, 107, 134, .14);
+  --font-body: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, ui-serif, serif;
+  --font-display: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, ui-serif, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 14px;
+  --title-size: 30px; --title-weight: 400; --title-tracking: .04em;
+  --label-case: uppercase; --label-tracking: .16em;
+  --kpi-size: 28px;
+  --radius: 8px; --radius-sm: 5px; --radius-pill: 999px;
+  --border-w: 1px;
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 3px 0 rgba(58, 28, 14, .35), 0 16px 26px -18px rgba(0, 0, 0, .9);
+  --shadow-hover: inset 0 1px 0 rgba(255, 255, 255, .7), 0 5px 0 rgba(58, 28, 14, .35), 0 22px 30px -16px rgba(0, 0, 0, .95);
+  --pad: 17px; --gap: 15px; --side-w: 236px;
+  --chart-stroke: 2;
+}
+
+/* the walnut cabinet, seen in every gutter */
+.fx { background:
+  repeating-linear-gradient(74deg, rgba(0, 0, 0, .1) 0 2px, transparent 2px 7px),
+  linear-gradient(180deg, #7a4525 0%, #5a2f18 46%, #3a1c0e 100%),
+  radial-gradient(120% 90% at 50% 0%, #2d2119, #0a0705); }
+.fx::before { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .16) 0 14%, transparent 34%); }
+/* warm valve glow leaking from behind the set */
+.fx-a { left: 50%; bottom: -12vh; width: 70vw; height: 40vh; margin-left: -35vw; filter: blur(60px); opacity: .55;
+        background: radial-gradient(closest-side, #ffb347, rgba(200, 50, 42, .5) 55%, transparent 76%); }
+/* ten vent slots breathing amber */
+.fx-b { right: 3vw; top: 22vh; width: 16px; height: 48vh; border-radius: 8px; opacity: .85;
+        background: repeating-linear-gradient(180deg, rgba(255, 179, 71, .85) 0 14px, transparent 14px 44px);
+        filter: blur(2px); animation: vents 5.5s ease-in-out infinite alternate; }
+.fx-c { left: 3vw; top: 26vh; width: 16px; height: 44vh; border-radius: 8px; opacity: .7;
+        background: repeating-linear-gradient(180deg, rgba(255, 179, 71, .7) 0 14px, transparent 14px 44px);
+        filter: blur(2px); animation: vents 7.5s ease-in-out infinite alternate-reverse; }
+@keyframes vents { from { opacity: .35; } to { opacity: .9; } }
+.fx-over { background: radial-gradient(130% 100% at 50% 40%, transparent 68%, rgba(0, 0, 0, .3)); }
+
+/* the woven speaker grille */
+.sidebar { border-right: 4px solid #8a6a3a; box-shadow: inset 0 0 0 2px rgba(58, 28, 14, .35), 4px 0 16px rgba(0, 0, 0, .55);
+  background:
+    repeating-linear-gradient(45deg, rgba(58, 28, 14, .13) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, rgba(58, 28, 14, .11) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(180deg, #dcbc8c 0 4px, #bd9a6d 4px 8px); }
+.brand { padding: 4px 8px 14px; }
+.brand-mark { border-radius: 50%; color: #e8cfa2; font-size: 11px; padding-top: 6px;
+  background: repeating-conic-gradient(from 0deg, #1a120b 0 4deg, #332318 4deg 8deg), radial-gradient(circle, #241a11, #0d0906);
+  box-shadow: inset 0 0 0 2px #8a6a3a, 0 2px 5px rgba(0, 0, 0, .7); position: relative; }
+.brand-mark::after { content: ""; position: absolute; left: 50%; top: 4px; width: 2px; height: 11px; margin-left: -1px;
+  background: #efe2c4; border-radius: 1px; }
+.brand-name { font-weight: 400; font-size: 16px; letter-spacing: .1em; color: #2a1408; }
+.brand-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .22em; font-size: 8px; color: #4a2c14; }
+.nav-label { font-family: var(--font-mono); font-size: 9px; color: #3a1c0e; font-weight: 700; }
+.nav-item { border-radius: 4px; color: #2a1408; letter-spacing: .04em; }
+.nav-item:hover { background: rgba(239, 226, 196, .45); }
+.nav-item.active { background: #3a1c0e; color: #ffb347; border-color: #8a6a3a; font-weight: 400;
+                   box-shadow: inset 0 0 12px rgba(255, 179, 71, .3); }
+.nav-item.active .nav-count { color: #ffb347; }
+.nav-count { color: #5a3a20; }
+.side-card { background: linear-gradient(180deg, #efe2c4, #d9c79f); border-color: #8a6a3a; }
+.avatar { background: radial-gradient(circle, #241a11, #0d0906); color: #ffb347; box-shadow: inset 0 0 0 1.5px #8a6a3a; }
+
+/* the top bar is the lit dial strip */
+.topbar { position: relative; flex: none; overflow: hidden; margin: 16px 0 18px; padding: 18px 20px 30px; border-radius: 8px;
+  border: 2px solid #8a6a3a; background: linear-gradient(180deg, #120b04, #1c1108);
+  box-shadow: inset 0 -26px 46px -20px rgba(255, 179, 71, .7), inset 0 0 0 1px rgba(255, 179, 71, .18), 0 6px 16px rgba(0, 0, 0, .7);
+  animation: dial-flicker 4.2s ease-in-out infinite; }
+@keyframes dial-flicker { 0%, 100% { box-shadow: inset 0 -26px 46px -20px rgba(255, 179, 71, .7), inset 0 0 0 1px rgba(255, 179, 71, .18), 0 6px 16px rgba(0, 0, 0, .7); }
+                          52% { box-shadow: inset 0 -26px 46px -20px rgba(255, 179, 71, .52), inset 0 0 0 1px rgba(255, 179, 71, .14), 0 6px 16px rgba(0, 0, 0, .7); } }
+.topbar::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 13px;
+  background: repeating-linear-gradient(90deg, rgba(255, 179, 71, .55) 0 1px, transparent 1px 11px),
+              repeating-linear-gradient(90deg, rgba(255, 179, 71, .95) 0 2px, transparent 2px 55px); }
+.topbar::after { content: ""; position: absolute; left: 63%; top: 0; bottom: 0; width: 2px; background: #c8322a;
+  box-shadow: 0 0 9px rgba(200, 50, 42, .95); }
+.topbar-titles, .topbar .search, .topbar .btn { position: relative; z-index: 1; }
+.page-title { color: #ffb347; text-shadow: 0 0 14px rgba(255, 179, 71, .6); }
+.page-sub { color: #d9b98a; font-style: italic; font-size: 12.5px; }
+/* the medium-wave station names printed along the dial */
+.page-sub::after { content: "600  Madrid · 750  Luxembourg · 900  Hilversum · 1050  Paris · 1200  Vienna · 1500  Oslo";
+  display: block; margin-top: 7px; color: rgba(255, 179, 71, .62); font-size: 10.5px; letter-spacing: .08em;
+  text-shadow: 0 0 7px rgba(255, 179, 71, .35); white-space: nowrap; }
+.search-ico { color: #b08b52; }
+.input { background: rgba(10, 6, 3, .7); border-color: #8a6a3a; color: #ffb347; border-radius: 4px;
+         font-family: var(--font-mono); font-size: 12.5px; }
+.input::placeholder { color: #8a6a48; }
+.btn { border-radius: 999px; font-weight: 400; letter-spacing: .1em; font-size: 12.5px; }
+.btn-primary { background: linear-gradient(180deg, #efe2c4, #cbb68b); color: #3a1c0e; border-color: #8a6a3a;
+               box-shadow: inset 0 1px 0 #fff, 0 2px 0 #6b5128; }
+.btn-primary:active { box-shadow: inset 0 1px 0 #fff, 0 0 0 #6b5128; }
+.btn-ghost { background: rgba(58, 28, 14, .5); color: #e3c79b; border-color: #8a6a3a; }
+.btn-ghost:hover { color: #ffb347; border-color: #ffb347; }
+.link { color: #a03028; font-weight: 400; font-style: italic; }
+
+/* cream Bakelite face panels */
+.panel, .kpi, .deal { border-color: #b59560; }
+.panel-title, .col-title { font-weight: 400; font-size: 16px; letter-spacing: .05em; }
+.panel-sub { font-style: italic; }
+.tabs { background: #d9c79f; border-color: #a3835a; border-radius: 999px; }
+.tab { border-radius: 999px; letter-spacing: .06em; }
+.tab.active { background: linear-gradient(180deg, #fff6e2, #e6d5ad); }
+
+/* the display window: amber numerals on black glass */
+.kpi-label { font-family: var(--font-mono); font-size: 9px; color: #7a5a38; }
+.kpi-value { display: inline-block; margin: 9px 0 6px; padding: 3px 10px; border-radius: 4px;
+  font-family: var(--font-mono); font-weight: 400; color: #ffb347; text-shadow: 0 0 10px rgba(255, 179, 71, .8);
+  background: linear-gradient(180deg, #120b04, #1c1108); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .9), 0 0 0 1px #8a6a3a; }
+.spark { top: 14px; }
+.spark-line { stroke: #c8322a; stroke-width: 1.6; }
+.kpi:nth-child(2n) .spark-line { stroke: #8a6a3a; }
+
+.chart-grid line { stroke: rgba(58, 28, 14, .16); }
+.chart-line { stroke: #c8322a; }
+.chart-line-2 { stroke: #8a6a3a; stroke-dasharray: 6 4; }
+.chart-area { fill: rgba(255, 179, 71, .22); }
+.chart-dot { fill: #efe2c4; stroke: #c8322a; }
+.chart-x, .legend { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; }
+.swatch { background: #c8322a; } .swatch-2 { background: #8a6a3a; }
+/* VU-meter tracks with a red overload zone */
+.bar-track { height: 11px; border-radius: 3px; border: 1px solid #a3835a;
+  background: linear-gradient(90deg, #f3e9d0 0 74%, rgba(200, 50, 42, .35) 74%); }
+.bar { border-radius: 2px; background: linear-gradient(180deg, #b08b52, #8a6a3a); }
+.bar-accent { background: linear-gradient(180deg, #e0553f, #a8281f); }
+.bar-val { font-family: var(--font-mono); }
+
+.table th { font-family: var(--font-mono); font-size: 9px; color: #7a5a38; border-bottom-color: #a3835a; }
+.table td { border-bottom-color: rgba(163, 131, 90, .5); }
+.table strong { font-weight: 400; font-size: 14.5px; letter-spacing: .02em; }
+.table tbody tr:hover { background: rgba(255, 179, 71, .18); }
+.tag { border-color: currentColor; font-weight: 400; letter-spacing: .1em; font-size: 10px; text-transform: uppercase; }
+.feed-item::before { background: #b59560; }
+.feed-dot { background: #c8322a; box-shadow: 0 0 0 2px rgba(200, 50, 42, .2), 0 0 7px rgba(200, 50, 42, .6); }
+.feed-item strong { font-weight: 400; color: #2a1408; }
+.check { border-radius: 3px; border-color: #8a6a3a; }
+.task.done .check { background: #4f7a46; border-color: #3f6338; color: #efe2c4; }
+
+.col { background: rgba(58, 28, 14, .45); border-color: #8a6a3a; }
+.col-title { color: #e8cfa2; font-size: 12px; }
+.col-count { background: linear-gradient(180deg, #efe2c4, #d9c79f); color: #3a1c0e; }
+.col-sum { color: #c4a173; }
+.deal-name { font-weight: 400; font-size: 15px; letter-spacing: .02em; }
+.deal-co { font-style: italic; }
+.deal-hot { border-color: #c8322a; box-shadow: var(--shadow), 0 0 18px -6px rgba(200, 50, 42, .8); }
+.progress { background: #cbb68b; border: 1px solid #a3835a; height: 6px; }
+.progress > i { background: linear-gradient(90deg, #b08b52, #c8322a); }
+.pager { border-top-color: #a3835a; font-style: italic; }
+.stylebar { background: linear-gradient(180deg, #efe2c4, #d9c79f); border-color: #8a6a3a; }
+
+@media (prefers-reduced-motion: reduce) { .fx-b, .fx-c, .topbar { animation: none; } }

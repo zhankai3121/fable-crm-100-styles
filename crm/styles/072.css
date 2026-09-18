@@ -1,0 +1,145 @@
+/* 072 · Vector Horizon — Endless Wireframe Terrain Flight
+   Tron palette: sky #010409 → #052a36, a banded synthwave sun (#ffb347 → #ff3d81) sitting on a
+   horizon at 42%, a cyan #19f0ff wireframe grid pouring toward the viewer, and a translucent
+   telemetry HUD — tabular monospace readouts, hairline cyan rules, vignette and 4px scanlines. */
+
+:root {
+  --bg: #010409;
+  --surface: rgba(2, 16, 24, .76);
+  --surface-2: rgba(6, 30, 42, .7);
+  --side-bg: rgba(1, 8, 14, .84);
+  --side-ink: #6fb8c8;
+  --ink: #dbf7ff;
+  --ink-2: #8fd9e6;
+  --ink-3: #4e8a99;
+  --line: rgba(25, 240, 255, .22);
+  --accent: #19f0ff;
+  --accent-ink: #010409;
+  --accent-2: #ff3d81;
+  --accent-soft: rgba(25, 240, 255, .14);
+  --ok: #19f0ff; --warn: #ffb347; --danger: #ff3d81; --info: #8fd9e6;
+  --ok-soft: rgba(25, 240, 255, .12); --warn-soft: rgba(255, 179, 71, .14);
+  --danger-soft: rgba(255, 61, 129, .14); --info-soft: rgba(143, 217, 230, .12);
+  --font-body: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --font-display: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --fs: 12.5px;
+  --title-size: 28px; --title-weight: 700; --title-tracking: .18em; --title-case: uppercase;
+  --label-case: uppercase; --label-tracking: .2em;
+  --kpi-size: 30px;
+  --radius: 6px; --radius-sm: 4px; --radius-pill: 4px;
+  --shadow: 0 0 0 1px rgba(25, 240, 255, .1), 0 18px 40px -26px rgba(0, 0, 0, 1);
+  --shadow-hover: 0 0 0 1px rgba(25, 240, 255, .45), 0 0 28px -10px rgba(25, 240, 255, .6);
+  --blur: blur(12px) saturate(130%);
+  --chart-stroke: 2;
+}
+
+body { background: linear-gradient(180deg, #010409 0%, #021823 30%, #052a36 42%, #010b12 44%, #010409 100%); }
+
+/* stars over the deep sky */
+.fx { background-image:
+  radial-gradient(1px 1px at 9% 8%, rgba(219,247,255,.9), transparent 60%),
+  radial-gradient(1px 1px at 27% 17%, rgba(219,247,255,.6), transparent 60%),
+  radial-gradient(1.3px 1.3px at 44% 6%, rgba(219,247,255,.8), transparent 60%),
+  radial-gradient(1px 1px at 63% 21%, rgba(219,247,255,.55), transparent 60%),
+  radial-gradient(1px 1px at 78% 11%, rgba(219,247,255,.75), transparent 60%),
+  radial-gradient(1.3px 1.3px at 91% 24%, rgba(219,247,255,.6), transparent 60%); }
+/* the banded sun sitting just above the horizon */
+.fx-a { left: 50%; top: 42%; width: 34vmin; height: 34vmin; margin: -30vmin 0 0 -17vmin; border-radius: 50%; opacity: .85;
+  background: linear-gradient(180deg, #ffb347 0%, #ff6a5e 46%, #ff3d81 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0 52%, transparent 0),
+    repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 16px, #000 16px 28px, transparent 28px 32px, #000 32px 42px, transparent 42px 48px, #000 48px 56px, transparent 56px 66px);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(180deg, #000 0 52%, transparent 0),
+    repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 16px, #000 16px 28px, transparent 28px 32px, #000 32px 42px, transparent 42px 48px, #000 48px 56px, transparent 56px 66px);
+  mask-composite: intersect;
+  filter: drop-shadow(0 0 40px rgba(255, 106, 94, .55)); }
+/* hazy horizon strip */
+.fx-b { left: -10%; right: -10%; top: 41%; height: 8vh; filter: blur(18px); opacity: .55;
+  background: linear-gradient(180deg, rgba(25,240,255,0), rgba(25,240,255,.4), rgba(25,240,255,0)); }
+/* the wireframe terrain grid rushing toward the camera */
+.fx-c { left: -60%; right: -60%; width: 220%; bottom: -24vh; height: 82vh; transform: perspective(280px) rotateX(74deg);
+  transform-origin: 50% 0; opacity: .55;
+  background-image: repeating-linear-gradient(90deg, rgba(25,240,255,.55) 0 1px, transparent 1px 56px),
+                    repeating-linear-gradient(0deg, rgba(25,240,255,.55) 0 1px, transparent 1px 56px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 100%);
+  animation: fly 2.6s linear infinite; }
+@keyframes fly { to { background-position: 0 56px, 0 56px; } }
+/* vignette + 4px scanlines */
+.fx-over { background: radial-gradient(120% 90% at 50% 48%, transparent 46%, rgba(0,0,0,.75)),
+           repeating-linear-gradient(180deg, rgba(0,0,0,.22) 0 2px, transparent 2px 4px); }
+
+.sidebar { backdrop-filter: var(--blur); border-right-color: rgba(25,240,255,.25); }
+.brand-mark { border-radius: 3px; background: none; border: 1px solid #19f0ff; color: #19f0ff; font-weight: 700;
+              box-shadow: 0 0 14px rgba(25,240,255,.45), inset 0 0 12px rgba(25,240,255,.2); }
+.brand-name { text-transform: uppercase; letter-spacing: .2em; font-size: 12.5px; color: #19f0ff; text-shadow: 0 0 12px rgba(25,240,255,.6); }
+.brand-sub { text-transform: uppercase; letter-spacing: .28em; font-size: 8.5px; }
+.nav-label { font-size: 9px; }
+.nav-item { border-radius: 3px; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; }
+.nav-item.active { color: #19f0ff; background: rgba(25,240,255,.12); border-color: rgba(25,240,255,.5);
+                   text-shadow: 0 0 10px rgba(25,240,255,.7); }
+.nav-item.active::before { content: "▸ "; }
+.side-card { border-radius: 3px; background: rgba(6,30,42,.6); }
+.avatar { border-radius: 3px; background: rgba(25,240,255,.14); color: #19f0ff; border: 1px solid rgba(25,240,255,.4); }
+
+.page-title { color: #19f0ff; text-shadow: 0 0 16px rgba(25,240,255,.6), 0 0 44px rgba(25,240,255,.3); white-space: nowrap; }
+.page-sub { text-transform: uppercase; letter-spacing: .22em; font-size: 10px; margin-top: 8px; }
+.page-sub::before { content: "TELEMETRY · "; color: #19f0ff; }
+.input { border-radius: 3px; background: rgba(1,8,14,.7); backdrop-filter: var(--blur); }
+.btn { border-radius: 3px; text-transform: uppercase; letter-spacing: .2em; font-size: 10px; font-weight: 700; }
+.btn-primary { background: rgba(25,240,255,.16); color: #19f0ff; border-color: #19f0ff;
+               box-shadow: 0 0 22px -6px rgba(25,240,255,.9), inset 0 0 16px rgba(25,240,255,.2); text-shadow: 0 0 10px rgba(25,240,255,.7); }
+.btn-primary:hover { background: rgba(25,240,255,.3); filter: none; }
+.btn-ghost { background: rgba(2,16,24,.76); backdrop-filter: var(--blur); }
+.btn-ghost.active { background: rgba(25,240,255,.18); color: #19f0ff; border-color: rgba(25,240,255,.6); }
+.tabs { border-radius: 3px; } .tab { border-radius: 2px; text-transform: uppercase; letter-spacing: .14em; font-size: 10px; }
+.tab.active { background: rgba(25,240,255,.18); color: #19f0ff; box-shadow: inset 0 0 0 1px rgba(25,240,255,.5); }
+
+/* HUD panels: corner ticks and a label rule */
+.panel, .kpi, .deal { position: relative; backdrop-filter: var(--blur); }
+.panel::before, .kpi::before { content: ""; position: absolute; left: 8px; right: 8px; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(25,240,255,.6), transparent); }
+.panel-title { text-transform: uppercase; letter-spacing: .2em; font-size: 12px; color: #19f0ff; font-weight: 700; }
+.panel-sub { text-transform: uppercase; letter-spacing: .16em; font-size: 9.5px; margin-top: 4px; }
+.kpi-label { font-size: 9.5px; }
+.kpi-value { font-weight: 700; letter-spacing: -.01em; color: #19f0ff; text-shadow: 0 0 16px rgba(25,240,255,.55); font-variant-numeric: tabular-nums; }
+.kpi:nth-child(3) .kpi-value { color: #ff3d81; text-shadow: 0 0 16px rgba(255,61,129,.55); }
+.kpi::after { content: ""; position: absolute; right: 10px; bottom: 10px; width: 10px; height: 10px;
+  border-right: 1px solid rgba(25,240,255,.55); border-bottom: 1px solid rgba(25,240,255,.55); }
+.spark-line { stroke: #19f0ff; filter: drop-shadow(0 0 5px rgba(25,240,255,.9)); }
+.kpi:nth-child(3) .spark-line { stroke: #ff3d81; filter: drop-shadow(0 0 5px rgba(255,61,129,.9)); }
+.kpi:nth-child(4) .spark-line { stroke: #ffb347; }
+
+.chart-area { fill: rgba(25,240,255,.1); }
+.chart-line { stroke: #19f0ff; filter: drop-shadow(0 0 7px rgba(25,240,255,.9)); }
+.chart-line-2 { stroke: #ff3d81; stroke-dasharray: 3 5; }
+.chart-dot { fill: #010409; stroke: #19f0ff; filter: drop-shadow(0 0 9px #19f0ff); }
+.chart-grid line { stroke: rgba(25,240,255,.18); stroke-dasharray: 2 6; }
+.chart-x { letter-spacing: .12em; }
+.bar-track { height: 10px; border-radius: 2px; background: rgba(1,8,14,.85); box-shadow: inset 0 0 0 1px rgba(25,240,255,.3); }
+.bar { border-radius: 1px; background: repeating-linear-gradient(90deg, #19f0ff 0 4px, transparent 4px 7px); }
+.bar-accent { background: repeating-linear-gradient(90deg, #ff3d81 0 4px, transparent 4px 7px); }
+.bar-label { text-transform: uppercase; letter-spacing: .14em; font-size: 10px; }
+.swatch { border-radius: 1px; background: #19f0ff; box-shadow: 0 0 8px #19f0ff; }
+.swatch-2 { background: #ff3d81; box-shadow: 0 0 8px #ff3d81; }
+
+.table th { font-size: 9.5px; color: #19f0ff; border-bottom-color: rgba(25,240,255,.35); }
+.table td { border-bottom-color: rgba(25,240,255,.12); }
+.table strong { text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
+.table tbody tr:hover { background: rgba(25,240,255,.08); }
+.tag { border-radius: 2px; border-color: currentColor; text-transform: uppercase; letter-spacing: .12em; font-size: 9.5px; }
+.feed-item::before { background: linear-gradient(180deg, rgba(25,240,255,.5), transparent); }
+.feed-dot { border-radius: 1px; background: #19f0ff; box-shadow: 0 0 12px rgba(25,240,255,.9); }
+.feed-item time { letter-spacing: .12em; }
+.check { border-radius: 2px; border-color: rgba(25,240,255,.45); }
+.task.done .check { background: #19f0ff; border-color: #19f0ff; color: #010409; }
+
+.col { border-radius: 4px; background: rgba(1,8,14,.6); backdrop-filter: var(--blur); border-color: rgba(25,240,255,.2); }
+.col-title { letter-spacing: .2em; font-size: 11px; color: #19f0ff; }
+.deal-hot { border-color: #ff3d81; box-shadow: var(--shadow), 0 0 26px -8px rgba(255,61,129,.8); }
+.deal-amt { color: #19f0ff; }
+.progress { height: 5px; border-radius: 1px; background: rgba(1,8,14,.9); box-shadow: inset 0 0 0 1px rgba(25,240,255,.25); }
+.progress > i { background: #19f0ff; box-shadow: 0 0 10px rgba(25,240,255,.8); }
+.pager { letter-spacing: .12em; text-transform: uppercase; font-size: 10px; border-top-color: rgba(25,240,255,.2); }
+.stylebar { border-radius: 4px; background: rgba(2,16,24,.85); backdrop-filter: var(--blur); border-color: rgba(25,240,255,.35); }

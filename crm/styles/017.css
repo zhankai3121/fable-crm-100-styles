@@ -1,0 +1,137 @@
+/* 017 · Pulse — A Portrait of One Heartbeat
+   Clinical monitoring room: deep navy stage with mint and coral washes, hairline glass cards,
+   ECG graph paper under the chart, ultra-thin 100–200 weight numerals, a breathing mint orb. */
+
+:root {
+  --bg: #050914;
+  --surface: rgba(255, 255, 255, .035);
+  --surface-2: rgba(255, 255, 255, .05);
+  --side-bg: rgba(5, 9, 20, .72);
+  --side-ink: rgba(233, 240, 255, .55);
+  --ink: #e9f0ff;
+  --ink-2: rgba(233, 240, 255, .62);
+  --ink-3: rgba(233, 240, 255, .32);
+  --line: rgba(255, 255, 255, .07);
+  --accent: #7df9c2;
+  --accent-ink: #04140d;
+  --accent-2: #9db4ff;
+  --accent-soft: rgba(125, 249, 194, .12);
+  --ok: #7df9c2; --warn: #ffd79a; --danger: #ff8a7a; --info: #9db4ff;
+  --ok-soft: rgba(125, 249, 194, .12); --warn-soft: rgba(255, 215, 154, .12);
+  --danger-soft: rgba(255, 138, 122, .12); --info-soft: rgba(157, 180, 255, .12);
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --font-display: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 13.5px;
+  --title-size: 34px; --title-weight: 200; --title-tracking: .01em;
+  --label-tracking: .28em;
+  --kpi-size: 46px;
+  --radius: 18px; --radius-sm: 10px;
+  --shadow: 0 18px 40px -30px rgba(0, 0, 0, .9);
+  --shadow-hover: 0 22px 48px -26px rgba(0, 0, 0, 1), 0 0 0 1px rgba(125, 249, 194, .22);
+  --pad: 20px;
+  --chart-stroke: 1.8;
+}
+
+body { background:
+  radial-gradient(60% 40% at 18% 8%, rgba(125, 249, 194, .1), transparent 70%),
+  radial-gradient(50% 40% at 88% 92%, rgba(255, 138, 122, .09), transparent 72%),
+  linear-gradient(160deg, #050914 0%, #0a1226 100%); }
+
+/* slow vitals in the backdrop: two washes and an ECG trace ghost */
+.fx-a { inset: 0; background:
+  radial-gradient(40% 30% at 70% 14%, rgba(157, 180, 255, .1), transparent 70%),
+  radial-gradient(35% 28% at 24% 78%, rgba(125, 249, 194, .09), transparent 72%); }
+.fx-b { inset: 0; opacity: .38; background:
+  repeating-linear-gradient(90deg, rgba(125, 249, 194, .05) 0 1px, transparent 1px 40px),
+  repeating-linear-gradient(180deg, rgba(125, 249, 194, .05) 0 1px, transparent 1px 40px); }
+/* the breathing orb, low-left */
+.fx-c { width: 420px; height: 420px; left: 12vw; bottom: -14vh; border-radius: 50%; filter: blur(46px); opacity: .45;
+  background: radial-gradient(circle, rgba(125, 249, 194, .8), transparent 66%);
+  animation: breath 4.3s ease-in-out infinite alternate; }
+@keyframes breath { from { transform: scale(.62); opacity: .26; } to { transform: scale(1.18); opacity: .5; } }
+/* the writing pen sweep */
+.fx-over::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 140px;
+  background: linear-gradient(90deg, transparent, rgba(125, 249, 194, .09));
+  animation: sweep 9s linear infinite; }
+@keyframes sweep { to { transform: translateX(100vw); } }
+
+.sidebar { border-right-color: rgba(255, 255, 255, .06); backdrop-filter: blur(10px); }
+.brand-mark { border-radius: 50%; background: transparent; color: #7df9c2; font-weight: 200; font-size: 18px;
+  box-shadow: inset 0 0 0 1px rgba(125, 249, 194, .55), 0 0 20px -4px rgba(125, 249, 194, .7); }
+.brand-name { font-weight: 300; letter-spacing: .08em; }
+.brand-sub, .nav-label { letter-spacing: .3em; font-size: 9px; font-weight: 400; }
+.nav-item { border-radius: 999px; font-weight: 300; }
+.nav-item.active { background: rgba(125, 249, 194, .1); color: #7df9c2; font-weight: 400;
+  box-shadow: inset 0 0 0 1px rgba(125, 249, 194, .28); }
+.nav-count { color: rgba(233, 240, 255, .4); }
+.side-card { border-radius: 14px; }
+.avatar { font-weight: 400; }
+
+.page-title { font-weight: 100; }
+.page-title::after { content: " ♥"; color: #7df9c2; font-size: .5em; vertical-align: .5em;
+  animation: beat .83s ease-out infinite; display: inline-block; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.32); } 28% { transform: scale(1); } }
+.page-sub { letter-spacing: .22em; text-transform: uppercase; font-size: 10px; }
+
+/* the segmented control: a glowing accent pill under the pressed button */
+.tabs { border-radius: 999px; padding: 3px; background: rgba(255, 255, 255, .04); }
+.tab { border-radius: 999px; font-weight: 300; letter-spacing: .12em; text-transform: uppercase; font-size: 10.5px; padding: 5px 13px; }
+.tab.active { background: rgba(125, 249, 194, .16); color: #7df9c2; box-shadow: 0 0 18px -6px rgba(125, 249, 194, .9), inset 0 0 0 1px rgba(125, 249, 194, .4); }
+.btn { border-radius: 999px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; font-size: 11px; }
+.btn-primary { background: rgba(125, 249, 194, .14); color: #7df9c2; border-color: rgba(125, 249, 194, .5); }
+.btn-primary:hover { filter: none; background: rgba(125, 249, 194, .24); box-shadow: 0 0 22px -8px rgba(125, 249, 194, .9); }
+.btn-ghost { background: rgba(255, 255, 255, .03); }
+.input { border-radius: 999px; background: rgba(255, 255, 255, .04); font-weight: 300; }
+
+/* cards: 1px hairline, faint top highlight, gradient fill */
+.panel, .kpi, .deal, .col { background-image: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .012)); }
+.panel::before, .kpi::before { content: ""; position: absolute; left: 14%; right: 14%; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .28), transparent); }
+.panel { position: relative; }
+.panel-title { font-weight: 300; font-size: 15px; letter-spacing: .04em; }
+.panel-sub { letter-spacing: .16em; text-transform: uppercase; font-size: 9.5px; }
+.kpi-label { font-weight: 400; font-size: 9.5px; }
+.kpi-value { font-weight: 100; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.kpi:nth-child(2) .kpi-value, .kpi:nth-child(2) .spark-line { color: #9db4ff; stroke: #9db4ff; }
+.kpi:nth-child(3) .kpi-value, .kpi:nth-child(3) .spark-line { color: #ff8a7a; stroke: #ff8a7a; }
+.kpi-delta { font-weight: 400; }
+
+/* ECG paper under the chart */
+.panel-chart { background-image:
+  repeating-linear-gradient(90deg, rgba(125, 249, 194, .05) 0 1px, transparent 1px 8px),
+  repeating-linear-gradient(180deg, rgba(125, 249, 194, .05) 0 1px, transparent 1px 8px),
+  repeating-linear-gradient(90deg, rgba(125, 249, 194, .09) 0 1px, transparent 1px 40px),
+  repeating-linear-gradient(180deg, rgba(125, 249, 194, .09) 0 1px, transparent 1px 40px),
+  linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .012)); }
+.chart-grid line { stroke: rgba(125, 249, 194, .12); }
+.chart-area { fill: rgba(125, 249, 194, .09); }
+.chart-line { stroke: #7df9c2; filter: drop-shadow(0 0 7px rgba(125, 249, 194, .85)); }
+.chart-line-2 { stroke: rgba(157, 180, 255, .6); stroke-width: 1; stroke-dasharray: 2 6; }
+.chart-dot { fill: #050914; stroke: #7df9c2; stroke-width: 2; filter: drop-shadow(0 0 10px #7df9c2); }
+.spark-line { stroke: #7df9c2; stroke-width: 1.2; }
+.chart-x, .bar-val, .col-sum, .kpi-delta { font-variant-numeric: tabular-nums; }
+
+.bar-track { height: 2px; background: rgba(255, 255, 255, .08); }
+.bar { background: rgba(157, 180, 255, .75); }
+.bar-accent { background: #7df9c2; box-shadow: 0 0 10px rgba(125, 249, 194, .7); }
+.bar-label { font-weight: 300; letter-spacing: .06em; }
+
+.table th { font-weight: 400; font-size: 9px; }
+.table td { font-weight: 300; }
+.table strong { font-weight: 400; }
+.table tbody tr:hover { background: rgba(125, 249, 194, .05); }
+.tag { font-weight: 400; letter-spacing: .1em; text-transform: uppercase; font-size: 9.5px; border-color: currentColor; }
+.feed-dot { background: #7df9c2; box-shadow: 0 0 0 3px rgba(125, 249, 194, .12), 0 0 12px #7df9c2; animation: beat 1.6s ease-out infinite; }
+.check { border-radius: 50%; border-width: 1px; border-color: rgba(233, 240, 255, .3); }
+.task.done .check { background: rgba(125, 249, 194, .18); border-color: #7df9c2; color: #7df9c2; }
+
+.col { background-color: rgba(255, 255, 255, .02); border-radius: 18px; }
+.col-title { font-weight: 400; letter-spacing: .26em; font-size: 10px; }
+.deal-name { font-weight: 300; }
+.deal-hot { border-color: rgba(255, 138, 122, .5); box-shadow: 0 0 30px -12px rgba(255, 138, 122, .8); }
+.progress { height: 2px; background: rgba(255, 255, 255, .08); }
+.progress > i { background: #7df9c2; box-shadow: 0 0 8px rgba(125, 249, 194, .8); }
+.stylebar { backdrop-filter: blur(12px); }
+
+@media (prefers-reduced-motion: reduce) { .fx-c, .fx-over::before, .page-title::after, .feed-dot { animation: none; } }

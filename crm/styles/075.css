@@ -1,0 +1,136 @@
+/* 075 · Aurum Exchange — Market Data as Abstract Art
+   Obsidian terminal where numbers are the ornament: gold hairlines and a gold glint along
+   every panel's top edge, mint up / rose down, tabular monospace everywhere, and faint
+   sonar rings rippling out of the background with every simulated trade. */
+
+:root {
+  --bg: #07080a;
+  --surface: rgba(12, 14, 18, .82);
+  --surface-2: rgba(255, 255, 255, .045);
+  --side-bg: rgba(7, 8, 10, .88);
+  --side-ink: rgba(232, 230, 223, .6);
+  --ink: #e8e6df;
+  --ink-2: rgba(232, 230, 223, .68);
+  --ink-3: rgba(232, 230, 223, .42);
+  --line: rgba(212, 175, 55, .22);
+  --accent: #2ee59d;
+  --accent-ink: #07080a;
+  --accent-2: #d4af37;
+  --accent-soft: rgba(46, 229, 157, .13);
+  --ok: #2ee59d; --warn: #d4af37; --danger: #ff5c7a; --info: #b9b3a2;
+  --ok-soft: rgba(46, 229, 157, .12); --warn-soft: rgba(212, 175, 55, .14);
+  --danger-soft: rgba(255, 92, 122, .12); --info-soft: rgba(185, 179, 162, .12);
+  --font-body: ui-sans-serif, system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: ui-sans-serif, system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --fs: 13px;
+  --title-size: 26px; --title-weight: 300; --title-tracking: .3em; --title-case: uppercase;
+  --label-case: uppercase; --label-tracking: .18em;
+  --kpi-size: 34px;
+  --radius: 10px; --radius-sm: 6px;
+  --shadow: 0 16px 40px -28px rgba(0, 0, 0, .95);
+  --shadow-hover: 0 20px 46px -24px rgba(0, 0, 0, 1), 0 0 0 1px rgba(212, 175, 55, .4);
+  --blur: blur(8px);
+  --chart-stroke: 1.6;
+}
+
+body { background: radial-gradient(120% 90% at 50% 0%, #0c0e12 0%, #07080a 62%); }
+
+/* sonar: faint mint and rose rings expanding from random points, plus dot grain */
+.fx { background-image:
+  radial-gradient(circle at 24% 30%, transparent 0 15%, rgba(46, 229, 157, .11) 15% 15.4%, transparent 15.4%),
+  radial-gradient(circle at 24% 30%, transparent 0 27%, rgba(46, 229, 157, .07) 27% 27.3%, transparent 27.3%),
+  radial-gradient(circle at 78% 66%, transparent 0 19%, rgba(255, 92, 122, .1) 19% 19.4%, transparent 19.4%),
+  radial-gradient(circle at 78% 66%, transparent 0 33%, rgba(255, 92, 122, .06) 33% 33.3%, transparent 33.3%),
+  radial-gradient(circle at 56% 14%, transparent 0 24%, rgba(212, 175, 55, .09) 24% 24.3%, transparent 24.3%); }
+.fx > i { border-radius: 50%; opacity: 0; }
+.fx-a { left: 22%; top: 34%; width: 44vmax; height: 44vmax; margin: -22vmax 0 0 -22vmax;
+        border: 1px solid rgba(46, 229, 157, .55); animation: sonar 9s ease-out infinite; }
+.fx-a::before { content: ""; position: absolute; inset: 28%; border-radius: 50%; border: 1px solid rgba(46, 229, 157, .35); }
+.fx-b { left: 74%; top: 62%; width: 54vmax; height: 54vmax; margin: -27vmax 0 0 -27vmax;
+        border: 1px solid rgba(255, 92, 122, .5); animation: sonar 13s ease-out infinite 3s; }
+.fx-b::before { content: ""; position: absolute; inset: 30%; border-radius: 50%; border: 1px solid rgba(255, 92, 122, .3); }
+.fx-c { left: 52%; top: 18%; width: 34vmax; height: 34vmax; margin: -17vmax 0 0 -17vmax;
+        border: 1px solid rgba(212, 175, 55, .4); animation: sonar 17s ease-out infinite 7s; }
+@keyframes sonar { 0% { opacity: 0; transform: scale(.06); } 12% { opacity: .9; } 100% { opacity: 0; transform: scale(1); } }
+.fx-over { opacity: .16; background-image: radial-gradient(rgba(232, 230, 223, .7) .5px, transparent .5px);
+           background-size: 4px 4px; }
+
+/* every panel is a slab with a gold gradient glint along its top edge */
+.panel, .kpi, .deal, .col { position: relative; overflow: hidden; }
+.panel::before, .kpi::before, .deal::before, .col::before { content: ""; position: absolute; left: 12%; right: 12%; top: 0;
+  height: 1px; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, .85), transparent); }
+
+.brand-mark { border-radius: 4px; background: transparent; color: #d4af37; border: 1px solid rgba(212, 175, 55, .55);
+              font-weight: 300; font-size: 15px; }
+.brand-name { font-weight: 300; letter-spacing: .28em; text-transform: uppercase; font-size: 12px; }
+.brand-sub { letter-spacing: .24em; text-transform: uppercase; font-size: 8.5px; color: #d4af37; }
+.nav-label { letter-spacing: .3em; font-size: 9px; color: rgba(212, 175, 55, .7); }
+.nav-item { letter-spacing: .1em; font-size: 12px; text-transform: uppercase; }
+.nav-item.active { background: rgba(46, 229, 157, .1); border-color: rgba(46, 229, 157, .35); color: #2ee59d; }
+.nav-count { color: #d4af37; }
+.side-card { background: rgba(255, 255, 255, .03); }
+.avatar { border-radius: 4px; background: rgba(212, 175, 55, .14); color: #d4af37; font-family: var(--font-mono); }
+
+.page-title { color: #e8e6df; font-weight: 200; white-space: nowrap; }
+.page-sub { font-family: var(--font-mono); letter-spacing: .1em; font-size: 11px; }
+.page-sub::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 9px; border-radius: 50%;
+                    background: #2ee59d; box-shadow: 0 0 10px #2ee59d; animation: blip 2s steps(1) infinite; vertical-align: 1px; }
+@keyframes blip { 50% { opacity: .15; } }
+
+.btn { text-transform: uppercase; letter-spacing: .14em; font-size: 10.5px; font-weight: 500; padding: 10px 16px; }
+.btn-primary { background: rgba(46, 229, 157, .16); color: #2ee59d; border-color: rgba(46, 229, 157, .5); }
+.btn-primary:hover { background: rgba(46, 229, 157, .26); filter: none; }
+.btn-ghost { background: rgba(255, 255, 255, .03); }
+.btn-ghost.active { background: rgba(212, 175, 55, .18); color: #d4af37; border-color: rgba(212, 175, 55, .55); }
+.input { background: rgba(255, 255, 255, .04); font-family: var(--font-mono); font-size: 12px; }
+.tabs { background: rgba(255, 255, 255, .03); }
+.tab { text-transform: uppercase; letter-spacing: .12em; font-size: 10px; }
+.tab.active { background: rgba(212, 175, 55, .2); color: #d4af37; box-shadow: none; }
+
+.kpi-label { font-size: 9.5px; color: rgba(232, 230, 223, .5); }
+.kpi-value { font-family: var(--font-mono); font-weight: 300; letter-spacing: -.01em;
+             text-shadow: 0 0 18px rgba(212, 175, 55, .35); }
+.kpi-delta.up { color: #2ee59d; } .kpi-delta.down { color: #ff5c7a; }
+.spark-line { stroke-width: 1.2; }
+.kpi:nth-child(3) .spark-line { stroke: #ff5c7a; }
+
+.panel-title { font-weight: 400; text-transform: uppercase; letter-spacing: .2em; font-size: 10px; color: rgba(232, 230, 223, .8); }
+.panel-sub { font-family: var(--font-mono); font-size: 10.5px; }
+.chart-grid line { stroke: rgba(212, 175, 55, .16); }
+.chart-area { fill: rgba(46, 229, 157, .07); }
+.chart-line { filter: drop-shadow(0 0 7px rgba(46, 229, 157, .8)); }
+.chart-line-2 { stroke: #d4af37; stroke-width: 1; stroke-dasharray: 6 5; }
+.chart-dot { fill: #07080a; stroke: #2ee59d; stroke-width: 2; filter: drop-shadow(0 0 9px #2ee59d); }
+.chart-x, .legend { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .1em; font-size: 10px; }
+.swatch { border-radius: 1px; height: 12px; width: 4px; }
+
+/* depth-of-market: thin levels on a gold axis */
+.bars { gap: 9px; }
+.bar-row { font-family: var(--font-mono); font-size: 11px; }
+.bar-track { height: 7px; border-radius: 1px; background: rgba(255, 255, 255, .04);
+             border-left: 1px solid rgba(212, 175, 55, .55); }
+.bar { border-radius: 0; background: linear-gradient(90deg, rgba(46, 229, 157, .8), rgba(46, 229, 157, .18)); }
+.bar-accent { background: linear-gradient(90deg, rgba(255, 92, 122, .85), rgba(255, 92, 122, .2)); }
+
+.table th { font-size: 9px; color: rgba(232, 230, 223, .45); border-bottom-color: rgba(212, 175, 55, .3); }
+.table td { border-bottom-color: rgba(255, 255, 255, .06); }
+.table tbody tr:hover { background: rgba(212, 175, 55, .07); }
+.table strong { font-weight: 500; letter-spacing: .01em; }
+.tag { border-radius: 2px; border-color: currentColor; text-transform: uppercase; letter-spacing: .1em;
+       font-size: 9px; font-weight: 500; font-family: var(--font-mono); }
+.tag-neutral { border-color: var(--line); }
+.feed-dot { width: 6px; height: 6px; border-radius: 1px; background: #2ee59d; box-shadow: 0 0 10px #2ee59d; }
+.feed-item time { font-family: var(--font-mono); }
+.check { border-radius: 2px; }
+
+.col { background: rgba(255, 255, 255, .025); }
+.col-title { font-weight: 400; letter-spacing: .2em; font-size: 10px; }
+.col-count, .col-sum { font-family: var(--font-mono); }
+.col-count { background: rgba(212, 175, 55, .16); color: #d4af37; border-radius: 2px; }
+.deal-name { font-weight: 500; }
+.deal-hot { border-color: rgba(46, 229, 157, .55); }
+.progress { height: 2px; border-radius: 0; background: rgba(255, 255, 255, .06); }
+.progress > i { background: linear-gradient(90deg, rgba(212, 175, 55, .6), #2ee59d); }
+.pager, .pager-info { font-family: var(--font-mono); font-size: 11px; }
+.stylebar { background: rgba(12, 14, 18, .9); }

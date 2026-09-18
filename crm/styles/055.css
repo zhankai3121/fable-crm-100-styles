@@ -1,0 +1,165 @@
+/* 055 · The Meridian Gazette — Vintage 1926 Front Page
+   A broadsheet laid on a dark desk (#2b2420): #e9dcc0 paper fading to #d9c9a6, coffee-ring
+   stain, fractal-noise grain and a fold crease; blackletter masthead title, hairline rules,
+   justified serif body, mono exchange figures and a rotated red #a8261c "LATE EDITION" stamp. */
+
+:root {
+  --bg: #2b2420;
+  --surface: #e9dcc0;
+  --surface-2: #ddcfae;
+  --side-bg: #ded0ae;
+  --side-ink: #4a4238;
+  --ink: #1d1a17;
+  --ink-2: #3c352c;
+  --ink-3: #7a6e5c;
+  --line: rgba(29, 26, 23, .42);
+  --accent: #a8261c;
+  --accent-ink: #f0e6cd;
+  --accent-2: #6b5b45;
+  --accent-soft: rgba(168, 38, 28, .12);
+  --ok: #2f6b33; --warn: #8a6511; --danger: #a8261c; --info: #2a4a70;
+  --ok-soft: rgba(47, 107, 51, .14); --warn-soft: rgba(138, 101, 17, .14);
+  --danger-soft: rgba(168, 38, 28, .13); --info-soft: rgba(42, 74, 112, .13);
+  --font-body: "Iowan Old Style", Palatino, "Book Antiqua", Georgia, serif;
+  --font-display: "Iowan Old Style", Palatino, "Book Antiqua", Georgia, serif;
+  --font-mono: "Courier New", Courier, ui-monospace, monospace;
+  --fs: 13.5px;
+  --title-size: 46px; --title-weight: 900; --title-tracking: .01em;
+  --label-case: uppercase; --label-tracking: .18em;
+  --kpi-size: 34px;
+  --radius: 0px; --radius-sm: 0px; --radius-pill: 0px;
+  --border-w: 1px;
+  --shadow: none;
+  --shadow-hover: none;
+  --pad: 16px; --gap: 0px; --side-w: 220px;
+  --chart-stroke: 2;
+}
+
+/* dark desk with a warm lamp and the sheet's drop shadow */
+.fx { background: radial-gradient(90% 70% at 50% 0%, #3a3028 0%, #2b2420 55%, #1d1814 100%); }
+.fx-a { inset: 0; opacity: .5; background: repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 2px, transparent 2px 9px); }
+.fx-b { left: 0; top: 0; bottom: 0; width: 100%; box-shadow: inset 0 0 120px 40px rgba(0, 0, 0, .55); }
+.fx-c { left: 0; right: 0; top: 40%; height: 2px; opacity: .35;
+        background: linear-gradient(90deg, transparent, rgba(255, 250, 232, .5), transparent); }
+
+/* the sheet: paper gradient + coffee ring + damp corner + grain + fold crease */
+.main, .sidebar {
+  background-color: #e9dcc0;
+  background-image:
+    radial-gradient(circle at 84% 14%, transparent 52px, rgba(112, 74, 28, .20) 53px, rgba(112, 74, 28, .07) 58px, transparent 62px),
+    radial-gradient(circle at 84% 14%, rgba(136, 96, 40, .07) 0 52px, transparent 54px),
+    radial-gradient(120% 90% at 6% 100%, rgba(96, 72, 36, .20), transparent 46%),
+    radial-gradient(70% 55% at 46% 30%, rgba(255, 250, 232, .5), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='%75rl(%23g)' opacity='0.34'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, #e9dcc0 0%, #e3d5b6 48%, #d9c9a6 100%);
+  background-blend-mode: normal, normal, normal, normal, multiply, normal;
+  box-shadow: 0 0 60px rgba(0, 0, 0, .55);
+}
+.sidebar { border-right: 3px double #1d1a17; background-image: linear-gradient(180deg, #e2d4b2, #d6c6a2); }
+.main { padding: 0 26px 34px; }
+
+.brand { border-bottom: 3px double #1d1a17; padding-bottom: 10px; }
+.brand-mark { background: #1d1a17; color: #e9dcc0; font-family: "Old English Text MT", "Cloister Black", Georgia, serif;
+              font-size: 21px; font-weight: 400; }
+.brand-name { font-family: "Old English Text MT", "Cloister Black", Georgia, serif; font-weight: 400; font-size: 18px; }
+.brand-sub { font-style: italic; color: var(--ink-2); font-size: 10.5px; }
+.nav-label { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 10px 0 6px;
+             padding: 3px 6px; color: var(--ink); font-size: 9.5px; text-align: center; }
+.nav-item { border-bottom: 1px dotted rgba(29, 26, 23, .35); padding: 7px 6px; }
+.nav-item:hover { background: rgba(29, 26, 23, .07); }
+.nav-item.active { background: transparent; color: var(--accent); border-bottom: 1px solid var(--accent); font-weight: 700; }
+.nav-count { font-size: 11px; color: var(--ink-3); }
+.side-card { border: 1px solid var(--line); background: rgba(255, 252, 240, .5); }
+.avatar { border-radius: 0; background: #1d1a17; color: #e9dcc0; font-family: var(--font-body); }
+
+/* masthead */
+.topbar { border-bottom: 1px solid var(--line); box-shadow: 0 3px 0 -2px #1d1a17, 0 6px 0 -5px #1d1a17;
+          padding: 20px 0 10px; margin-bottom: 14px; }
+.page-title { font-family: "Old English Text MT", "Cloister Black", Georgia, serif; font-weight: 400;
+              white-space: nowrap; transform: scaleY(1.1); transform-origin: left bottom;
+              text-shadow: 1px 1px 0 rgba(255, 250, 232, .6), -1px -1px 0 rgba(29, 26, 23, .35), 0 0 6px rgba(29, 26, 23, .18); }
+.page-sub { font-style: italic; font-size: 12px; color: var(--ink-2); letter-spacing: .01em; }
+.page-sub::before { content: "Vol. LXI · "; font-style: normal; text-transform: uppercase;
+                    letter-spacing: .12em; font-size: 10px; }
+/* the distressed late-edition stamp */
+.topbar::after { content: "Late Edition"; align-self: center; flex: none; padding: 5px 12px; color: #a8261c;
+                 border: 2px solid #a8261c; box-shadow: 0 0 0 1px #a8261c inset, 0 0 0 4px transparent;
+                 outline: 1px solid #a8261c; outline-offset: 3px; text-transform: uppercase;
+                 letter-spacing: .14em; font-size: 11px; font-weight: 700; transform: rotate(-9deg);
+                 mix-blend-mode: multiply; opacity: .82; }
+
+.search { width: 210px; }
+.input { border: 1px solid var(--line); background: rgba(255, 252, 240, .6); font-family: var(--font-body); }
+.btn { border: 1px solid #1d1a17; text-transform: uppercase; letter-spacing: .12em; font-size: 10.5px; font-weight: 700; }
+.btn-primary { background: #1d1a17; color: #e9dcc0; }
+.btn-primary:hover { background: #a8261c; border-color: #a8261c; filter: none; }
+.btn-ghost { background: transparent; }
+.link { color: var(--accent); font-style: italic; font-weight: 400; }
+
+/* columns and rules */
+.panel { border: 0; border-top: 3px double #1d1a17; padding: 12px 16px 16px; }
+.dash-grid, .kpis { gap: 0; }
+.panel-chart, .panel-deals { border-right: 1px solid var(--line); }
+.panel-stages, .panel-feed, .panel-tasks { border-left: 1px solid var(--line); margin-left: -1px; }
+.panel-title { text-transform: uppercase; letter-spacing: .2em; font-size: 12px; font-weight: 700; text-align: center;
+               border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 2px 0; }
+.panel-head { align-items: center; }
+.panel-sub { font-style: italic; text-align: center; }
+.tabs { border: 1px solid var(--line); background: transparent; padding: 0; }
+.tab { text-transform: uppercase; letter-spacing: .1em; font-size: 10px; padding: 4px 9px; }
+.tab.active { background: #1d1a17; color: #e9dcc0; box-shadow: none; }
+.tab.active b { color: #e9dcc0; }
+
+.kpi { border: 0; border-top: 3px double #1d1a17; border-right: 1px solid var(--line); padding: 12px 14px 16px; }
+.kpis .kpi:last-child { border-right: 0; }
+.kpi-label { font-size: 9.5px; color: var(--ink-2); }
+.kpi-value { font-weight: 700; letter-spacing: -.01em; }
+.kpi-delta { font-weight: 700; }
+.spark-line { stroke: #1d1a17; stroke-width: 1.5; }
+.kpi:nth-child(3) .spark-line { stroke: #a8261c; }
+
+.chart-grid line { stroke-dasharray: 1 4; }
+.chart-area { fill: rgba(29, 26, 23, .10); }
+.chart-line { stroke: #1d1a17; }
+.chart-line-2 { stroke: #a8261c; stroke-width: 1.2; stroke-dasharray: 6 4; }
+.chart-dot { fill: #e9dcc0; stroke: #a8261c; }
+.chart-x, .bar-val, .col-sum, .pager-info { font-family: var(--font-mono); font-size: 11px; }
+.swatch { border: 1px solid #1d1a17; background: #1d1a17; } .swatch-2 { background: #a8261c; }
+.bar-track { height: 9px; background: transparent; border: 1px solid var(--line); }
+.bar { background: repeating-linear-gradient(45deg, #1d1a17 0 2px, transparent 2px 4px); }
+.bar-accent { background: repeating-linear-gradient(45deg, #a8261c 0 3px, rgba(168,38,28,.35) 3px 5px); }
+
+.table { font-family: var(--font-mono); font-size: 12px; }
+.table th { border-bottom: 3px double #1d1a17; color: var(--ink); font-size: 9.5px; }
+.table td { border-bottom: 1px dotted rgba(29, 26, 23, .4); }
+.table strong { font-family: var(--font-body); font-size: 14px; font-variant: small-caps; letter-spacing: .02em; }
+.table tbody tr:hover { background: rgba(168, 38, 28, .07); }
+.tag { border: 1px solid currentColor; text-transform: uppercase; letter-spacing: .1em; font-size: 9.5px;
+       font-family: var(--font-body); padding: 1px 7px; }
+.tag-neutral { border-color: var(--line); }
+
+.feed-item::before { background: var(--line); }
+.feed-dot { border-radius: 0; width: 7px; height: 7px; background: #1d1a17; box-shadow: none; transform: rotate(45deg); }
+.feed-item:first-child p::first-letter { float: left; font-size: 3em; line-height: .82; padding: 2px 6px 0 0; font-weight: 700; }
+.feed-item time { font-family: var(--font-mono); font-size: 10.5px; }
+.check { border-radius: 0; border: 1px solid #1d1a17; }
+.task.done .check { background: #1d1a17; color: #e9dcc0; }
+.task { border-bottom: 1px dotted rgba(29, 26, 23, .3); }
+
+.toolbar { padding-top: 6px; }
+.panel-table { border-top: 3px double #1d1a17; }
+.pager { border-top: 3px double #1d1a17; }
+.board { gap: 0; }
+.col { background: transparent; border: 0; border-left: 1px solid var(--line); border-top: 3px double #1d1a17;
+       padding: 10px 12px; }
+.board .col:first-child { border-left: 0; }
+.col-title { text-transform: uppercase; letter-spacing: .18em; font-size: 11.5px; }
+.col-count { border-radius: 0; background: #1d1a17; color: #e9dcc0; }
+.deal { border: 0; border-bottom: 1px solid var(--line); padding: 10px 2px; background: transparent; }
+.deal:hover { transform: rotate(-.6deg); box-shadow: none; }
+.deal-name { font-variant: small-caps; font-size: 15px; letter-spacing: .02em; }
+.deal-co { font-style: italic; }
+.deal-hot { border-left: 3px solid #a8261c; padding-left: 8px; }
+.progress { height: 3px; background: rgba(29, 26, 23, .18); }
+.progress > i { background: #a8261c; }
+.stylebar { border: 1px solid #1d1a17; font-family: var(--font-mono); }

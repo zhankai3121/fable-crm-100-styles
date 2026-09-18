@@ -1,0 +1,142 @@
+/* 080 · Murmuration — Starlings at Dusk
+   A dusk sky burning from slate indigo down to apricot, a black treeline and sagging telegraph
+   wires along the bottom, and a drifting ink cloud of thousands of birds behind hushed frosted
+   panels; amber is the only accent and the serif titles stay quiet and poetic. */
+
+:root {
+  --bg: #2a2f4a;
+  --surface: rgba(13, 15, 20, .58);
+  --surface-2: rgba(255, 255, 255, .08);
+  --side-bg: rgba(10, 10, 16, .55);
+  --side-ink: rgba(236, 228, 220, .62);
+  --ink: #ece4dc;
+  --ink-2: rgba(236, 228, 220, .74);
+  --ink-3: rgba(236, 228, 220, .48);
+  --line: rgba(255, 255, 255, .1);
+  --accent: #d9a466;
+  --accent-ink: #0a0a10;
+  --accent-2: #b26a5a;
+  --accent-soft: rgba(217, 164, 102, .18);
+  --ok: #86b08f; --warn: #e3a06a; --danger: #c05a6a; --info: #9a93c4;
+  --ok-soft: rgba(134, 176, 143, .15); --warn-soft: rgba(227, 160, 106, .16);
+  --danger-soft: rgba(192, 90, 106, .16); --info-soft: rgba(154, 147, 196, .16);
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Iowan Old Style", Georgia, "Palatino Linotype", Palatino, ui-serif, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 13.5px;
+  --title-size: 36px; --title-weight: 400; --title-tracking: -.015em;
+  --label-case: uppercase; --label-tracking: .16em;
+  --kpi-size: 32px;
+  --radius: 12px; --radius-sm: 8px;
+  --shadow: 0 18px 44px -28px rgba(5, 6, 12, .95);
+  --shadow-hover: 0 24px 50px -24px rgba(5, 6, 12, 1), 0 0 0 1px rgba(217, 164, 102, .35);
+  --blur: blur(12px) saturate(120%);
+  --chart-stroke: 2;
+}
+
+body { background: linear-gradient(#2a2f4a 0%, #5a4a6e 30%, #b26a5a 62%, #e3a06a 82%, #f0c48c 100%); }
+
+/* the flock: two dotted ink clouds masked into blobs, drifting and breathing */
+.fx { background: radial-gradient(80% 50% at 50% 100%, rgba(255, 170, 90, .5), transparent 70%); }
+.fx-a { left: 4vw; top: 6vh; width: 74vw; height: 62vh; opacity: .8;
+        background-image: radial-gradient(rgba(10, 10, 16, .95) 1.1px, transparent 1.6px); background-size: 11px 11px;
+        -webkit-mask-image: radial-gradient(48% 40% at 38% 46%, #000 0%, rgba(0, 0, 0, .55) 46%, transparent 78%);
+        mask-image: radial-gradient(48% 40% at 38% 46%, #000 0%, rgba(0, 0, 0, .55) 46%, transparent 78%);
+        animation: flock 74s ease-in-out infinite alternate; }
+.fx-b { left: 26vw; top: 2vh; width: 66vw; height: 56vh; opacity: .75;
+        background-image: radial-gradient(rgba(12, 10, 20, .9) .9px, transparent 1.4px); background-size: 7px 7px;
+        -webkit-mask-image: radial-gradient(42% 46% at 62% 40%, #000 0%, rgba(0, 0, 0, .5) 42%, transparent 76%);
+        mask-image: radial-gradient(42% 46% at 62% 40%, #000 0%, rgba(0, 0, 0, .5) 42%, transparent 76%);
+        animation: flock 53s ease-in-out infinite alternate-reverse; }
+@keyframes flock { from { transform: translate(0, 0) scale(1) rotate(0deg); }
+                   to { transform: translate(9vw, 7vh) scale(1.18) rotate(5deg); } }
+/* treeline, hills and two sagging telegraph wires */
+.fx-c { left: 0; right: 0; bottom: 0; width: 100%; height: 30vh;
+        background: linear-gradient(#1c1620, #0a0a10 62%);
+        clip-path: polygon(0 46%, 3% 30%, 6% 42%, 10% 22%, 14% 38%, 18% 18%, 23% 36%, 27% 26%, 32% 40%, 36% 20%,
+                   41% 34%, 46% 24%, 51% 40%, 56% 22%, 61% 36%, 66% 26%, 71% 42%, 76% 24%, 81% 38%, 86% 28%,
+                   91% 44%, 96% 30%, 100% 44%, 100% 100%, 0 100%); }
+.fx-c::before { content: ""; position: absolute; left: -2%; right: -2%; top: 8%; height: 90px;
+        border-top: 2px solid rgba(10, 10, 16, .85); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.fx-c::after { content: ""; position: absolute; left: -2%; right: -2%; top: 14%; height: 120px;
+        border-top: 2px solid rgba(10, 10, 16, .7); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+/* a few early stars */
+.fx-over { opacity: .55; background-image:
+  radial-gradient(1px 1px at 14% 9%, rgba(255, 255, 255, .8), transparent 60%),
+  radial-gradient(1px 1px at 33% 17%, rgba(255, 255, 255, .5), transparent 60%),
+  radial-gradient(1.2px 1.2px at 58% 7%, rgba(255, 255, 255, .7), transparent 60%),
+  radial-gradient(1px 1px at 72% 21%, rgba(255, 255, 255, .45), transparent 60%),
+  radial-gradient(1px 1px at 88% 12%, rgba(255, 255, 255, .65), transparent 60%),
+  radial-gradient(1px 1px at 47% 27%, rgba(255, 255, 255, .4), transparent 60%); }
+
+/* a single starling as the mark */
+.brand-mark { background: transparent; color: transparent; box-shadow: none; }
+.brand-mark::after { content: ""; display: block; width: 22px; height: 12px; background: #0a0a10;
+                     clip-path: polygon(100% 44%, 40% 0, 52% 46%, 0 92%, 44% 66%); transform: rotate(-8deg); }
+.brand-name { font-family: var(--font-display); font-weight: 400; font-size: 18px; }
+.brand-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .2em; font-size: 9px; color: #d9a466; }
+.nav-label { font-family: var(--font-mono); letter-spacing: .26em; font-size: 9.5px; }
+.nav-item { font-style: italic; font-family: var(--font-display); font-size: 14.5px; }
+.nav-item.active { background: rgba(217, 164, 102, .16); border-color: rgba(217, 164, 102, .3); color: #ecc79a; }
+.nav-count { color: #d9a466; }
+.side-card { background: rgba(255, 255, 255, .06); }
+.avatar { background: rgba(217, 164, 102, .2); color: #ecc79a; }
+
+.page-title { font-style: italic; text-shadow: 0 2px 18px rgba(5, 6, 12, .6); white-space: nowrap; }
+.page-sub { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; }
+
+.btn { border-radius: 999px; }
+.btn-primary { background: rgba(217, 164, 102, .22); color: #f0d0a8; border-color: rgba(217, 164, 102, .55); }
+.btn-primary:hover { background: rgba(217, 164, 102, .34); filter: none; }
+.btn-ghost { background: rgba(255, 255, 255, .06); backdrop-filter: var(--blur); }
+.input { background: rgba(10, 10, 16, .45); border-radius: 999px; }
+.tabs { background: rgba(10, 10, 16, .4); border-radius: 999px; }
+.tab { border-radius: 999px; }
+.tab.active { background: rgba(217, 164, 102, .22); color: #f0d0a8; box-shadow: none; }
+
+/* KPI values get the amber italic suffix treatment; a faint flock smudge sits behind each */
+.kpi::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 180px; height: 130px; opacity: .3;
+               background-image: radial-gradient(rgba(10, 10, 16, .9) 1px, transparent 1.5px); background-size: 9px 9px;
+               -webkit-mask-image: radial-gradient(closest-side, #000, transparent 75%);
+               mask-image: radial-gradient(closest-side, #000, transparent 75%); }
+.kpi > * { position: relative; }
+.kpi-value { font-family: var(--font-display); font-weight: 400; color: #f4ece2; }
+.kpi-label { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .18em; }
+.kpi-delta { color: #d9a466; }
+.spark-line { stroke: #d9a466; stroke-width: 1.5; }
+
+.panel-title { font-family: var(--font-display); font-weight: 400; font-size: 17px; }
+.panel-sub { font-style: italic; font-family: var(--font-display); font-size: 13px; }
+.chart-grid line { stroke: rgba(255, 255, 255, .08); }
+.chart-area { fill: rgba(217, 164, 102, .14); }
+.chart-line { stroke: #d9a466; }
+.chart-line-2 { stroke: #9a93c4; stroke-dasharray: 3 6; }
+.chart-dot { fill: #0a0a10; stroke: #d9a466; }
+.chart-x, .bar-val, .col-sum { font-family: var(--font-mono); }
+
+.bar-track { height: 3px; background: rgba(255, 255, 255, .12); }
+.bar { background: rgba(236, 228, 220, .5); }
+.bar-accent { background: #d9a466; }
+.bar-label { font-style: italic; font-family: var(--font-display); font-size: 13.5px; color: var(--ink-2); }
+
+.table th { font-family: var(--font-mono); font-size: 9.5px; }
+.table strong { font-family: var(--font-display); font-weight: 400; font-size: 15px; }
+.table tbody tr:hover { background: rgba(217, 164, 102, .09); }
+.tag { border-color: currentColor; font-weight: 500; }
+.tag-neutral { border-color: var(--line); }
+.feed-dot { width: 8px; height: 5px; border-radius: 0; background: #ece4dc; box-shadow: none;
+            clip-path: polygon(100% 44%, 40% 0, 52% 46%, 0 92%, 44% 66%); }
+.check { border-radius: 50%; border-color: rgba(236, 228, 220, .4); }
+.task.done .check { background: #d9a466; border-color: #d9a466; }
+
+.col { background: rgba(10, 10, 16, .4); backdrop-filter: var(--blur); }
+.col-title { font-family: var(--font-mono); font-weight: 500; letter-spacing: .18em; font-size: 11px; }
+.deal-name { font-family: var(--font-display); font-weight: 400; font-size: 15.5px; }
+.deal-co { font-style: italic; }
+.deal-hot { border-color: rgba(217, 164, 102, .6); box-shadow: var(--shadow), 0 0 26px -10px rgba(217, 164, 102, .7); }
+.progress { height: 3px; background: rgba(255, 255, 255, .12); }
+.progress > i { background: #d9a466; }
+.pager, .pager-info { font-family: var(--font-mono); font-size: 11px; }
+.stylebar { background: rgba(13, 15, 20, .8); backdrop-filter: var(--blur); }
+
+@media (prefers-reduced-motion: reduce) { .fx-a, .fx-b { animation: none; } }

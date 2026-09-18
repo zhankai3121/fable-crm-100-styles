@@ -1,0 +1,174 @@
+/* 062 · The Harmonograph — Victorian Pendulum Drawing Machine
+   Mahogany bed (#2c1810 → #26140b → #150a05) with a brass glow; the sidebar is an engraved brass
+   control plate (#b78f3c → #8a6620 → #6e4f16) with pale sub-plates, while every panel is a smoked
+   glass plate (#0d0f14) carrying a faint brass graticule and glowing phosphor #8ef7c3 traces. */
+
+:root {
+  --bg: #26140b;
+  --surface: #0d0f14;
+  --surface-2: #141720;
+  --side-bg: #8a6620;
+  --side-ink: #2f2008;
+  --ink: #f2e9d2;
+  --ink-2: rgba(242, 233, 210, .74);
+  --ink-3: rgba(201, 162, 74, .72);
+  --line: rgba(201, 162, 74, .3);
+  --accent: #8ef7c3;
+  --accent-ink: #07080c;
+  --accent-2: #c9a24a;
+  --accent-soft: rgba(142, 247, 195, .14);
+  --ok: #8ef7c3; --warn: #ffc46b; --danger: #ff7ab8; --info: #6fd7ff;
+  --ok-soft: rgba(142, 247, 195, .13); --warn-soft: rgba(255, 196, 107, .14);
+  --danger-soft: rgba(255, 122, 184, .14); --info-soft: rgba(111, 215, 255, .13);
+  --font-body: Georgia, "Iowan Old Style", Palatino, "Times New Roman", serif;
+  --font-display: Georgia, "Iowan Old Style", Palatino, serif;
+  --font-mono: "Courier New", Courier, ui-monospace, monospace;
+  --fs: 13.5px;
+  --title-size: 32px; --title-weight: 400; --title-tracking: .18em; --title-case: uppercase;
+  --label-case: uppercase; --label-tracking: .2em;
+  --kpi-size: 32px;
+  --radius: 4px; --radius-sm: 3px; --radius-pill: 999px;
+  --border-w: 1px;
+  --shadow: 0 16px 34px -22px #000, inset 0 0 0 1px rgba(201, 162, 74, .18);
+  --shadow-hover: 0 20px 40px -20px #000, inset 0 0 0 1px rgba(201, 162, 74, .45);
+  --pad: 17px; --gap: 15px; --side-w: 244px;
+  --chart-stroke: 2;
+}
+
+/* mahogany grain, brass glow from above, a faint Lissajous ghost on the desk */
+body { background: linear-gradient(180deg, #3a2114 0%, #2c1810 35%, #26140b 70%, #150a05 100%); }
+.fx-a { inset: 0; opacity: .5;
+        background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .3) 0 2px, transparent 2px 9px,
+                    rgba(201, 162, 74, .05) 9px 10px, transparent 10px 19px); }
+.fx-b { left: 8%; top: -28vh; width: 84%; height: 74vh; filter: blur(60px); opacity: .5;
+        background: radial-gradient(closest-side, rgba(241, 217, 138, .38), transparent 74%); }
+.fx-c { right: -12vw; bottom: -18vh; width: 70vmax; height: 70vmax; opacity: .12; filter: blur(.5px);
+        background: repeating-radial-gradient(ellipse 60% 40% at 50% 50%, transparent 0 16px, rgba(142, 247, 195, .5) 16px 17px);
+        animation: harmo-decay 46s ease-in-out infinite alternate; }
+@keyframes harmo-decay { from { transform: rotate(0deg) scale(.94); } to { transform: rotate(16deg) scale(1.06); } }
+.fx-over { background: radial-gradient(120% 90% at 50% 35%, transparent 52%, rgba(10, 5, 2, .6) 100%); }
+
+/* the brass control plate */
+.sidebar { border-right: 2px solid #4a3410;
+  background: linear-gradient(180deg, #c9a24a 0%, #b78f3c 14%, #8a6620 58%, #6e4f16 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 240, 190, .5), 4px 0 20px -8px #000; }
+.brand { border-bottom: 1px solid rgba(74, 52, 16, .5); }
+.brand-mark { background: linear-gradient(180deg, #3b2a08, #221804); color: #f1d98a; border: 1px solid #d8c48a;
+              font-family: var(--font-display); font-weight: 400;
+              box-shadow: inset 0 1px 0 rgba(241, 217, 138, .4); }
+.brand-name { color: #2f2008; text-transform: uppercase; letter-spacing: .18em; font-size: 12px; font-weight: 400;
+              text-shadow: 0 1px 0 rgba(255, 244, 205, .55); }
+.brand-sub { color: #5a4212; font-style: italic; }
+.nav-label { color: #5a4212; font-size: 9px; text-shadow: 0 1px 0 rgba(255, 244, 205, .45); }
+/* nav items are engraved pale-brass sub-plates */
+.nav-item { border-radius: 3px; color: #2f2008; letter-spacing: .04em;
+            background: linear-gradient(180deg, #d8c48a, #c2ab68); border: 1px solid #6e5216;
+            box-shadow: inset 0 1px 0 rgba(255, 250, 220, .6); margin-bottom: 1px; }
+.nav-item:hover { background: linear-gradient(180deg, #e4d29c, #cdb677); }
+.nav-item.active { background: linear-gradient(180deg, #3b2a08, #221804); color: #f1d98a; border-color: #4a3410;
+                   box-shadow: inset 0 1px 3px rgba(0, 0, 0, .7); font-weight: 400; }
+.nav-count { color: #5a4212; font-size: 11px; }
+.nav-item.active .nav-count { color: #c9a24a; }
+.side-card { background: linear-gradient(180deg, #d8c48a, #c2ab68); border-color: #6e5216;
+             box-shadow: inset 0 1px 0 rgba(255, 250, 220, .6); }
+.side-card-name { color: #2f2008; } .side-card-role { color: #5a4212; }
+.avatar { background: #3b2a08; color: #f1d98a; border: 1px solid #c9a24a; font-family: var(--font-display); }
+
+.topbar { border-bottom: 1px solid rgba(201, 162, 74, .3); margin-bottom: 18px; }
+.page-title { color: #f1d98a; white-space: nowrap;
+              text-shadow: 0 2px 0 rgba(0, 0, 0, .7), 0 0 18px rgba(241, 217, 138, .25); }
+.page-sub { font-style: italic; color: rgba(242, 233, 210, .6); font-size: 12.5px; letter-spacing: .01em; }
+.page-sub::before { content: "x(t) = Σ Aᵢ sin(fᵢt + φᵢ)·e^(−dᵢt) — "; font-family: var(--font-mono);
+                    font-style: normal; font-size: 10.5px; color: var(--accent-2); }
+.input { border-radius: 3px; background: #07080c; border-color: rgba(201, 162, 74, .3);
+         box-shadow: inset 0 2px 6px rgba(0, 0, 0, .8); font-family: var(--font-mono); font-size: 12px; }
+.btn { border-radius: 3px; text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 400;
+       font-family: var(--font-display); }
+.btn-primary { background: linear-gradient(180deg, #8e2323, #5e1414); border-color: #3a0c0c; color: #f4e2c8;
+               box-shadow: inset 0 1px 0 rgba(255, 190, 170, .3), 0 3px 0 #2a0808; }
+.btn-primary:hover { filter: brightness(1.15); }
+.btn-primary:active { box-shadow: inset 0 1px 0 rgba(255, 190, 170, .2), 0 1px 0 #2a0808; }
+.btn-ghost { background: linear-gradient(180deg, #4a3a1a, #2e2410); border-color: #6e5216; color: #e6d9b4;
+             box-shadow: inset 0 1px 0 rgba(241, 217, 138, .25), 0 2px 0 #1a1408; }
+.btn-ghost:hover { border-color: #c9a24a; color: #f1d98a; }
+.link { color: var(--accent-2); text-transform: uppercase; letter-spacing: .14em; font-size: 10px; }
+
+/* smoked glass plates with a brass graticule and four screw heads */
+.panel { position: relative; background:
+    radial-gradient(120% 100% at 50% 40%, #141720 0%, #0b0d12 60%, #07080c 100%); }
+.panel-chart::before { content: ""; position: absolute; inset: 8px; pointer-events: none; opacity: .5;
+  background:
+    repeating-radial-gradient(circle at 50% 55%, transparent 0 44px, rgba(201, 162, 74, .16) 44px 45px),
+    linear-gradient(90deg, transparent calc(50% - .5px), rgba(201, 162, 74, .14) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+    linear-gradient(180deg, transparent calc(50% - .5px), rgba(201, 162, 74, .14) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)); }
+.panel-chart::after { content: "SMOKED GLASS PLATE · No. 7"; position: absolute; left: 0; right: 0; bottom: 5px;
+  text-align: center; font-size: 8px; letter-spacing: .3em; color: rgba(201, 162, 74, .5); }
+.panel-chart { padding-bottom: 26px; }
+.panel > * { position: relative; }
+.panel-title { color: #f1d98a; font-weight: 400; text-transform: uppercase; letter-spacing: .18em; font-size: 11.5px;
+               text-shadow: 0 1px 0 rgba(0, 0, 0, .8); }
+.panel-sub { font-style: italic; color: rgba(201, 162, 74, .7); }
+.tabs { border-radius: 3px; background: #07080c; border-color: rgba(201, 162, 74, .3); }
+.tab { border-radius: 2px; text-transform: uppercase; letter-spacing: .12em; font-size: 9.5px; }
+.tab.active { background: linear-gradient(180deg, #d8c48a, #c2ab68); color: #2f2008; box-shadow: none; }
+.tab.active b { color: #5a4212; }
+
+.kpi { background: radial-gradient(120% 100% at 50% 30%, #141720, #07080c 80%); }
+.kpi::before { content: ""; position: absolute; left: 7px; top: 7px; width: 9px; height: 9px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f6e6b4, #b78f3c 60%, #6e4f16);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .8); }
+.kpi::after { content: ""; position: absolute; right: 7px; bottom: 7px; width: 9px; height: 9px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f6e6b4, #b78f3c 60%, #6e4f16);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .8); }
+.kpi > * { position: relative; }
+.spark { position: absolute; }
+.kpi-label { color: rgba(201, 162, 74, .8); font-size: 9px; }
+.kpi-value { color: #8ef7c3; font-weight: 400; text-shadow: 0 0 14px rgba(142, 247, 195, .55); letter-spacing: -.01em; }
+.kpi:nth-child(2) .kpi-value { color: #6fd7ff; text-shadow: 0 0 14px rgba(111, 215, 255, .5); }
+.kpi:nth-child(3) .kpi-value { color: #ff7ab8; text-shadow: 0 0 14px rgba(255, 122, 184, .5); }
+.kpi:nth-child(4) .kpi-value { color: #ffc46b; text-shadow: 0 0 14px rgba(255, 196, 107, .5); }
+.kpi-delta { font-family: var(--font-mono); }
+.spark-line { stroke: #8ef7c3; filter: drop-shadow(0 0 5px rgba(142, 247, 195, .9)); }
+.kpi:nth-child(2) .spark-line { stroke: #6fd7ff; filter: drop-shadow(0 0 5px rgba(111, 215, 255, .8)); }
+.kpi:nth-child(3) .spark-line { stroke: #ff7ab8; filter: drop-shadow(0 0 5px rgba(255, 122, 184, .8)); }
+.kpi:nth-child(4) .spark-line { stroke: #ffc46b; filter: drop-shadow(0 0 5px rgba(255, 196, 107, .8)); }
+
+.chart-grid line { stroke: rgba(201, 162, 74, .16); }
+.chart-area { fill: rgba(142, 247, 195, .07); }
+.chart-line { stroke: #8ef7c3; filter: drop-shadow(0 0 7px rgba(142, 247, 195, .85)); }
+.chart-line-2 { stroke: #ff7ab8; stroke-width: 1.2; stroke-dasharray: 4 5; filter: drop-shadow(0 0 5px rgba(255, 122, 184, .6)); }
+.chart-dot { fill: #07080c; stroke: #f2e9d2; filter: drop-shadow(0 0 9px #8ef7c3); }
+.chart-x, .bar-val, .col-sum, .pager-info { font-family: var(--font-mono); font-size: 11px; color: rgba(201, 162, 74, .8); }
+.swatch { border-radius: 50%; box-shadow: 0 0 8px rgba(142, 247, 195, .7); }
+.swatch-2 { background: #ff7ab8; box-shadow: 0 0 8px rgba(255, 122, 184, .7); }
+.bar-track { height: 7px; background: #07080c; box-shadow: inset 0 1px 4px rgba(0, 0, 0, .9); }
+.bar { background: linear-gradient(90deg, rgba(111, 215, 255, .35), #6fd7ff); box-shadow: 0 0 10px rgba(111, 215, 255, .4); }
+.bar-accent { background: linear-gradient(90deg, rgba(142, 247, 195, .4), #8ef7c3); box-shadow: 0 0 12px rgba(142, 247, 195, .6); }
+.bar-label { font-style: italic; color: rgba(242, 233, 210, .74); }
+
+.table th { color: rgba(201, 162, 74, .8); font-size: 9px; }
+.table td { border-bottom-color: rgba(201, 162, 74, .14); }
+.table tbody tr:hover { background: rgba(201, 162, 74, .08); }
+.table strong { color: #f2e9d2; font-weight: 400; font-size: 14.5px; }
+.tag { border-color: currentColor; text-transform: uppercase; letter-spacing: .12em; font-size: 9px; }
+.tag-neutral { border-color: var(--line); }
+.feed-dot { background: #8ef7c3; box-shadow: 0 0 10px rgba(142, 247, 195, .8); }
+.feed-item::before { background: rgba(201, 162, 74, .2); }
+.feed-item time { font-family: var(--font-mono); font-size: 10.5px; }
+.check { border-radius: 50%; border-color: rgba(201, 162, 74, .5); }
+.task.done .check { background: #8ef7c3; border-color: #8ef7c3; color: #07080c; }
+
+.col { background: rgba(13, 15, 20, .72); border-color: rgba(201, 162, 74, .24); }
+.col-title { color: #f1d98a; font-weight: 400; font-size: 11px; }
+.col-count { background: linear-gradient(180deg, #d8c48a, #c2ab68); color: #2f2008; }
+.deal { background: radial-gradient(120% 100% at 50% 20%, #141720, #07080c 85%); }
+.deal-name { color: #f2e9d2; font-weight: 400; font-size: 15px; }
+.deal-co { font-style: italic; }
+.deal-amt { color: #8ef7c3; }
+.deal-hot { border-color: #ff7ab8; box-shadow: var(--shadow), 0 0 22px -8px rgba(255, 122, 184, .8); }
+.progress { background: #07080c; }
+.progress > i { background: linear-gradient(90deg, #6fd7ff, #8ef7c3); box-shadow: 0 0 10px rgba(142, 247, 195, .6); }
+.pager { border-top-color: rgba(201, 162, 74, .2); }
+.stylebar { background: linear-gradient(180deg, #d8c48a, #c2ab68); border-color: #6e5216; color: #2f2008; }
+
+@media (prefers-reduced-motion: reduce) { .fx-c { animation: none; } }

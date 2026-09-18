@@ -1,0 +1,126 @@
+/* 029 · Jumpgate — Hyperspace Warp Tunnel
+   Pure black, a blinding core bloom at the vanishing point, star streaks raking outward and
+   octagonal wireframe rings rushing past. Chrome is a thin monospace flight HUD: 1px electric-blue
+   plates with corner brackets, ultralight wide-tracked titles, scanlines and letterbox bars. */
+
+:root {
+  --bg: #000000;
+  --surface: rgba(4, 10, 22, .74);
+  --surface-2: rgba(8, 18, 36, .7);
+  --side-bg: rgba(0, 0, 0, .68);
+  --side-ink: #7fc4ff;
+  --ink: #f4f8ff;
+  --ink-2: #a8ccf5;
+  --ink-3: #5b7fb5;
+  --line: rgba(61, 139, 255, .3);
+  --accent: #3d8bff;
+  --accent-ink: #00060f;
+  --accent-2: #8a5cff;
+  --accent-soft: rgba(61, 139, 255, .16);
+  --ok: #37e0a0; --warn: #ffc24d; --danger: #ff4d6a; --info: #7fc4ff;
+  --ok-soft: rgba(55, 224, 160, .14); --warn-soft: rgba(255, 194, 77, .14);
+  --danger-soft: rgba(255, 77, 106, .16); --info-soft: rgba(127, 196, 255, .14);
+  --font-body: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-display: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs: 12.5px;
+  --title-size: 26px; --title-weight: 200; --title-tracking: .5em; --title-case: uppercase;
+  --label-tracking: .2em;
+  --kpi-size: 34px;
+  --radius: 2px; --radius-sm: 2px; --radius-pill: 2px;
+  --border-w: 1px;
+  --shadow: 0 0 0 1px rgba(61, 139, 255, .08), 0 18px 40px -22px rgba(61, 139, 255, .5);
+  --shadow-hover: 0 0 0 1px rgba(61, 139, 255, .45), 0 0 28px -10px rgba(61, 139, 255, .9);
+  --chart-stroke: 1.6;
+}
+
+body { background: #000; }
+
+/* core bloom, star streaks, octagonal rings wrapping toward the camera */
+.fx-a { left: 50%; top: 50%; width: 70vmin; height: 70vmin; margin: -35vmin 0 0 -35vmin; border-radius: 50%; filter: blur(40px);
+        background: radial-gradient(circle, rgba(244, 248, 255, .85) 0 8%, rgba(61, 139, 255, .5) 26%, transparent 66%);
+        animation: bloom 6s ease-in-out infinite alternate; }
+.fx-b { left: 50%; top: 50%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; opacity: .5;
+        background: repeating-conic-gradient(from 0deg, transparent 0 .5deg, rgba(127, 196, 255, .5) .5deg .75deg,
+                    transparent .75deg 1.7deg, rgba(138, 92, 255, .4) 1.7deg 1.95deg, transparent 1.95deg 3.4deg);
+        -webkit-mask-image: radial-gradient(circle, transparent 3%, #000 12%, transparent 40%);
+        mask-image: radial-gradient(circle, transparent 3%, #000 12%, transparent 40%);
+        animation: warp 7s linear infinite; }
+.fx-c { left: 50%; top: 50%; width: 46vmin; height: 46vmin; margin: -23vmin 0 0 -23vmin; }
+.fx-c::before, .fx-c::after, .fx::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46vmin; height: 46vmin;
+        margin: -23vmin 0 0 -23vmin; border: 1px solid rgba(61, 139, 255, .55); box-shadow: 0 0 18px rgba(61, 139, 255, .5);
+        animation: ring 6s linear infinite; }
+.fx-c::after { transform: rotate(45deg); animation-delay: -2s; border-color: rgba(138, 92, 255, .5); }
+.fx::after { animation-delay: -4s; }
+@keyframes bloom { to { transform: scale(1.3); opacity: .75; } }
+@keyframes warp { to { transform: rotate(6deg) scale(1.5); opacity: .12; } }
+@keyframes ring { from { transform: rotate(0deg) scale(.18); opacity: 0; } 18% { opacity: .9; } to { transform: rotate(22deg) scale(3.4); opacity: 0; } }
+.fx-over { background-image:
+    linear-gradient(180deg, #000 0 2vh, transparent 3.2vh),
+    linear-gradient(0deg, #000 0 2vh, transparent 3.2vh),
+    radial-gradient(80% 70% at 50% 50%, transparent 40%, rgba(0, 0, 0, .8) 100%),
+    repeating-linear-gradient(180deg, rgba(127, 196, 255, .07) 0 1px, transparent 1px 3px); }
+
+.sidebar { border-right-color: rgba(61, 139, 255, .28); }
+.brand-mark { border-radius: 0; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+              background: #3d8bff; color: #00060f; font-weight: 700; }
+.brand-name { font-weight: 300; letter-spacing: .28em; text-transform: uppercase; font-size: 12px; }
+.brand-sub { letter-spacing: .16em; text-transform: uppercase; font-size: 9px; color: var(--ink-3); }
+.nav-item { text-transform: uppercase; letter-spacing: .12em; font-size: 11px; }
+.nav-item:hover { background: rgba(61, 139, 255, .1); }
+.nav-item.active { background: rgba(61, 139, 255, .14); border-color: rgba(61, 139, 255, .5); color: #7fc4ff;
+                   box-shadow: inset 2px 0 0 #3d8bff; }
+.side-card { background: rgba(4, 10, 22, .7); }
+.avatar { border-radius: 2px; background: rgba(61, 139, 255, .18); color: #7fc4ff; }
+
+.page-title { color: #f4f8ff; text-shadow: 0 0 18px rgba(61, 139, 255, .8); white-space: nowrap; }
+.page-sub { text-transform: uppercase; letter-spacing: .18em; font-size: 10.5px; color: #5b7fb5; }
+.page-sub::before { content: "▸ drive: "; color: var(--accent); }
+.btn { text-transform: uppercase; letter-spacing: .14em; font-size: 11px; }
+.btn-primary { background: rgba(61, 139, 255, .18); color: #cfe4ff; border-color: #3d8bff; box-shadow: 0 0 20px -6px rgba(61, 139, 255, .9); }
+.btn-primary:hover { background: #3d8bff; color: #00060f; filter: none; }
+.btn-ghost { background: transparent; }
+.input { background: rgba(8, 18, 36, .8); }
+
+/* HUD plates with corner brackets */
+.panel, .kpi, .deal { position: relative; }
+.panel::before, .panel::after { content: ""; position: absolute; width: 13px; height: 13px; border: 1px solid #3d8bff; }
+.panel::before { left: -1px; top: -1px; border-right: 0; border-bottom: 0; }
+.panel::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
+.kpi::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 1px;
+               background: linear-gradient(90deg, #3d8bff, transparent 70%); }
+.kpi-label { letter-spacing: .22em; color: #5b7fb5; }
+.kpi-value { font-weight: 200; letter-spacing: .02em; text-shadow: 0 0 16px rgba(61, 139, 255, .7); }
+.kpi-delta.up { color: var(--ok); } .kpi-delta.down { color: var(--danger); }
+.spark-line { stroke: #7fc4ff; stroke-width: 1.3; filter: drop-shadow(0 0 5px rgba(61, 139, 255, .9)); }
+
+.panel-title { font-weight: 300; text-transform: uppercase; letter-spacing: .22em; font-size: 12px; color: #cfe4ff; }
+.panel-sub { text-transform: uppercase; letter-spacing: .1em; font-size: 10px; }
+.tabs { background: rgba(8, 18, 36, .8); }
+.tab { text-transform: uppercase; letter-spacing: .12em; font-size: 10.5px; }
+.tab.active { background: rgba(61, 139, 255, .22); color: #cfe4ff; box-shadow: none; }
+.chart-grid line { stroke: rgba(61, 139, 255, .16); stroke-dasharray: 1 5; }
+.chart-area { fill: rgba(61, 139, 255, .1); }
+.chart-line { stroke: #7fc4ff; filter: drop-shadow(0 0 6px rgba(61, 139, 255, 1)); }
+.chart-line-2 { stroke: #8a5cff; stroke-width: 1; stroke-dasharray: 2 4; }
+.chart-dot { fill: #000; stroke: #f4f8ff; stroke-width: 1.6; filter: drop-shadow(0 0 8px #7fc4ff); }
+.bar-track { height: 6px; background: rgba(61, 139, 255, .12); border-radius: 0; }
+.bar { background: linear-gradient(90deg, rgba(61, 139, 255, .4), #3d8bff); border-radius: 0; }
+.bar-accent { background: linear-gradient(90deg, #3d8bff, #f4f8ff); box-shadow: 0 0 12px rgba(127, 196, 255, .8); }
+.bar-label { text-transform: uppercase; letter-spacing: .1em; font-size: 10.5px; }
+
+.table th { letter-spacing: .18em; color: #5b7fb5; border-bottom-color: rgba(61, 139, 255, .35); }
+.table td { border-bottom-color: rgba(61, 139, 255, .14); }
+.table tbody tr:hover { background: rgba(61, 139, 255, .1); }
+.tag { border-color: currentColor; text-transform: uppercase; letter-spacing: .1em; font-size: 10px; }
+.feed-item::before { background: rgba(61, 139, 255, .3); }
+.feed-dot { border-radius: 0; background: #3d8bff; box-shadow: 0 0 10px #3d8bff; }
+.check { border-radius: 0; border-color: rgba(61, 139, 255, .6); }
+.col { background: rgba(4, 10, 22, .6); border-color: rgba(61, 139, 255, .22); }
+.col-title { letter-spacing: .2em; font-weight: 400; font-size: 11px; color: #7fc4ff; }
+.deal-hot { border-color: #8a5cff; box-shadow: 0 0 24px -8px rgba(138, 92, 255, .9); }
+.progress { background: rgba(61, 139, 255, .14); border-radius: 0; }
+.progress > i { background: linear-gradient(90deg, #3d8bff, #7fc4ff); border-radius: 0; }
+.stylebar { background: rgba(4, 10, 22, .85); }
+
+@media (prefers-reduced-motion: reduce) { .fx-a, .fx-b, .fx-c::before, .fx-c::after, .fx::after { animation: none; } }

@@ -1,0 +1,133 @@
+/* 064 · Sahel Meridian — Desert Dunes at Golden Hour
+   A sunset sky (#5d8fb5 → #e8b86b → #f8dca4) with six graduated dune ridges drifting in
+   parallax and a #fff6d2 sun low in the west; panels are warm rust glass with cream hairlines,
+   type is a wide-tracked Iowan Old Style serif, data is drawn in sand tones. */
+
+:root {
+  --bg: #f8dca4;
+  --surface: rgba(110, 59, 36, .74);
+  --surface-2: rgba(70, 36, 22, .42);
+  --side-bg: rgba(62, 32, 20, .82);
+  --side-ink: rgba(248, 220, 164, .74);
+  --ink: #fdf1d8;
+  --ink-2: rgba(253, 241, 216, .8);
+  --ink-3: rgba(241, 217, 168, .58);
+  --line: rgba(248, 220, 164, .26);
+  --accent: #f1d9a8;
+  --accent-ink: #4a2517;
+  --accent-2: #e8b86b;
+  --accent-soft: rgba(241, 217, 168, .2);
+  --ok: #d7e7a8; --warn: #f6b975; --danger: #ef8a5a; --info: #a9c6e0;
+  --ok-soft: rgba(215, 231, 168, .16); --warn-soft: rgba(246, 185, 117, .18);
+  --danger-soft: rgba(239, 138, 90, .18); --info-soft: rgba(169, 198, 224, .16);
+  --font-body: ui-sans-serif, system-ui, "Helvetica Neue", Helvetica, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs: 13.5px;
+  --title-size: 27px; --title-weight: 400; --title-tracking: .3em; --title-case: uppercase;
+  --label-case: uppercase; --label-tracking: .2em;
+  --kpi-size: 30px;
+  --radius: 14px; --radius-sm: 9px;
+  --shadow: 0 1px 0 rgba(248,220,164,.18) inset, 0 22px 44px -26px rgba(52,24,12,.9);
+  --shadow-hover: 0 1px 0 rgba(248,220,164,.28) inset, 0 28px 50px -22px rgba(52,24,12,.95);
+  --blur: blur(14px) saturate(120%);
+  --chart-stroke: 2;
+}
+
+body { background: linear-gradient(180deg, #5d8fb5 0%, #8fa8b4 22%, #e8b86b 58%, #f8dca4 100%); }
+
+/* sun low in the west + horizon haze */
+.fx::before { content: ""; position: absolute; left: 40%; top: -10%; width: 210px; height: 210px; border-radius: 50%;
+              background: radial-gradient(circle, #fff6d2 0 26%, rgba(255,226,150,.65) 42%, rgba(255,196,110,0) 72%);
+              filter: blur(6px); animation: sun-sink 60s ease-in-out infinite alternate; }
+.fx::after { content: ""; position: absolute; left: -10%; right: -10%; top: 46%; height: 16vh; filter: blur(26px);
+             background: linear-gradient(180deg, rgba(255,246,210,0), rgba(255,232,178,.6), rgba(255,246,210,0)); }
+
+/* six dune ridges, palest at the back, deep rust at the front */
+.fx-a, .fx-b, .fx-c { left: -14vw; width: 128vw; border-radius: 52% 48% 0 0 / 100% 100% 0 0; }
+.fx-a { height: 44vh; bottom: 30vh; background: #f1d9a8; box-shadow: 0 -2px 0 rgba(255,246,210,.7);
+        animation: drift-far 90s ease-in-out infinite alternate; }
+.fx-a::before { content: ""; position: absolute; left: -6%; right: 22%; bottom: -12vh; height: 40vh; background: #e4b982;
+                border-radius: 60% 40% 0 0 / 100% 100% 0 0; }
+.fx-b { height: 40vh; bottom: 15vh; background: #d59b62; box-shadow: 0 -2px 0 rgba(255,232,178,.6);
+        animation: drift-mid 70s ease-in-out infinite alternate; }
+.fx-b::before { content: ""; position: absolute; left: 26%; right: -16%; bottom: -14vh; height: 38vh; background: #bd7a48;
+                border-radius: 44% 56% 0 0 / 100% 100% 0 0; }
+.fx-c { height: 34vh; bottom: -2vh; background: #9a5a35; box-shadow: 0 -2px 0 rgba(255,214,150,.5);
+        animation: drift-near 52s ease-in-out infinite alternate; }
+.fx-c::before { content: ""; position: absolute; left: -20%; right: 14%; bottom: -18vh; height: 34vh; background: #6e3b24;
+                border-radius: 58% 42% 0 0 / 100% 100% 0 0; }
+@keyframes sun-sink { to { transform: translate(-22vw, 34vh) scale(.82); opacity: .55; } }
+@keyframes drift-far { to { transform: translateX(3vw); } }
+@keyframes drift-mid { to { transform: translateX(-4vw); } }
+@keyframes drift-near { to { transform: translateX(5vw); } }
+
+/* wind-blown sand streaks over the whole frame */
+.fx-over { opacity: .11; background-image: repeating-linear-gradient(101deg, rgba(255,246,210,.9) 0 2px, transparent 2px 9px,
+             rgba(255,246,210,.5) 9px 10px, transparent 10px 30px); background-size: 320px 100%; animation: sand 9s linear infinite; }
+@keyframes sand { to { background-position: 320px 0; } }
+
+.sidebar { border-right-color: rgba(248,220,164,.2); backdrop-filter: blur(16px) saturate(120%); }
+.brand-mark { border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff6d2, #e8b86b 60%, #bd7a48);
+              color: #4a2517; font-family: var(--font-display); box-shadow: 0 0 22px rgba(255,226,150,.5); }
+.brand-name { font-family: var(--font-display); font-weight: 400; letter-spacing: .16em; text-transform: uppercase; font-size: 13px; }
+.brand-sub { letter-spacing: .24em; text-transform: uppercase; font-size: 9px; }
+.nav-item { letter-spacing: .06em; }
+.nav-item.active { background: linear-gradient(90deg, rgba(248,220,164,.28), rgba(248,220,164,.06)); color: #fdf1d8; border-color: rgba(248,220,164,.3); }
+.side-card { background: rgba(62,32,20,.5); }
+.avatar { background: rgba(241,217,168,.22); color: #fdf1d8; font-family: var(--font-display); }
+
+.page-title { transform: scaleX(1.1); transform-origin: left; white-space: nowrap; color: #fff6e0;
+              text-shadow: 0 2px 18px rgba(74,37,23,.65); }
+.page-sub { letter-spacing: .2em; text-transform: uppercase; font-size: 10.5px; margin-top: 9px; color: rgba(255,246,224,.72); }
+.topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px;
+                 background: linear-gradient(90deg, rgba(255,246,210,.55), rgba(255,246,210,0)); }
+.topbar { position: relative; }
+.input { backdrop-filter: var(--blur); }
+.btn { letter-spacing: .16em; text-transform: uppercase; font-size: 11px; border-radius: 999px; }
+.btn-primary { background: linear-gradient(120deg, #fff6d2, #e8b86b); border: 0; color: #4a2517; box-shadow: 0 10px 26px -14px rgba(255,226,150,.95); }
+.btn-ghost { background: rgba(70,36,22,.5); backdrop-filter: var(--blur); }
+.link { letter-spacing: .12em; text-transform: uppercase; font-size: 11px; }
+
+.kpi::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; pointer-events: none;
+              background: linear-gradient(180deg, transparent, rgba(110,59,36,.4)); }
+.kpi > * { position: relative; z-index: 1; }
+.kpi-label { letter-spacing: .2em; font-size: 10px; }
+.kpi-value { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; }
+.spark-line { stroke: #f8dca4; }
+.kpi:nth-child(2) .spark-line { stroke: #e8b86b; }
+.kpi:nth-child(3) .spark-line { stroke: #ef8a5a; }
+.kpi:nth-child(4) .spark-line { stroke: #d7e7a8; }
+
+.panel-title { font-family: var(--font-display); font-weight: 400; font-size: 17px; letter-spacing: .04em; }
+.panel-sub { letter-spacing: .14em; text-transform: uppercase; font-size: 10px; font-style: italic; }
+.tabs { background: rgba(70,36,22,.5); border-radius: 999px; } .tab { border-radius: 999px; letter-spacing: .08em; }
+.tab.active { background: rgba(248,220,164,.9); color: #4a2517; } .tab.active b { color: #6e3b24; }
+
+.chart-area { fill: rgba(248,220,164,.18); }
+.chart-line { stroke: #fff6d2; filter: drop-shadow(0 0 8px rgba(255,226,150,.65)); }
+.chart-line-2 { stroke: #ef8a5a; stroke-dasharray: 6 6; }
+.chart-dot { fill: #6e3b24; stroke: #fff6d2; }
+.chart-grid line { stroke-dasharray: 2 8; }
+.bar-track { height: 8px; background: rgba(70,36,22,.55); }
+.bar { background: linear-gradient(90deg, #9a5a35, #d59b62); }
+.bar-accent { background: linear-gradient(90deg, #e8b86b, #fff6d2); box-shadow: 0 0 14px rgba(255,226,150,.5); }
+.swatch { background: #fff6d2; } .swatch-2 { background: #ef8a5a; }
+
+.table th { font-size: 9.5px; }
+.table strong { font-family: var(--font-display); font-weight: 400; font-size: 15px; letter-spacing: .02em; }
+.table tbody tr:hover { background: rgba(248,220,164,.08); }
+.tag { border-color: currentColor; letter-spacing: .1em; text-transform: uppercase; font-size: 9.5px; }
+.feed-dot { background: #fff6d2; box-shadow: 0 0 0 3px rgba(255,246,210,.18), 0 0 12px rgba(255,226,150,.8); }
+.check { border-color: rgba(248,220,164,.5); border-radius: 50%; }
+.task.done .check { background: #f1d9a8; border-color: #f1d9a8; color: #4a2517; }
+
+.col { background: rgba(70,36,22,.34); backdrop-filter: var(--blur); }
+.col-title { font-family: var(--font-display); font-weight: 400; letter-spacing: .18em; font-size: 12px; }
+.col-count { background: rgba(248,220,164,.2); color: #fdf1d8; }
+.deal-name { font-family: var(--font-display); font-weight: 400; font-size: 16px; }
+.deal-hot { border-color: #fff6d2; box-shadow: var(--shadow), 0 0 26px -8px rgba(255,226,150,.8); }
+.progress { background: rgba(70,36,22,.6); }
+.progress > i { background: linear-gradient(90deg, #d59b62, #fff6d2); }
+.pager { letter-spacing: .1em; text-transform: uppercase; font-size: 10.5px; }
+.stylebar { background: rgba(70,36,22,.72); backdrop-filter: var(--blur); border-color: var(--line); }

@@ -1,0 +1,139 @@
+/* 090 · Abyssal — Bioluminescent Deep-Sea Scene
+   Bathypelagic black-blue (#04102a → #030b1d → #020611) under a swaying volumetric light shaft,
+   drifting plankton and two additive medusa glows. Panels are barely-there water panes; every
+   accent is emission: cyan #4fe3ff, teal #3fd9c4, ultramarine #6a7dff, violet #a56bff. */
+
+:root {
+  --bg: #020611;
+  --surface: rgba(10, 24, 54, .58);
+  --surface-2: rgba(79, 227, 255, .07);
+  --side-bg: rgba(4, 14, 36, .66);
+  --side-ink: rgba(201, 220, 240, .55);
+  --ink: #dce9f8;
+  --ink-2: rgba(201, 220, 240, .74);
+  --ink-3: rgba(201, 220, 240, .45);
+  --line: rgba(79, 227, 255, .16);
+  --accent: #4fe3ff; --accent-ink: #020611; --accent-2: #6a7dff;
+  --accent-soft: rgba(79, 227, 255, .14);
+  --ok: #3fd9c4; --warn: #ffd27a; --danger: #ff7a9c; --info: #a56bff;
+  --ok-soft: rgba(63, 217, 196, .13); --warn-soft: rgba(255, 210, 122, .13);
+  --danger-soft: rgba(255, 122, 156, .14); --info-soft: rgba(165, 107, 255, .16);
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, "Courier New", monospace;
+  --fs: 13.5px;
+  --title-size: 22px; --title-weight: 200; --title-tracking: .5em; --title-case: uppercase;
+  --label-case: uppercase; --label-tracking: .24em;
+  --kpi-size: 30px;
+  --radius: 16px; --radius-sm: 10px;
+  --shadow: 0 30px 60px -34px #000, inset 0 1px 0 rgba(255, 255, 255, .06);
+  --shadow-hover: 0 34px 66px -30px #000, 0 0 0 1px rgba(79, 227, 255, .35), 0 0 34px -12px rgba(79, 227, 255, .5);
+  --blur: blur(14px) saturate(130%);
+  --pad: 18px;
+  --chart-stroke: 2;
+}
+
+body { background: linear-gradient(180deg, #04102a 0%, #030b1d 52%, #020611 100%); }
+
+/* light shaft, plankton field, two medusa glows */
+.fx-a { left: 22%; top: -12vh; width: 44vw; height: 112vh; opacity: .5; filter: blur(22px);
+        transform-origin: 50% 0; clip-path: polygon(42% 0, 58% 0, 88% 100%, 12% 100%);
+        background: linear-gradient(180deg, rgba(80, 140, 210, .3), rgba(80, 140, 210, .06) 60%, transparent);
+        animation: shaft 26s ease-in-out infinite alternate; }
+.fx-b { inset: 0; opacity: .8; animation: drift 90s linear infinite;
+        background-image:
+          radial-gradient(1.6px 1.6px at 9% 22%, #4fe3ff, transparent 60%), radial-gradient(1.2px 1.2px at 24% 68%, #3fd9c4, transparent 60%),
+          radial-gradient(2px 2px at 38% 14%, #6a7dff, transparent 60%), radial-gradient(1.4px 1.4px at 52% 52%, #4fe3ff, transparent 60%),
+          radial-gradient(1.8px 1.8px at 66% 28%, #a56bff, transparent 60%), radial-gradient(1.2px 1.2px at 79% 74%, #3fd9c4, transparent 60%),
+          radial-gradient(1.6px 1.6px at 88% 36%, #4fe3ff, transparent 60%), radial-gradient(1.3px 1.3px at 96% 82%, #6a7dff, transparent 60%),
+          radial-gradient(1.5px 1.5px at 15% 88%, #4fe3ff, transparent 60%), radial-gradient(1.1px 1.1px at 45% 92%, #a56bff, transparent 60%);
+        background-size: 60% 60%; }
+.fx-c { left: 8%; bottom: 8vh; width: 46vw; height: 46vh; opacity: .75; filter: blur(60px);
+        background: radial-gradient(closest-side, rgba(79, 227, 255, .45), transparent 70%),
+                    radial-gradient(closest-side at 80% 40%, rgba(165, 107, 255, .35), transparent 70%);
+        animation: medusa 30s ease-in-out infinite alternate; }
+@keyframes shaft { from { transform: skewX(-4deg); } to { transform: skewX(5deg); } }
+@keyframes drift { to { background-position: 40% -24%, -30% 18%, 24% 30%, -18% -26%, 32% 22%, -26% -18%, 20% 28%, -22% 24%, 28% -20%, -24% 26%; } }
+@keyframes medusa { from { transform: translate(0, 0) scale(1); } to { transform: translate(18vw, -16vh) scale(1.2); } }
+/* corner vignette over everything */
+.fx-over { background: radial-gradient(120% 90% at 50% 50%, transparent 40%, rgba(0, 2, 10, .65) 100%); }
+
+.sidebar { border-right: 1px solid rgba(79, 227, 255, .12); backdrop-filter: blur(10px); }
+.brand-mark { border-radius: 50% 50% 46% 46%; background: radial-gradient(circle at 50% 22%, #eaffff 0 14%, #4fe3ff 46%, rgba(79, 227, 255, 0) 88%);
+              color: #02121c; font-weight: 400; box-shadow: 0 0 26px rgba(79, 227, 255, .75); }
+.brand-name { font-weight: 200; text-transform: uppercase; letter-spacing: .3em; font-size: 13px; color: #c9dcf0; }
+.brand-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .22em; font-size: 8.5px; }
+.nav-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: .24em; }
+.nav-item { text-transform: uppercase; letter-spacing: .2em; font-size: 10.5px; font-weight: 300; border-radius: 999px; }
+.nav-item.active { color: #9ff0ff; background: rgba(79, 227, 255, .1); border-color: rgba(79, 227, 255, .3); font-weight: 300;
+                   box-shadow: 0 0 22px -8px rgba(79, 227, 255, .8); }
+.nav-item.active .nav-ico { text-shadow: 0 0 10px #4fe3ff; }
+.side-card { border-radius: 14px; background: rgba(79, 227, 255, .06); }
+.avatar { background: rgba(106, 125, 255, .2); color: #b9c4ff; font-weight: 300; box-shadow: 0 0 16px -4px rgba(106, 125, 255, .8); }
+
+.page-title { color: #c9dcf0; text-shadow: 0 0 26px rgba(79, 227, 255, .55); white-space: nowrap; }
+.page-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .24em; font-size: 9.5px; }
+.page-sub::before { content: "−3 400 m · "; color: #4fe3ff; }
+
+.btn { border-radius: 999px; text-transform: uppercase; letter-spacing: .18em; font-size: 10px; font-weight: 400; }
+.btn-primary { background: linear-gradient(120deg, #4fe3ff, #6a7dff); border: 0; color: #020611;
+               box-shadow: 0 0 30px -8px rgba(79, 227, 255, .9); }
+.btn-ghost { background: rgba(255, 255, 255, .04); backdrop-filter: var(--blur); }
+.input, .tabs { border-radius: 999px; background: rgba(0, 8, 24, .55); }
+.tab { border-radius: 999px; text-transform: uppercase; letter-spacing: .14em; font-size: 9.5px; }
+.tab.active { background: rgba(79, 227, 255, .18); color: #9ff0ff; box-shadow: none; }
+.search-ico { color: #4fe3ff; }
+
+.panel, .kpi, .deal { backdrop-filter: var(--blur); }
+.panel-title { font-weight: 300; text-transform: uppercase; letter-spacing: .22em; font-size: 11px; color: #c9dcf0; }
+.panel-sub { font-family: var(--font-mono); letter-spacing: .16em; font-size: 9px; }
+.kpi { position: relative; }
+.kpi::before { content: ""; position: absolute; left: -20%; top: -70%; width: 150%; height: 150%; border-radius: 50%; opacity: .3;
+               filter: blur(38px); background: radial-gradient(closest-side, #4fe3ff, transparent 70%); }
+.kpi:nth-child(2)::before { background: radial-gradient(closest-side, #3fd9c4, transparent 70%); }
+.kpi:nth-child(3)::before { background: radial-gradient(closest-side, #6a7dff, transparent 70%); }
+.kpi:nth-child(4)::before { background: radial-gradient(closest-side, #a56bff, transparent 70%); }
+.kpi > * { position: relative; }
+.spark { position: absolute; }
+.kpi-label { font-family: var(--font-mono); font-size: 9px; }
+.kpi-value { font-weight: 200; letter-spacing: .01em; color: #eaf4ff; text-shadow: 0 0 26px rgba(79, 227, 255, .6); }
+.spark-line { stroke: #4fe3ff; stroke-width: 1.4; filter: drop-shadow(0 0 5px #4fe3ff); }
+.kpi:nth-child(2) .spark-line { stroke: #3fd9c4; filter: drop-shadow(0 0 5px #3fd9c4); }
+.kpi:nth-child(3) .spark-line { stroke: #6a7dff; filter: drop-shadow(0 0 5px #6a7dff); }
+.kpi:nth-child(4) .spark-line { stroke: #a56bff; filter: drop-shadow(0 0 5px #a56bff); }
+
+.chart-grid line { stroke: rgba(79, 227, 255, .08); }
+.chart-line { stroke: #4fe3ff; filter: drop-shadow(0 0 8px rgba(79, 227, 255, .9)); }
+.chart-line-2 { stroke: #a56bff; stroke-dasharray: 2 6; filter: drop-shadow(0 0 6px rgba(165, 107, 255, .8)); }
+.chart-area { fill: rgba(79, 227, 255, .09); }
+.chart-dot { fill: #020611; stroke: #4fe3ff; filter: drop-shadow(0 0 10px #4fe3ff); }
+.chart-x, .legend { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .2em; font-size: 9px; }
+.swatch { border-radius: 50%; box-shadow: 0 0 10px #4fe3ff; }
+.swatch-2 { box-shadow: 0 0 10px #6a7dff; }
+.bar-row { text-transform: uppercase; letter-spacing: .14em; font-size: 10.5px; }
+.bar-track { height: 6px; background: rgba(0, 8, 24, .6); }
+.bar { background: linear-gradient(90deg, rgba(106, 125, 255, .3), #6a7dff); box-shadow: 0 0 12px -2px rgba(106, 125, 255, .8); }
+.bar-accent { background: linear-gradient(90deg, rgba(79, 227, 255, .3), #4fe3ff); box-shadow: 0 0 14px -2px rgba(79, 227, 255, .9); }
+
+.table th { font-family: var(--font-mono); font-size: 9px; }
+.table strong { font-weight: 400; color: #eaf4ff; }
+.table td { border-bottom-color: rgba(79, 227, 255, .1); }
+.table tbody tr:hover { background: rgba(79, 227, 255, .06); }
+.tag { border-color: currentColor; font-weight: 400; text-transform: uppercase; letter-spacing: .12em; font-size: 9.5px; }
+.feed-item::before { background: rgba(79, 227, 255, .14); }
+.feed-dot { background: #4fe3ff; box-shadow: 0 0 0 3px rgba(79, 227, 255, .12), 0 0 16px #4fe3ff; }
+.feed-item time { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; }
+.check { border-radius: 50%; border-color: rgba(79, 227, 255, .4); }
+.task.done .check { background: rgba(63, 217, 196, .35); border-color: #3fd9c4; color: #020611; box-shadow: 0 0 14px -2px #3fd9c4; }
+
+.col { background: rgba(6, 18, 42, .45); border-radius: 16px; backdrop-filter: blur(8px); }
+.col-title { font-family: var(--font-mono); font-size: 9.5px; color: #c9dcf0; }
+.col-count { background: rgba(79, 227, 255, .14); color: #9ff0ff; }
+.deal-name { font-weight: 400; color: #eaf4ff; }
+.deal-hot { border-color: rgba(79, 227, 255, .5); box-shadow: var(--shadow), 0 0 36px -10px rgba(79, 227, 255, .8); }
+.progress { background: rgba(0, 8, 24, .6); }
+.progress > i { background: linear-gradient(90deg, #6a7dff, #4fe3ff); box-shadow: 0 0 12px rgba(79, 227, 255, .8); }
+.pager { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .2em; font-size: 9.5px; }
+.stylebar { backdrop-filter: var(--blur); border-radius: 999px; }
+
+@media (prefers-reduced-motion: reduce) { .fx-a, .fx-b, .fx-c { animation: none; } }

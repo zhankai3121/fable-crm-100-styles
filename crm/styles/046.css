@@ -1,0 +1,113 @@
+/* 046 · Spectrum — Palette Studio
+   Soft daylight, not neon: a near-white canvas tinted by the base hue hsl(212 62% 52%) = #3C7BD9,
+   translucent white cards with a 14px backdrop blur and a hue-tinted ambient shadow, a serif display
+   headline with an italic base-colour subtitle, and a five-swatch harmony strip across every panel. */
+
+:root {
+  --bg: #F3F6FB;
+  --surface: rgba(255, 255, 255, .78);
+  --surface-2: rgba(60, 123, 217, .07);
+  --side-bg: rgba(255, 255, 255, .7);
+  --side-ink: #4A5A72;
+  --ink: #16233A;
+  --ink-2: #4A5A72;
+  --ink-3: #8A97AB;
+  --line: rgba(60, 123, 217, .18);
+  --accent: #3C7BD9;
+  --accent-ink: #ffffff;
+  --accent-2: #8FB4EA;
+  --accent-soft: rgba(60, 123, 217, .12);
+  --ok: #1F9D6B; --warn: #C97A16; --danger: #D93C5B; --info: #3C7BD9;
+  --ok-soft: rgba(31, 157, 107, .12); --warn-soft: rgba(201, 122, 22, .14);
+  --danger-soft: rgba(217, 60, 91, .12); --info-soft: rgba(60, 123, 217, .12);
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --title-size: 34px; --title-weight: 500; --title-tracking: -.035em;
+  --label-tracking: .1em;
+  --kpi-size: 32px;
+  --radius: 18px; --radius-sm: 11px;
+  --shadow: 0 1px 2px rgba(22, 35, 58, .06), 0 40px 60px -40px rgba(60, 123, 217, .45);
+  --shadow-hover: 0 1px 2px rgba(22, 35, 58, .08), 0 44px 64px -32px rgba(60, 123, 217, .55);
+  --blur: blur(14px) saturate(120%);
+  --chart-stroke: 2.5;
+}
+
+body { background: #F3F6FB; }
+
+/* the hue/saturation plane, laid out as the studio's daylight */
+.fx-a { inset: 0; opacity: .16; background:
+  linear-gradient(180deg, transparent, rgba(255, 255, 255, .9) 78%),
+  linear-gradient(90deg, #d93c3c, #d9c23c 17%, #4bd93c 33%, #3cd9c8 50%, #3c7bd9 67%, #b03cd9 83%, #d93c3c); }
+.fx-b { width: 72vw; height: 72vh; right: -18vw; top: -22vh; filter: blur(90px); opacity: .34;
+        background: radial-gradient(closest-side, #3C7BD9, transparent 72%);
+        animation: tint 34s ease-in-out infinite alternate; }
+.fx-c { width: 60vw; height: 60vh; left: -14vw; bottom: -24vh; filter: blur(90px); opacity: .26;
+        background: radial-gradient(closest-side, #8FB4EA, transparent 70%); }
+.fx-over { background: linear-gradient(180deg, rgba(255, 255, 255, .28), transparent 22%); }
+@keyframes tint { to { transform: translate(-8vw, 6vh) scale(1.12); filter: blur(90px) hue-rotate(38deg); } }
+
+/* a harmony strip: primary · secondary · accent · surface · ink */
+.panel, .kpi { position: relative; overflow: hidden; }
+.panel::before, .kpi::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, #3C7BD9 0 20%, #8FB4EA 20% 40%, #D93C5B 40% 60%, #F3F6FB 60% 80%, #16233A 80%); }
+.panel { padding-top: calc(var(--pad) + 4px); }
+
+.brand-mark { background: linear-gradient(140deg, #3C7BD9, #8FB4EA); box-shadow: 0 8px 18px -8px rgba(60, 123, 217, .7); }
+.brand-sub { font-family: var(--font-mono); font-size: 10px; letter-spacing: .04em; }
+.nav-item { font-weight: 500; }
+.nav-item.active { box-shadow: inset 0 0 0 1px rgba(60, 123, 217, .3); }
+.nav-count { color: var(--accent); }
+.side-card { background: rgba(255, 255, 255, .72); backdrop-filter: var(--blur); }
+.avatar { box-shadow: inset 0 0 0 2px #fff, 0 2px 6px -2px rgba(60, 123, 217, .5); }
+
+.page-title { font-family: var(--font-display); }
+.page-sub { font-family: var(--font-display); font-style: italic; font-size: 15px; color: #3C7BD9; letter-spacing: -.01em; }
+.btn { border-radius: 999px; }
+.btn-primary { box-shadow: 0 8px 22px -10px rgba(60, 123, 217, .9); }
+.btn-ghost { background: rgba(255, 255, 255, .8); }
+.input { border-radius: 999px; background: rgba(255, 255, 255, .8); }
+.tabs { border-radius: 999px; background: rgba(255, 255, 255, .7); }
+.tab { border-radius: 999px; }
+.tab.active { background: #3C7BD9; color: #fff; } .tab.active b { color: rgba(255, 255, 255, .8); }
+
+.panel-title { font-family: var(--font-display); font-weight: 500; font-size: 17px; letter-spacing: -.02em; }
+.kpi-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; }
+.kpi-value { font-family: var(--font-mono); font-weight: 500; letter-spacing: -.03em; }
+.kpi::after { content: ""; position: absolute; right: var(--pad); bottom: var(--pad); width: 26px; height: 26px;
+  border-radius: 8px; background: #3C7BD9; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .85), 0 4px 10px -4px rgba(22, 35, 58, .4); }
+.kpi:nth-child(2)::after { background: #8FB4EA; }
+.kpi:nth-child(3)::after { background: #D93C5B; }
+.kpi:nth-child(4)::after { background: #16233A; }
+.kpi:nth-child(2) .spark-line { stroke: #8FB4EA; }
+.kpi:nth-child(3) .spark-line { stroke: #D93C5B; }
+.kpi:nth-child(4) .spark-line { stroke: #16233A; }
+
+.chart-grid line { stroke: rgba(60, 123, 217, .14); }
+.chart-area { fill: rgba(60, 123, 217, .1); }
+.chart-line-2 { stroke-dasharray: 4 6; }
+.chart-dot { stroke-width: 3; }
+.legend { font-family: var(--font-mono); font-size: 11px; }
+.swatch { width: 14px; height: 18px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(22, 35, 58, .12); }
+.bar-track { height: 12px; background: rgba(60, 123, 217, .1); }
+.bar { background: linear-gradient(90deg, #8FB4EA, #3C7BD9); }
+.bar-accent { background: linear-gradient(90deg, #3C7BD9, #D93C5B); }
+.bar-val { font-size: 11.5px; }
+.progress { background: rgba(60, 123, 217, .12); }
+.progress > i { background: linear-gradient(90deg, #8FB4EA, #3C7BD9); }
+
+/* contrast-check pills */
+.tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; box-shadow: inset 0 0 0 1px rgba(22, 35, 58, .06); }
+.table th { font-family: var(--font-mono); font-size: 10px; }
+.table .num { color: var(--ink); }
+.table tbody tr:hover { background: rgba(60, 123, 217, .06); }
+.feed-dot { box-shadow: 0 0 0 3px rgba(60, 123, 217, .14), inset 0 0 0 2px rgba(255, 255, 255, .8); }
+.check { border-radius: 7px; }
+.col { background: rgba(255, 255, 255, .5); border-radius: 18px; backdrop-filter: var(--blur); }
+.col-title { font-family: var(--font-mono); font-size: 10.5px; }
+.col-count { background: rgba(60, 123, 217, .12); color: #3C7BD9; }
+.deal-name { font-family: var(--font-display); font-weight: 500; font-size: 15px; }
+.deal-hot { box-shadow: var(--shadow), 0 0 0 2px rgba(60, 123, 217, .35); }
+.stylebar { border-radius: 999px; background: rgba(255, 255, 255, .85); backdrop-filter: var(--blur); }
+
+@media (prefers-reduced-motion: reduce) { .fx-b { animation: none; } }

@@ -1,0 +1,158 @@
+/* 040 · The Living Landscape — Survey Sheet 040 (Paper & Ink)
+   A 1:25 000 map sheet: warm paper, two systems of concentric contour rings with heavier index
+   lines, a sepia hillshade wash, a 120px graticule, neatline cards and a swaying compass rose. */
+
+:root {
+  --bg: #f3eee3;
+  --surface: rgba(248, 245, 237, .84);
+  --surface-2: #eae3d5;
+  --side-bg: rgba(244, 240, 231, .9);
+  --side-ink: #55524c;
+  --ink: #2b2a28;
+  --ink-2: #4e4a44;
+  --ink-3: #857f74;
+  --line: rgba(43, 42, 40, .28);
+  --accent: #b5482b;
+  --accent-ink: #f8f5ed;
+  --accent-2: #3e6e4a;
+  --accent-soft: rgba(181, 72, 43, .12);
+  --ok: #3e6e4a; --warn: #a8791f; --danger: #b5482b; --info: #46688a;
+  --ok-soft: rgba(62, 110, 74, .14); --warn-soft: rgba(168, 121, 31, .16);
+  --danger-soft: rgba(181, 72, 43, .14); --info-soft: rgba(70, 104, 138, .14);
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: Georgia, "Iowan Old Style", Palatino, ui-serif, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 13.5px;
+  --title-size: 32px; --title-weight: 400; --title-tracking: -.015em;
+  --label-case: none; --label-tracking: .16em;
+  --kpi-size: 31px;
+  --radius: 6px; --radius-sm: 4px; --radius-pill: 4px;
+  --border-w: 1px;
+  --shadow: 0 1px 2px rgba(43, 42, 40, .06), 0 14px 26px -20px rgba(43, 42, 40, .5);
+  --shadow-hover: 0 2px 4px rgba(43, 42, 40, .08), 0 20px 32px -18px rgba(43, 42, 40, .55);
+  --blur: blur(3px) saturate(108%);
+  --pad: 18px; --gap: 16px; --side-w: 238px;
+  --chart-stroke: 1.6;
+}
+
+/* two contour systems: 40 m hairlines with a 200 m index line every fifth */
+.fx { background: #f3eee3; }
+.fx-a { left: 22%; top: 38%; width: 180vmax; height: 180vmax; margin: -90vmax 0 0 -90vmax;
+        background:
+          repeating-radial-gradient(circle at 50% 50%, transparent 0 18px, rgba(43, 42, 40, .42) 18px 18.7px),
+          repeating-radial-gradient(circle at 50% 50%, transparent 0 94px, rgba(43, 42, 40, .82) 94px 95.6px);
+        -webkit-mask: radial-gradient(circle at 50% 50%, #000 0 9%, rgba(0, 0, 0, .5) 15%, transparent 22%);
+        mask: radial-gradient(circle at 50% 50%, #000 0 9%, rgba(0, 0, 0, .5) 15%, transparent 22%);
+        animation: drift-a 90s ease-in-out infinite alternate; }
+.fx-b { left: 82%; top: 64%; width: 150vmax; height: 190vmax; margin: -95vmax 0 0 -75vmax;
+        background:
+          repeating-radial-gradient(ellipse at 50% 50%, transparent 0 22px, rgba(43, 42, 40, .38) 22px 22.7px),
+          repeating-radial-gradient(ellipse at 50% 50%, transparent 0 114px, rgba(43, 42, 40, .78) 114px 115.6px);
+        -webkit-mask: radial-gradient(ellipse at 50% 50%, #000 0 8%, rgba(0, 0, 0, .45) 14%, transparent 21%);
+        mask: radial-gradient(ellipse at 50% 50%, #000 0 8%, rgba(0, 0, 0, .45) 14%, transparent 21%);
+        animation: drift-b 120s ease-in-out infinite alternate; }
+@keyframes drift-a { to { transform: translate(-3vw, 2vh) scale(1.06); } }
+@keyframes drift-b { to { transform: translate(4vw, -3vh) scale(1.08); } }
+/* hillshade from the upper left */
+.fx-c { inset: 0; mix-blend-mode: multiply; opacity: .55; background:
+  radial-gradient(60% 50% at 18% 26%, rgba(120, 104, 92, .42), transparent 70%),
+  radial-gradient(55% 45% at 74% 70%, rgba(150, 112, 78, .32), transparent 72%),
+  radial-gradient(70% 60% at 50% 110%, rgba(62, 110, 74, .2), transparent 70%),
+  linear-gradient(128deg, rgba(255, 253, 246, .6), transparent 45%); }
+/* the graticule */
+.fx-over { mix-blend-mode: multiply; opacity: .16; background:
+  repeating-linear-gradient(90deg, rgba(43, 42, 40, .8) 0 1px, transparent 1px 120px),
+  repeating-linear-gradient(180deg, rgba(43, 42, 40, .8) 0 1px, transparent 1px 120px); }
+
+/* every card is a neatline card */
+.panel, .kpi, .deal, .col, .side-card { position: relative; }
+.panel::before, .kpi::before, .deal::before { content: ""; position: absolute; inset: 3px; pointer-events: none;
+  border: 1px solid rgba(43, 42, 40, .16); border-radius: 3px; }
+.panel > *, .kpi > * { position: relative; }
+
+/* compass rose */
+.brand-mark { position: relative; border-radius: 50%; color: #2b2a28; font-family: var(--font-display); font-size: 11px;
+  font-weight: 400; text-shadow: 0 0 3px #f3eee3, 0 0 6px #f3eee3, 0 0 9px #f3eee3;
+  box-shadow: 0 0 0 1px #2b2a28, 0 0 0 3px #f3eee3, 0 0 0 4px rgba(43, 42, 40, .5);
+  background: conic-gradient(from 45deg, #2b2a28 0 45deg, #e6dfd0 0 90deg, #2b2a28 0 135deg, #e6dfd0 0 180deg,
+              #2b2a28 0 225deg, #e6dfd0 0 270deg, #2b2a28 0 315deg, #e6dfd0 0);
+  animation: sway 12s ease-in-out infinite alternate; }
+.brand-mark::after { content: ""; position: absolute; left: 50%; top: 3px; width: 0; height: 0; margin-left: -3px;
+  border: 3px solid transparent; border-bottom: 9px solid #b5482b; }
+@keyframes sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+.brand-name { font-family: var(--font-display); font-weight: 400; font-size: 17px; font-variant: small-caps; letter-spacing: .06em; }
+.brand-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .16em; font-size: 8.5px; }
+.nav-label { font-family: var(--font-mono); text-transform: uppercase; font-size: 9px; }
+.nav-item { border-radius: 3px; font-variant: small-caps; letter-spacing: .06em; font-size: 14.5px; }
+.nav-item.active { background: rgba(181, 72, 43, .12); color: #b5482b; border-color: rgba(181, 72, 43, .35); }
+.side-card { border-radius: 4px; background: rgba(248, 245, 237, .8); }
+.avatar { border-radius: 3px; background: #eae3d5; color: #2b2a28; box-shadow: inset 0 0 0 1px rgba(43, 42, 40, .3); }
+
+/* title card with its neatline + sheet header row */
+.topbar { position: relative; }
+.page-title { font-family: var(--font-display); }
+.page-sub { font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; margin-top: 7px; }
+.page-sub::before { content: "SHEET 040 · SERIES L-7 / 1 : 25 000 · "; color: #b5482b; }
+
+.btn { border-radius: 3px; font-variant: small-caps; letter-spacing: .1em; font-size: 14px; font-weight: 400; }
+.btn-primary { background: #b5482b; border-color: #8d3720; }
+.btn-ghost { background: rgba(248, 245, 237, .85); }
+.input { border-radius: 3px; background: rgba(248, 245, 237, .9); }
+.link { color: #b5482b; font-variant: small-caps; letter-spacing: .06em; font-size: 14px; }
+.tabs { border-radius: 3px; background: #eae3d5; }
+.tab { border-radius: 2px; font-variant: small-caps; letter-spacing: .06em; font-size: 13px; }
+.tab.active { background: #f8f5ed; }
+
+.panel-title, .col-title { font-family: var(--font-display); font-weight: 400; font-size: 16.5px;
+  font-variant: small-caps; letter-spacing: .08em; }
+.panel-sub { font-family: var(--font-display); font-style: italic; color: #b5482b; font-size: 12.5px; }
+.kpi-label { font-family: var(--font-mono); text-transform: uppercase; font-size: 9.5px; }
+.kpi-value { font-family: var(--font-display); font-weight: 400; letter-spacing: -.01em; }
+.kpi-delta { font-variant: tabular-nums; }
+.spark-line { stroke: #b5482b; stroke-width: 1.4; }
+.kpi:nth-child(2) .spark-line { stroke: #3e6e4a; } .kpi:nth-child(3) .spark-line { stroke: #96704e; }
+.kpi:nth-child(4) .spark-line { stroke: #46688a; }
+
+.chart-grid line { stroke: rgba(43, 42, 40, .16); }
+.chart-line { stroke: #b5482b; stroke-width: 1.8; }
+.chart-line-2 { stroke: rgba(43, 42, 40, .75); stroke-dasharray: 7 4; stroke-width: 1; }
+.chart-area { fill: rgba(181, 72, 43, .1); }
+.chart-dot { fill: #f8f5ed; stroke: #2b2a28; stroke-width: 1.6; }
+.chart-x { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; }
+.legend { font-variant: small-caps; letter-spacing: .08em; font-size: 13px; }
+/* black-and-white scale bar at the end of the legend */
+.legend::after { content: ""; width: 84px; height: 8px; margin-left: auto; align-self: center; border: 1px solid #2b2a28;
+  background: repeating-linear-gradient(90deg, #2b2a28 0 10.5px, #f3eee3 10.5px 21px); }
+.swatch, .swatch-2 { border-radius: 0; height: 3px; width: 16px; }
+.swatch { background: #b5482b; } .swatch-2 { background: rgba(43, 42, 40, .75); }
+/* hypsometric tints on the stage bars */
+.bar-track { height: 9px; border-radius: 2px; background: #e4ddcd; box-shadow: inset 0 0 0 1px rgba(43, 42, 40, .16); }
+.bar { border-radius: 1px; background: linear-gradient(90deg, #3e6e4a, #7a9652 26%, #c8b27a 52%, #96704e 74%, #78685c 90%, #f2efe6); }
+.bar-accent { background: linear-gradient(90deg, #b5482b, #c8b27a); }
+.bar-label { font-variant: small-caps; letter-spacing: .06em; font-size: 13.5px; }
+.bar-val { font-variant: tabular-nums; }
+
+.table th { font-family: var(--font-mono); text-transform: uppercase; font-size: 9.5px; }
+.table td { border-bottom-color: rgba(43, 42, 40, .14); }
+.table strong { font-family: var(--font-display); font-weight: 400; font-size: 14.5px; }
+.table tbody tr:hover { background: rgba(181, 72, 43, .07); }
+.tag { border-radius: 2px; font-variant: small-caps; letter-spacing: .08em; font-size: 12px; font-weight: 400;
+       border-color: currentColor; padding: 1px 8px; }
+.feed-item::before { background: rgba(43, 42, 40, .22); }
+.feed-dot { border-radius: 0; width: 8px; height: 8px; background: #b5482b; box-shadow: 0 0 0 2px #f3eee3, 0 0 0 3px rgba(181, 72, 43, .4); }
+.check { border-radius: 2px; border-color: rgba(43, 42, 40, .45); }
+.task.done .check { background: #3e6e4a; border-color: #3e6e4a; color: #f3eee3; }
+
+.col { background: rgba(234, 227, 213, .7); border-radius: 5px; }
+.col-title { font-size: 14px; }
+.col-count { border-radius: 2px; background: #f8f5ed; box-shadow: inset 0 0 0 1px rgba(43, 42, 40, .25); }
+.col-sum { font-variant: tabular-nums; }
+.deal-name { font-family: var(--font-display); font-weight: 400; font-size: 15px; }
+.deal-co { font-style: italic; }
+.deal-hot { border-color: #b5482b; }
+.progress { border-radius: 1px; background: #e4ddcd; }
+.progress > i { background: linear-gradient(90deg, #3e6e4a, #c8b27a, #b5482b); }
+.pager { font-variant: small-caps; letter-spacing: .06em; font-size: 13.5px; }
+.stylebar { border-radius: 4px; background: rgba(248, 245, 237, .95); }
+
+@media (prefers-reduced-motion: reduce) { .fx-a, .fx-b, .brand-mark { animation: none; } }

@@ -1,0 +1,120 @@
+/* 067 · Stardust — Cosmic Cursor Trail
+   Pure black void; a ghost hand keeps tracing a 3:2 Lissajous figure in luminous dust while
+   additive-blend hue-drifting glow clouds (#9fd8ff dust, #ff9fe5 ribbons, #ffb060 embers) linger.
+   Chrome is frosted rgba(14,14,22,.72) pills with hairline white edges and a Georgia serif title. */
+
+:root {
+  --bg: #000000;
+  --surface: rgba(14, 14, 22, .72);
+  --surface-2: rgba(28, 28, 40, .6);
+  --side-bg: rgba(10, 10, 16, .78);
+  --side-ink: rgba(232, 232, 240, .58);
+  --ink: #f2f3f8;
+  --ink-2: rgba(232, 232, 240, .74);
+  --ink-3: rgba(232, 232, 240, .44);
+  --line: rgba(255, 255, 255, .14);
+  --accent: #9fd8ff;
+  --accent-ink: #05050a;
+  --accent-2: #ff9fe5;
+  --accent-soft: rgba(159, 216, 255, .16);
+  --ok: #9fe8c8; --warn: #ffb060; --danger: #ff9fe5; --info: #9fd8ff;
+  --ok-soft: rgba(159, 232, 200, .14); --warn-soft: rgba(255, 176, 96, .15);
+  --danger-soft: rgba(255, 159, 229, .15); --info-soft: rgba(159, 216, 255, .14);
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: Georgia, "Iowan Old Style", Palatino, ui-serif, serif;
+  --font-mono: ui-monospace, Menlo, Consolas, "Courier New", monospace;
+  --fs: 13.5px;
+  --title-size: 36px; --title-weight: 400; --title-tracking: -.01em;
+  --label-case: uppercase; --label-tracking: .18em;
+  --kpi-size: 34px;
+  --radius: 18px; --radius-sm: 999px;
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 24px 50px -30px rgba(0, 0, 0, 1);
+  --shadow-hover: inset 0 1px 0 rgba(255, 255, 255, .18), 0 0 0 1px rgba(159, 216, 255, .34), 0 0 40px -14px rgba(159, 216, 255, .6);
+  --blur: blur(14px) saturate(120%);
+  --chart-stroke: 2;
+}
+
+body { background: #000; }
+
+/* additive dust clouds whose hue drifts ~14°/s, plus the autonomous Lissajous ghost trail */
+.fx > i { mix-blend-mode: screen; }
+.fx-a { width: 72vw; height: 72vh; left: -12vw; top: -18vh; border-radius: 50%; filter: blur(80px); opacity: .5;
+        background: radial-gradient(closest-side, #9fd8ff, rgba(159,216,255,0) 72%); animation: hue-drift 26s linear infinite; }
+.fx-b { width: 60vw; height: 64vh; right: -14vw; bottom: -16vh; border-radius: 50%; filter: blur(86px); opacity: .42;
+        background: radial-gradient(closest-side, #ff9fe5, rgba(255,159,229,0) 72%); animation: hue-drift 26s linear infinite reverse; }
+.fx-c { inset: -6% -4%; opacity: .85; background: center/cover no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cpath fill='none' stroke='rgb(159,216,255)' stroke-opacity='.8' stroke-width='2' stroke-linecap='round' d='M580,200L575,222L559,244L533,265L498,285L456,303L407,320L355,335L300,347L245,357L193,364L144,369L102,370L67,369L41,364L25,357L20,347L25,335L41,320L67,303L102,285L144,265L193,244L245,222L300,200L355,178L407,156L456,135L498,115L533,97L559,80L575,65L580,53L575,43L559,36L533,31L498,30L456,31L407,36L355,43L300,53L245,65L193,80L144,97L102,115L67,135L41,156L25,178L20,200L25,222L41,244L67,265L102,285L144,303L193,320L245,335L300,347L355,357L407,364L456,369L498,370L533,369L559,364L575,357L580,347L575,335L559,320L533,303L498,285L456,265L407,244L355,222L300,200L245,178L193,156L144,135L102,115L67,97L41,80L25,65L20,53L25,43L41,36L67,31L102,30L144,31L193,36L245,43L300,53L355,65L407,80L456,97L498,115L533,135L559,156L575,178L580,200Z'/%3E%3C/svg%3E");
+        filter: drop-shadow(0 0 8px rgba(159,216,255,.9)) drop-shadow(0 0 26px rgba(255,159,229,.5));
+        mix-blend-mode: screen; animation: ghost 40s linear infinite; }
+@keyframes hue-drift { to { filter: blur(80px) hue-rotate(360deg); } }
+@keyframes ghost { from { opacity: .5; transform: rotate(0deg) scale(1); } 50% { opacity: .95; } to { opacity: .5; transform: rotate(360deg) scale(1.03); } }
+/* soft vignette so the trails never fight the data */
+.fx-over { background: radial-gradient(130% 100% at 50% 50%, transparent 60%, rgba(0,0,0,.6)); }
+
+.sidebar { backdrop-filter: var(--blur); }
+.brand-mark { border-radius: 50%; background: radial-gradient(circle at 42% 38%, #fff 0 16%, #9fd8ff 46%, rgba(159,216,255,0) 80%);
+              color: #05050a; font-family: var(--font-display); box-shadow: 0 0 26px rgba(159,216,255,.7); }
+.brand-name { font-family: var(--font-display); font-weight: 400; font-size: 17px; letter-spacing: .01em; }
+.brand-sub { text-transform: uppercase; letter-spacing: .3em; font-size: 8.5px; }
+.nav-item { border-radius: 999px; text-transform: uppercase; letter-spacing: .12em; font-size: 11px; }
+.nav-item.active { color: #05050a; background: #e8e8f0; border-color: #e8e8f0; font-weight: 700; }
+.nav-item.active .nav-count { color: #05050a; }
+.side-card { border-radius: 999px; background: rgba(28,28,40,.5); }
+.avatar { background: radial-gradient(circle at 36% 30%, #fff 0 14%, #9fd8ff 52%, #2a5a7a); color: #05050a; font-weight: 700; }
+
+.page-title { font-style: normal; text-shadow: 0 0 34px rgba(159,216,255,.4); }
+.page-sub { text-transform: uppercase; letter-spacing: .26em; font-size: 10px; margin-top: 8px; }
+.input { border-radius: 999px; backdrop-filter: var(--blur); }
+.btn { border-radius: 999px; text-transform: uppercase; letter-spacing: .16em; font-size: 10.5px; font-weight: 600; }
+.btn-primary { background: #e8e8f0; color: #05050a; border-color: #e8e8f0; box-shadow: 0 0 26px -8px rgba(232,232,240,.8); }
+.btn-primary:hover { background: #fff; filter: none; }
+.btn-ghost { background: rgba(14,14,22,.72); backdrop-filter: var(--blur); }
+.btn-ghost.active { background: #e8e8f0; color: #05050a; }
+.tabs, .tab { border-radius: 999px; }
+.tabs { background: rgba(14,14,22,.72); }
+.tab { text-transform: uppercase; letter-spacing: .12em; font-size: 10px; }
+.tab.active { background: #e8e8f0; color: #05050a; }
+
+/* every card keeps a faint spark halo in one corner */
+.panel, .kpi, .deal { position: relative; overflow: hidden; }
+.panel::before, .kpi::before, .deal::before { content: ""; position: absolute; right: -60px; top: -60px; width: 190px; height: 190px;
+  border-radius: 50%; filter: blur(44px); opacity: .5; background: #9fd8ff; pointer-events: none; }
+.kpi:nth-child(2)::before { background: #ff9fe5; } .kpi:nth-child(3)::before { background: #ffb060; } .kpi:nth-child(4)::before { background: #e8e8f0; }
+.panel > *, .kpi > *, .deal > * { position: relative; }
+.kpi-label { letter-spacing: .2em; font-size: 10px; }
+.kpi-value { font-family: var(--font-display); font-weight: 400; letter-spacing: -.02em; text-shadow: 0 0 28px rgba(159,216,255,.45); }
+.spark-line { stroke: #9fd8ff; filter: drop-shadow(0 0 6px rgba(159,216,255,.9)); }
+.kpi:nth-child(2) .spark-line { stroke: #ff9fe5; filter: drop-shadow(0 0 6px rgba(255,159,229,.9)); }
+.kpi:nth-child(3) .spark-line { stroke: #ffb060; filter: drop-shadow(0 0 6px rgba(255,176,96,.9)); }
+.kpi:nth-child(4) .spark-line { stroke: #e8e8f0; filter: drop-shadow(0 0 6px rgba(232,232,240,.8)); }
+
+.panel-title { font-family: var(--font-display); font-weight: 400; font-size: 18px; }
+.panel-sub { text-transform: uppercase; letter-spacing: .2em; font-size: 9.5px; margin-top: 4px; }
+.chart-area { fill: rgba(159,216,255,.1); }
+.chart-line { stroke: #9fd8ff; filter: drop-shadow(0 0 8px rgba(159,216,255,.9)); }
+.chart-line-2 { stroke: #ff9fe5; stroke-dasharray: 1 7; filter: drop-shadow(0 0 6px rgba(255,159,229,.7)); }
+.chart-dot { fill: #fff; stroke: #fff; filter: drop-shadow(0 0 12px #9fd8ff); }
+.chart-grid line { stroke: rgba(255,255,255,.08); }
+.bar-track { height: 6px; background: rgba(255,255,255,.08); }
+.bar { background: linear-gradient(90deg, rgba(159,216,255,.2), #9fd8ff); }
+.bar-accent { background: linear-gradient(90deg, #ff9fe5, #ffb060); box-shadow: 0 0 16px rgba(255,159,229,.7); }
+.swatch { background: #9fd8ff; box-shadow: 0 0 10px #9fd8ff; } .swatch-2 { background: #ff9fe5; box-shadow: 0 0 10px #ff9fe5; }
+
+.table th { letter-spacing: .2em; font-size: 9.5px; }
+.table strong { font-family: var(--font-display); font-weight: 400; font-size: 15px; }
+.table tbody tr:hover { background: rgba(159,216,255,.07); }
+.tag { text-transform: uppercase; letter-spacing: .12em; font-size: 9.5px; border-color: currentColor; }
+.feed-item::before { background: linear-gradient(180deg, rgba(159,216,255,.5), transparent); }
+.feed-dot { background: #fff; box-shadow: 0 0 0 3px rgba(159,216,255,.2), 0 0 16px 2px rgba(159,216,255,.9); }
+.check { border-radius: 50%; border-color: rgba(255,255,255,.35); }
+.task.done .check { background: #9fd8ff; border-color: #9fd8ff; color: #05050a; box-shadow: 0 0 14px rgba(159,216,255,.8); }
+
+.col { background: rgba(10,10,16,.5); backdrop-filter: var(--blur); border-radius: 22px; }
+.col-title { font-family: var(--font-display); font-weight: 400; letter-spacing: .04em; font-size: 15px; text-transform: none; }
+.col-count { background: rgba(255,255,255,.12); color: var(--ink); }
+.deal-name { font-family: var(--font-display); font-weight: 400; font-size: 16px; }
+.deal-hot { border-color: rgba(255,159,229,.6); box-shadow: var(--shadow), 0 0 34px -10px rgba(255,159,229,.8); }
+.deal-hot::before { background: #ff9fe5; }
+.progress { background: rgba(255,255,255,.1); }
+.progress > i { background: linear-gradient(90deg, #9fd8ff, #ff9fe5); box-shadow: 0 0 12px rgba(159,216,255,.8); }
+.pager { text-transform: uppercase; letter-spacing: .16em; font-size: 10px; }
+.stylebar { background: rgba(14,14,22,.72); backdrop-filter: var(--blur); }

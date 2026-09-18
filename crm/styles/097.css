@@ -1,0 +1,137 @@
+/* 097 · Planetarium — Interactive Star Chart
+   A midnight-blue dome ringed in engraved brass: a tick-marked #efd9a1/#a67c3a horizon ring behind the app,
+   a blurred Milky Way band, a dashed amber ecliptic, a strewn star catalogue, frosted midnight-glass panels
+   with brass hairlines, and antique-atlas serif with letter-spaced brass capitals and ✦ ornaments. */
+
+:root {
+  --bg: #070b1c;
+  --surface: rgba(16, 26, 63, .62);
+  --surface-2: rgba(201, 162, 94, .1);
+  --side-bg: rgba(8, 13, 36, .66);
+  --side-ink: rgba(239, 233, 216, .66);
+  --top-bg: transparent;
+  --ink: #efe9d8; --ink-2: rgba(239, 233, 216, .7); --ink-3: rgba(201, 162, 94, .78);
+  --line: rgba(201, 162, 94, .32);
+  --accent: #efd9a1; --accent-ink: #2b1c06; --accent-2: #bcd2ff; --accent-soft: rgba(201, 162, 94, .18);
+  --ok: #8fd0ae; --warn: #e8a05a; --danger: #d1553f; --info: #bcd2ff;
+  --ok-soft: rgba(143, 208, 174, .14); --warn-soft: rgba(232, 160, 90, .16);
+  --danger-soft: rgba(209, 85, 63, .18); --info-soft: rgba(188, 210, 255, .14);
+  --font-body: "Iowan Old Style", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-display: "Iowan Old Style", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  --fs: 14px;
+  --title-size: 26px; --title-weight: 500; --title-tracking: .2em; --title-case: uppercase;
+  --label-tracking: .2em;
+  --kpi-size: 30px;
+  --radius: 6px; --radius-sm: 4px;
+  --border-w: 1px;
+  --shadow: 0 18px 40px -26px #000, inset 0 0 0 1px rgba(201, 162, 94, .08);
+  --shadow-hover: 0 22px 46px -22px #000, inset 0 0 0 1px rgba(239, 217, 161, .35);
+  --blur: blur(12px) saturate(120%);
+  --pad: 18px; --gap: 16px;
+  --chart-stroke: 1.8;
+}
+
+body { background:
+  radial-gradient(60% 50% at 18% 12%, #16204a 0%, transparent 70%),
+  radial-gradient(70% 60% at 82% 88%, #121a3a 0%, transparent 72%),
+  #070b1c; }
+
+/* the star catalogue */
+.fx { background-image:
+  radial-gradient(1.6px 1.6px at 9% 16%, #fff, transparent 60%), radial-gradient(1px 1px at 17% 63%, rgba(255,255,255,.7), transparent 60%),
+  radial-gradient(1.3px 1.3px at 27% 31%, #efd9a1, transparent 60%), radial-gradient(1px 1px at 36% 84%, rgba(255,255,255,.6), transparent 60%),
+  radial-gradient(1.8px 1.8px at 44% 22%, #bcd2ff, transparent 60%), radial-gradient(1px 1px at 53% 55%, rgba(255,255,255,.65), transparent 60%),
+  radial-gradient(1.2px 1.2px at 62% 12%, rgba(255,255,255,.8), transparent 60%), radial-gradient(1.7px 1.7px at 71% 74%, #e8a05a, transparent 60%),
+  radial-gradient(1px 1px at 79% 38%, rgba(255,255,255,.6), transparent 60%), radial-gradient(1.4px 1.4px at 88% 68%, rgba(255,255,255,.75), transparent 60%),
+  radial-gradient(1px 1px at 94% 20%, rgba(255,255,255,.5), transparent 60%), radial-gradient(1.2px 1.2px at 5% 90%, rgba(255,255,255,.6), transparent 60%); }
+.fx::before { content: ""; position: absolute; left: -30%; top: 20%; width: 160%; height: 26vh; opacity: .5;
+  transform: rotate(-24deg); filter: blur(46px);
+  background: linear-gradient(90deg, transparent, rgba(190, 205, 255, .3) 22%, rgba(239, 233, 216, .34) 50%, rgba(190, 205, 255, .26) 76%, transparent); }
+/* engraved brass horizon ring: a ticked brass disc with the sky disc laid back over its middle */
+.fx-a { width: 168vmin; height: 168vmin; left: 50%; top: 50%; margin: -84vmin 0 0 -84vmin; border-radius: 50%;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(43, 28, 6, .85) 0 .34deg, transparent .34deg 5deg),
+    linear-gradient(135deg, #6b4d22, #efd9a1 24%, #a67c3a 48%, #e0c17c 72%, #5a3f1a);
+  box-shadow: 0 0 0 2px #2b1c06, 0 0 60px rgba(201, 162, 94, .2); }
+.fx-b { width: 152vmin; height: 152vmin; left: 50%; top: 50%; margin: -76vmin 0 0 -76vmin; border-radius: 50%;
+  background: radial-gradient(closest-side, #0b1230 0%, #080d24 62%, #101a3f 88%, rgba(16, 26, 63, .9) 100%);
+  box-shadow: 0 0 0 2px #2b1c06, inset 0 0 0 1px rgba(239, 217, 161, .28), inset 0 0 90px 40px rgba(60, 90, 160, .1); }
+/* dashed amber ecliptic */
+.fx-c { width: 120vmin; height: 120vmin; left: 50%; top: 50%; margin: -60vmin 0 0 -60vmin; border-radius: 50%;
+  border: 1.5px dashed rgba(224, 193, 124, .38); transform: rotate(-18deg) scaleY(.4); }
+.fx-over { background: radial-gradient(130% 110% at 50% 50%, transparent 56%, rgba(3, 5, 14, .6)); }
+
+.sidebar { border-right: 1px solid rgba(201, 162, 94, .3); backdrop-filter: var(--blur); }
+.brand-mark { border-radius: 50%; background: linear-gradient(135deg, #efd9a1, #a67c3a 55%, #5a3f1a); color: #2b1c06;
+              font-weight: 700; box-shadow: 0 0 0 1px #2b1c06, 0 0 20px rgba(239, 217, 161, .35); }
+.brand-name { color: #efd9a1; text-transform: uppercase; letter-spacing: .18em; font-size: 13px; font-weight: 500; }
+.brand-sub { font-style: italic; color: rgba(239, 233, 216, .55); letter-spacing: .04em; }
+.nav-label { color: rgba(201, 162, 94, .8); }
+.nav-item { border-radius: 3px; letter-spacing: .04em; }
+.nav-item:hover { background: rgba(201, 162, 94, .1); }
+.nav-item.active { background: rgba(201, 162, 94, .16); color: #efd9a1; border-color: rgba(239, 217, 161, .45);
+                   text-shadow: 0 0 12px rgba(239, 217, 161, .5); }
+.nav-item.active::after { content: "✦"; margin-left: auto; font-size: 11px; color: #efd9a1; }
+.nav-item.active .nav-count { color: #efd9a1; }
+.side-card { border-radius: 4px; background: rgba(201, 162, 94, .08); }
+.avatar { background: rgba(201, 162, 94, .18); color: #efd9a1; box-shadow: inset 0 0 0 1px rgba(239, 217, 161, .45); }
+
+.page-title { color: #efd9a1; text-shadow: 0 0 22px rgba(239, 217, 161, .35); white-space: nowrap; }
+.page-sub { font-style: italic; color: rgba(239, 233, 216, .6); }
+.page-sub::after { content: " ✦"; color: #c9a25e; font-style: normal; }
+.topbar { border-bottom: 1px solid rgba(201, 162, 94, .25); }
+
+.btn { border-radius: 3px; letter-spacing: .1em; text-transform: uppercase; font-size: 11.5px; font-weight: 600; }
+.btn-primary { background: linear-gradient(180deg, #efd9a1, #c9a25e 60%, #a67c3a); color: #2b1c06; border-color: #6b4d22;
+               box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 22px -8px rgba(239, 217, 161, .8); }
+.btn-ghost { background: rgba(201, 162, 94, .08); backdrop-filter: var(--blur); }
+.input { border-radius: 3px; background: rgba(7, 11, 28, .6); }
+.tabs { border-radius: 3px; background: rgba(7, 11, 28, .5); }
+.tab { letter-spacing: .1em; text-transform: uppercase; font-size: 11px; }
+.tab.active { background: rgba(201, 162, 94, .2); color: #efd9a1; box-shadow: none; }
+
+.panel-head { padding-bottom: 10px; border-bottom: 1px solid rgba(201, 162, 94, .22); }
+.panel-title { color: #efd9a1; text-transform: uppercase; letter-spacing: .16em; font-size: 12.5px; font-weight: 600; }
+.panel-sub { font-style: italic; color: rgba(239, 233, 216, .5); }
+.kpi-label { color: rgba(201, 162, 94, .85); }
+.kpi-value { font-weight: 500; letter-spacing: .01em; }
+.kpi::before { content: ""; position: absolute; right: -30px; top: -34px; width: 120px; height: 120px; border-radius: 50%;
+               border: 1px solid rgba(201, 162, 94, .18); }
+.kpi:nth-child(even)::before { border-style: dashed; }
+.spark-line { stroke: #efd9a1; filter: drop-shadow(0 0 5px rgba(239, 217, 161, .7)); stroke-width: 1.5; }
+.kpi:nth-child(3) .spark-line { stroke: #bcd2ff; }
+
+.chart-grid line { stroke: rgba(201, 162, 94, .16); stroke-dasharray: 2 6; }
+.chart-area { fill: rgba(201, 162, 94, .12); }
+.chart-line { stroke: #efd9a1; filter: drop-shadow(0 0 6px rgba(239, 217, 161, .6)); }
+.chart-line-2 { stroke: #bcd2ff; stroke-dasharray: 4 6; }
+.chart-dot { fill: #fff; stroke: #efd9a1; filter: drop-shadow(0 0 9px rgba(255, 255, 255, .9)); }
+.chart-x, .bar-val, .col-sum { color: rgba(201, 162, 94, .85); }
+.bar-track { height: 5px; background: rgba(201, 162, 94, .14); }
+.bar { background: linear-gradient(90deg, rgba(201, 162, 94, .5), #c9a25e); }
+.bar-accent { background: linear-gradient(90deg, #c9a25e, #efd9a1); box-shadow: 0 0 12px rgba(239, 217, 161, .5); }
+.bar-label { letter-spacing: .06em; }
+
+.table th { color: rgba(201, 162, 94, .85); border-bottom-color: rgba(201, 162, 94, .35); }
+.table td { border-bottom-color: rgba(201, 162, 94, .14); }
+.table tbody tr:hover { background: rgba(201, 162, 94, .09); }
+.table strong { font-weight: 600; letter-spacing: .01em; }
+.table small { font-style: italic; }
+.tag { border-radius: 2px; border-color: currentColor; letter-spacing: .08em; text-transform: uppercase; font-size: 10px; }
+
+.feed-dot { background: #fff; box-shadow: 0 0 0 3px rgba(201, 162, 94, .16), 0 0 14px 2px rgba(255, 255, 255, .9); }
+.feed-item::before { background: rgba(201, 162, 94, .25); }
+.feed-item time { font-family: var(--font-mono); letter-spacing: .04em; }
+.check { border-radius: 2px; border-color: rgba(201, 162, 94, .6); }
+.task.done .check { background: #c9a25e; border-color: #efd9a1; color: #2b1c06; }
+
+.col { background: rgba(8, 13, 36, .5); border-radius: 6px; backdrop-filter: var(--blur); }
+.col-title { color: #efd9a1; letter-spacing: .18em; font-size: 11.5px; }
+.col-count { background: rgba(201, 162, 94, .2); color: #efd9a1; }
+.deal-name { font-weight: 600; }
+.deal-hot { border-color: rgba(239, 217, 161, .65); box-shadow: var(--shadow), 0 0 30px -10px rgba(239, 217, 161, .6); }
+.progress { background: rgba(201, 162, 94, .16); }
+.progress > i { background: linear-gradient(90deg, #a67c3a, #efd9a1); }
+.pager { border-top-color: rgba(201, 162, 94, .25); }
+.stylebar { backdrop-filter: var(--blur); border-radius: 3px; }

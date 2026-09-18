@@ -1,0 +1,166 @@
+/* 061 · Leather Field Notebook — The Saltmarsh Walk
+   A worn notebook on a dark wooden desk: the sidebar is stitched leather (#7a4423 → #2e1608 with a
+   2px dashed #d9b98a thread), the main column is ruled cream paper (#f4ead6 / #eadfc6, pale blue
+   rules every 28px, red margin line), headings are pressed Georgia, notes are Segoe Script in #1f3a6e. */
+
+:root {
+  --bg: #241b12;
+  --surface: #f4ead6;
+  --surface-2: #eadfc6;
+  --side-bg: #4a2410;
+  --side-ink: #e2c9a6;
+  --ink: #2b2419;
+  --ink-2: #5a5148;
+  --ink-3: #8a7c68;
+  --line: rgba(74, 36, 16, .28);
+  --accent: #1f3a6e;
+  --accent-ink: #f4ead6;
+  --accent-2: #a8703a;
+  --accent-soft: rgba(31, 58, 110, .12);
+  --ok: #3f6b3a; --warn: #9a6a1e; --danger: #a8382a; --info: #1f3a6e;
+  --ok-soft: rgba(63, 107, 58, .14); --warn-soft: rgba(154, 106, 30, .16);
+  --danger-soft: rgba(168, 56, 42, .13); --info-soft: rgba(31, 58, 110, .12);
+  --font-body: Georgia, "Iowan Old Style", Palatino, "Times New Roman", serif;
+  --font-display: Georgia, "Iowan Old Style", Palatino, serif;
+  --font-mono: "Courier New", Courier, ui-monospace, monospace;
+  --fs: 13.5px;
+  --title-size: 34px; --title-weight: 400; --title-tracking: .02em;
+  --label-case: uppercase; --label-tracking: .22em;
+  --kpi-size: 34px;
+  --radius: 3px; --radius-sm: 2px; --radius-pill: 999px;
+  --border-w: 1px;
+  --shadow: 0 1px 0 rgba(255, 255, 255, .5), 0 12px 24px -18px rgba(28, 21, 14, .8);
+  --shadow-hover: 0 1px 0 rgba(255, 255, 255, .6), 0 18px 34px -16px rgba(28, 21, 14, .9);
+  --pad: 18px; --gap: 16px; --side-w: 246px;
+  --chart-stroke: 2.2;
+}
+
+/* dark wooden desk with a warm overhead spotlight */
+body { background: radial-gradient(85% 70% at 50% -10%, #3a2c1e 0%, #2a2118 45%, #1c150e 100%); }
+.fx-a { inset: 0; opacity: .5;
+        background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .28) 0 3px, transparent 3px 11px,
+                    rgba(255, 220, 170, .05) 11px 12px, transparent 12px 22px); }
+.fx-b { left: 12%; top: -24vh; width: 76%; height: 80vh; filter: blur(50px); opacity: .45;
+        background: radial-gradient(closest-side, rgba(255, 216, 158, .5), transparent 72%); }
+.fx-c { right: 6%; bottom: 5%; width: 190px; height: 190px; border-radius: 50%; opacity: .5;
+        border: 11px solid rgba(96, 58, 24, .35); mix-blend-mode: multiply; filter: blur(1.5px); }
+.fx-over { background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(20, 14, 8, .5) 100%); }
+
+/* the stitched leather cover */
+.sidebar { border-right: 0;
+  background:
+    radial-gradient(60% 50% at 22% 16%, rgba(255, 190, 130, .16), transparent 70%),
+    radial-gradient(70% 60% at 82% 88%, rgba(0, 0, 0, .45), transparent 70%),
+    repeating-radial-gradient(circle at 30% 30%, rgba(0, 0, 0, .10) 0 1px, transparent 1px 3px),
+    linear-gradient(140deg, #7a4423 0%, #6b3a1e 32%, #4a2410 68%, #2e1608 100%);
+  box-shadow: inset -14px 0 26px -16px #000, 6px 0 22px -10px rgba(0, 0, 0, .8); position: relative; }
+.sidebar::after { content: ""; position: absolute; inset: 12px; border: 2px dashed #d9b98a; opacity: .55;
+                  border-radius: 4px; pointer-events: none; }
+.brand-mark { background: #2e1608; color: #d9b98a; border: 1px solid #a8703a; font-family: var(--font-display);
+              font-weight: 400; box-shadow: inset 0 1px 0 rgba(217, 185, 138, .4); }
+.brand-name { color: #f0dcbb; text-transform: uppercase; letter-spacing: .22em; font-size: 12px; font-weight: 400;
+              text-shadow: 1px 1px 0 rgba(255, 220, 170, .22), -1px -1px 0 rgba(0, 0, 0, .6); }
+.brand-sub { color: #b9906a; font-style: italic; letter-spacing: .06em; }
+.nav-label { color: #b9906a; font-size: 9px; }
+.nav-item { border-radius: 2px; color: #e2c9a6; letter-spacing: .02em; }
+.nav-item:hover { background: rgba(217, 185, 138, .12); }
+.nav-item.active { background: rgba(217, 185, 138, .18); color: #fbe9cb; border-color: rgba(217, 185, 138, .5);
+                   box-shadow: inset 0 1px 0 rgba(255, 230, 190, .25); }
+.nav-count { color: #b9906a; }
+.side-card { background: rgba(46, 22, 8, .6); border-color: rgba(217, 185, 138, .35); }
+.side-card-name { color: #f0dcbb; } .side-card-role { color: #b9906a; }
+.avatar { background: #d9b98a; color: #4a2410; font-family: var(--font-display); }
+
+/* ruled cream paper with a red margin rule */
+.main { background:
+    linear-gradient(90deg, transparent 0 20px, rgba(178, 62, 48, .55) 20px 21px, transparent 21px),
+    repeating-linear-gradient(180deg, transparent 0 27px, rgba(120, 155, 200, .5) 27px 28px),
+    linear-gradient(160deg, #f6eeda 0%, #f1e6cd 55%, #eadfc6 100%);
+  box-shadow: inset 14px 0 26px -18px rgba(60, 34, 14, .8); padding: 0 26px 40px 30px; }
+
+.topbar { border-bottom: 1px solid rgba(178, 62, 48, .3); margin-bottom: 18px; }
+.page-title { font-family: "Segoe Script", "Bradley Hand", "Brush Script MT", "Snell Roundhand", "Lucida Handwriting", cursive;
+              color: #1f3a6e; transform: rotate(-.8deg); transform-origin: left bottom; white-space: nowrap;
+              text-decoration: underline; text-decoration-style: wavy; text-decoration-thickness: 1px;
+              text-underline-offset: 8px; text-decoration-color: rgba(31, 58, 110, .35); }
+.page-sub { font-style: italic; color: #5a5148; letter-spacing: .02em; font-size: 12px; text-transform: none; }
+.page-sub::before { content: "— "; }
+.input { border-radius: 2px; background: rgba(255, 252, 244, .8); border-color: rgba(74, 36, 16, .3);
+         font-family: var(--font-body); }
+.btn { border-radius: 3px; text-transform: uppercase; letter-spacing: .14em; font-size: 10px; font-weight: 400; }
+.btn-primary { background: linear-gradient(180deg, #6b3a1e, #4a2410); border-color: #2e1608; color: #f4ead6;
+               box-shadow: inset 0 1px 0 rgba(217, 185, 138, .35), 0 2px 0 #2e1608; }
+.btn-primary:hover { filter: brightness(1.12); }
+.btn-primary:active { box-shadow: inset 0 1px 0 rgba(217, 185, 138, .2); }
+.btn-ghost { background: rgba(255, 252, 244, .6); border-color: rgba(74, 36, 16, .35); }
+.btn-ghost:hover { border-color: #6b3a1e; color: #4a2410; }
+.link { color: #1f3a6e; font-style: italic; font-weight: 400; }
+
+/* panels are loose sheets and pasted-in cards */
+.panel { border-color: rgba(74, 36, 16, .22);
+  background: repeating-linear-gradient(180deg, transparent 0 27px, rgba(120, 155, 200, .26) 27px 28px),
+              rgba(255, 252, 244, .72); }
+.panel-title { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: .18em;
+               font-size: 11.5px; color: #4a2410;
+               text-shadow: 1px 1px 0 rgba(255, 255, 255, .7), -1px -1px 0 rgba(74, 36, 16, .18); }
+.panel-sub { font-style: italic; color: #8a7c68; }
+.tabs { border-radius: 3px; background: rgba(234, 223, 198, .8); border-color: rgba(74, 36, 16, .28); }
+.tab { border-radius: 2px; font-style: italic; }
+.tab.active { background: #4a2410; color: #f4ead6; box-shadow: none; }
+.tab.active b { color: #d9b98a; }
+
+.kpi { background: rgba(255, 252, 244, .82); }
+.kpi:nth-child(odd) { transform: rotate(-.5deg); }
+.kpi:nth-child(even) { transform: rotate(.45deg); }
+.kpi:hover { transform: rotate(0deg) translateY(-2px); }
+/* a strip of translucent tape across the top-left corner of each card */
+.kpi::before { content: ""; position: absolute; left: -16px; top: 12px; width: 74px; height: 19px;
+               background: rgba(238, 214, 138, .5); border-left: 1px solid rgba(255, 255, 255, .5);
+               border-right: 1px solid rgba(160, 130, 60, .3); transform: rotate(-34deg); }
+.kpi-label { color: #8a7c68; font-size: 9px; }
+.kpi-value { font-family: "Segoe Script", "Bradley Hand", "Brush Script MT", "Snell Roundhand", cursive;
+             color: #1f3a6e; font-weight: 400; letter-spacing: 0; }
+.kpi-foot { font-style: italic; }
+.spark-line { stroke: #1f3a6e; stroke-width: 1.6; }
+.kpi:nth-child(3) .spark-line { stroke: #a8382a; }
+
+.chart-grid line { stroke: rgba(120, 155, 200, .4); }
+.chart-area { fill: rgba(31, 58, 110, .10); }
+.chart-line { stroke: #1f3a6e; }
+.chart-line-2 { stroke: #a8382a; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.chart-dot { fill: #f4ead6; stroke: #a8382a; }
+.chart-x, .bar-val, .col-sum, .pager-info { font-family: var(--font-mono); font-size: 11px; }
+.swatch { border-radius: 50%; background: #1f3a6e; } .swatch-2 { background: #a8382a; }
+.bar-track { height: 8px; background: rgba(74, 36, 16, .12); }
+.bar { background: linear-gradient(180deg, #52709e, #1f3a6e); }
+.bar-accent { background: linear-gradient(180deg, #b8703c, #7a4423); }
+.bar-label { font-style: italic; }
+
+.table th { color: #8a7c68; font-size: 9px; }
+.table td { border-bottom-color: rgba(120, 155, 200, .4); }
+.table tbody tr:hover { background: rgba(238, 214, 138, .24); }
+.table strong { font-family: "Segoe Script", "Bradley Hand", "Brush Script MT", cursive; font-weight: 400;
+                font-size: 16px; color: #1f3a6e; }
+.tag { border-radius: 999px; border-color: currentColor; text-transform: uppercase; letter-spacing: .12em; font-size: 9px; }
+.feed-dot { background: #a8382a; box-shadow: 0 0 0 3px rgba(168, 56, 42, .16); }
+.feed-item::before { background: rgba(74, 36, 16, .2); }
+.feed-item strong { font-family: "Segoe Script", "Bradley Hand", "Brush Script MT", cursive; font-weight: 400; font-size: 15px; color: #1f3a6e; }
+.feed-item time { font-family: var(--font-mono); font-size: 10.5px; }
+.check { border-radius: 2px; border-color: #8a7c68; }
+.task.done .check { background: #1f3a6e; border-color: #1f3a6e; }
+.task-text { font-style: italic; }
+
+.col { background: rgba(234, 223, 198, .55); border-color: rgba(74, 36, 16, .22); border-style: dashed; }
+.col-title { font-family: var(--font-display); font-weight: 400; font-size: 11px; color: #4a2410; }
+.col-count { background: #4a2410; color: #f4ead6; }
+.deal { background: rgba(255, 252, 244, .88); }
+.deal:nth-child(odd) { transform: rotate(-.6deg); }
+.deal:hover { transform: rotate(0deg) translateY(-3px); }
+.deal-name { font-family: "Segoe Script", "Bradley Hand", "Brush Script MT", cursive; font-weight: 400;
+             font-size: 17px; color: #1f3a6e; }
+.deal-co { font-style: italic; }
+.deal-hot { border-color: #a8382a; box-shadow: var(--shadow), inset 0 0 0 1px rgba(168, 56, 42, .3); }
+.progress { background: rgba(74, 36, 16, .14); }
+.progress > i { background: #1f3a6e; }
+.pager { border-top-color: rgba(178, 62, 48, .3); font-style: italic; }
+.stylebar { background: #f4ead6; border-color: rgba(74, 36, 16, .35); }

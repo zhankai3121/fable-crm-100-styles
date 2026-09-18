@@ -1,0 +1,126 @@
+/* 006 · Constellation — Interactive Particle Field
+   Space-navy void #060b1f, hundreds of twinkling particles with periwinkle #a9b4ff threads
+   strung between them, frosted 4px-radius glass panels, thin serif title, monospace telemetry. */
+
+:root {
+  --bg: #060b1f;
+  --surface: rgba(6, 11, 31, .55);
+  --surface-2: rgba(169, 180, 255, .08);
+  --side-bg: rgba(3, 6, 26, .62);
+  --side-ink: rgba(236, 239, 255, .6);
+  --ink: #ecefff; --ink-2: rgba(236, 239, 255, .68); --ink-3: rgba(236, 239, 255, .42);
+  --line: rgba(236, 239, 255, .18);
+  --accent: #a9b4ff; --accent-ink: #060b1f; --accent-2: #7f6ad0;
+  --accent-soft: rgba(169, 180, 255, .16);
+  --ok: #8fe3c4; --warn: #f2cf87; --danger: #ff8fa8; --info: #a9b4ff;
+  --ok-soft: rgba(143, 227, 196, .13); --warn-soft: rgba(242, 207, 135, .13);
+  --danger-soft: rgba(255, 143, 168, .13); --info-soft: rgba(169, 180, 255, .16);
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs: 13.5px;
+  --title-size: 40px; --title-weight: 300; --title-tracking: .18em;
+  --label-tracking: .42em;
+  --kpi-size: 34px;
+  --radius: 4px; --radius-sm: 4px;
+  --border-w: 1px;
+  --shadow: 0 18px 40px -28px #000;
+  --shadow-hover: 0 22px 46px -24px #000, 0 0 0 1px rgba(169, 180, 255, .3);
+  --blur: blur(14px) saturate(120%);
+  --pad: 18px; --gap: 16px;
+  --chart-stroke: 1.6;
+}
+
+body { background: #060b1f; }
+
+/* the field: washes, a static starfield, drifting threads, a breathing gravity well */
+.fx { background:
+  radial-gradient(90% 60% at 50% 118%, rgba(66,79,160,.22), transparent 70%),
+  radial-gradient(60% 50% at 6% -6%, rgba(120,90,200,.1), transparent 70%),
+  radial-gradient(120% 100% at 50% 50%, transparent 40%, #03061a 100%),
+  radial-gradient(1.4px 1.4px at 8% 14%, #fff, transparent 60%), radial-gradient(1px 1px at 21% 62%, #a9b4ff, transparent 60%),
+  radial-gradient(1.6px 1.6px at 34% 24%, #fff, transparent 60%), radial-gradient(1px 1px at 46% 78%, #a9b4ff, transparent 60%),
+  radial-gradient(1.2px 1.2px at 57% 36%, #fff, transparent 60%), radial-gradient(1.7px 1.7px at 69% 12%, #a9b4ff, transparent 60%),
+  radial-gradient(1px 1px at 76% 58%, #fff, transparent 60%), radial-gradient(1.5px 1.5px at 88% 30%, #a9b4ff, transparent 60%),
+  radial-gradient(1.2px 1.2px at 94% 72%, #fff, transparent 60%), radial-gradient(1px 1px at 14% 88%, #a9b4ff, transparent 60%),
+  radial-gradient(1.4px 1.4px at 62% 92%, #fff, transparent 60%), radial-gradient(1px 1px at 40% 50%, #a9b4ff, transparent 60%),
+  #060b1f; }
+.fx-a { inset: -20%; opacity: .4; animation: weave 90s linear infinite;
+        background: repeating-linear-gradient(24deg, rgba(169,180,255,.55) 0 .8px, transparent .8px 150px),
+                    repeating-linear-gradient(-57deg, rgba(169,180,255,.45) 0 .8px, transparent .8px 200px); }
+@keyframes weave { to { transform: translate(-90px, 60px); } }
+.fx-b { inset: -20%; opacity: .14;
+        background: repeating-linear-gradient(83deg, rgba(169,180,255,.5) 0 .8px, transparent .8px 300px),
+                    repeating-linear-gradient(-14deg, rgba(255,255,255,.35) 0 .8px, transparent .8px 340px); }
+.fx-c { width: 42vmax; height: 42vmax; left: 58%; top: 30%; margin: -21vmax 0 0 -21vmax; border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(169,180,255,.22), transparent 70%); filter: blur(30px);
+        animation: well 14s ease-in-out infinite alternate; }
+@keyframes well { to { transform: scale(1.3) translate(-8vw, 6vh); opacity: .55; } }
+.fx-over { background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(3,6,26,.55) 100%); }
+
+.sidebar { border-right-color: rgba(236,239,255,.1); }
+.brand-mark { border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff 0 18%, #a9b4ff 60%, #3d3f8c 100%);
+              color: #060b1f; font-family: var(--font-display); box-shadow: 0 0 18px rgba(169,180,255,.55); }
+.brand-name { font-family: var(--font-display); font-weight: 300; letter-spacing: .12em; }
+.brand-sub { font-family: var(--font-mono); letter-spacing: .24em; text-transform: uppercase; font-size: 9px; }
+.nav-label { font-family: var(--font-mono); font-size: 9px; }
+.nav-item { letter-spacing: .06em; }
+.nav-item.active { color: #ecefff; background: rgba(169,180,255,.12); border-color: rgba(169,180,255,.3);
+                   box-shadow: 0 0 22px -10px rgba(169,180,255,.9); }
+.nav-item.active .nav-ico { color: #a9b4ff; text-shadow: 0 0 10px #a9b4ff; }
+.avatar { background: radial-gradient(circle at 34% 30%, #fff 0 14%, #a9b4ff 62%, #33356f 100%); color: #060b1f; }
+
+.page-title { text-shadow: 0 0 26px rgba(169,180,255,.45); white-space: nowrap; }
+.page-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .3em; font-size: 10px; }
+.input, .btn, .tabs, .tab { border-radius: 4px; }
+.btn { letter-spacing: .08em; }
+.btn-primary { background: rgba(169,180,255,.18); color: #ecefff; border-color: rgba(169,180,255,.5);
+               box-shadow: 0 0 22px -8px rgba(169,180,255,.8); }
+.btn-primary:hover { background: rgba(169,180,255,.3); filter: none; }
+.btn-ghost { background: rgba(6,11,31,.5); }
+.input { background: rgba(3,6,26,.5); }
+
+.kpi-label { font-family: var(--font-mono); font-size: 9.5px; }
+.kpi-value { font-family: var(--font-display); font-weight: 300; letter-spacing: .01em; }
+.kpi::after { content: ""; position: absolute; right: -40px; bottom: -40px; width: 130px; height: 130px; border-radius: 50%;
+              background: radial-gradient(closest-side, rgba(169,180,255,.22), transparent 72%); }
+.kpi > * { position: relative; z-index: 1; }
+.spark-line { stroke: #a9b4ff; stroke-width: 1.4; filter: drop-shadow(0 0 5px rgba(169,180,255,.9)); }
+.panel-title { font-weight: 400; letter-spacing: .05em; font-size: 16px; }
+.panel-sub { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+
+.chart-grid line { stroke: rgba(236,239,255,.08); }
+.chart-line { stroke: #ecefff; filter: drop-shadow(0 0 6px rgba(169,180,255,.9)); }
+.chart-line-2 { stroke: #7f6ad0; stroke-width: 1; stroke-dasharray: 2 6; }
+.chart-area { fill: rgba(169,180,255,.09); }
+.chart-dot { fill: #060b1f; stroke: #fff; stroke-width: 1.6; filter: drop-shadow(0 0 8px #a9b4ff); }
+.swatch { border-radius: 50%; width: 8px; height: 8px; box-shadow: 0 0 8px rgba(169,180,255,.9); }
+.swatch-2 { box-shadow: none; }
+.bar-track { height: 3px; background: rgba(236,239,255,.1); }
+.bar { background: rgba(169,180,255,.45); }
+.bar-accent { background: #ecefff; box-shadow: 0 0 12px rgba(169,180,255,.9); }
+.bar-label, .bar-val { font-family: var(--font-mono); font-size: 11.5px; }
+
+.table th { font-family: var(--font-mono); font-size: 9.5px; }
+.table td { border-bottom-color: rgba(236,239,255,.08); }
+.table tbody tr:hover { background: rgba(169,180,255,.07); }
+.table strong { font-weight: 500; }
+.tag { border-color: currentColor; font-weight: 500; letter-spacing: .06em; }
+
+/* ripple ring on each activity particle */
+.feed-item::before { background: rgba(169,180,255,.22); }
+.feed-dot { background: #fff; box-shadow: 0 0 10px rgba(169,180,255,.9); }
+.feed-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid rgba(169,180,255,.55);
+                   animation: ripple 3.6s ease-out infinite; }
+.feed-item:nth-child(2) .feed-dot::after { animation-delay: .9s; }
+.feed-item:nth-child(3) .feed-dot::after { animation-delay: 1.8s; }
+.feed-item:nth-child(4) .feed-dot::after { animation-delay: 2.7s; }
+@keyframes ripple { from { transform: scale(.6); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
+.check { border-radius: 50%; border-color: rgba(236,239,255,.35); }
+.task.done .check { background: #a9b4ff; border-color: #a9b4ff; color: #060b1f; }
+.col { background: rgba(3,6,26,.45); }
+.col-title { font-family: var(--font-mono); font-size: 11px; letter-spacing: .24em; }
+.deal-hot { border-color: rgba(169,180,255,.6); box-shadow: var(--shadow), 0 0 30px -10px rgba(169,180,255,.9); }
+.progress { height: 2px; background: rgba(236,239,255,.12); }
+.progress > i { background: #a9b4ff; box-shadow: 0 0 8px rgba(169,180,255,.9); }
+.stylebar { background: rgba(6,11,31,.7); }

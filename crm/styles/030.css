@@ -1,0 +1,135 @@
+/* 030 · Nami no Yume — Animated Ukiyo-e Seascape
+   The app is a woodblock sheet: warm cream paper under a straw-to-sea-grey sky, a snow-capped
+   mountain, three Prussian-blue swells with carved stripe hatching and cream foam claws rolling
+   at the bottom, a vermilion seal for the brand mark, and paper grain multiplied over everything. */
+
+:root {
+  --bg: #efe3c6;
+  --surface: rgba(246, 239, 220, .86);
+  --surface-2: #e6dabb;
+  --side-bg: rgba(239, 227, 198, .95);
+  --side-ink: #26405c;
+  --ink: #0b1d33;
+  --ink-2: #26405c;
+  --ink-3: #6f7f8a;
+  --line: rgba(11, 29, 51, .28);
+  --accent: #1b3a5c;
+  --accent-ink: #f6efdc;
+  --accent-2: #6f9cc2;
+  --accent-soft: rgba(27, 58, 92, .13);
+  --ok: #2f6b52; --warn: #a9701d; --danger: #b8322a; --info: #2f5a86;
+  --ok-soft: rgba(47, 107, 82, .14); --warn-soft: rgba(169, 112, 29, .15);
+  --danger-soft: rgba(184, 50, 42, .14); --info-soft: rgba(47, 90, 134, .13);
+  --font-body: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, ui-serif, serif;
+  --font-display: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, ui-serif, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 13.5px;
+  --title-size: 34px; --title-weight: 700; --title-tracking: -.01em;
+  --label-tracking: .14em;
+  --kpi-size: 32px;
+  --radius: 2px; --radius-sm: 2px; --radius-pill: 2px;
+  --border-w: 2px;
+  --shadow: 0 10px 22px -18px rgba(11, 29, 51, .8);
+  --shadow-hover: 0 14px 26px -14px rgba(11, 29, 51, .85);
+  --chart-stroke: 2.5;
+}
+
+body { background: linear-gradient(180deg, #e9dcb9 0%, #e2d5b2 30%, #cfcdb4 50%, #9fb0b3 62%, #6f9cc2 66%, #3d6d9a 100%); }
+
+/* sun disc, mountain, and three swells with carved stripes and foam */
+.fx-a { right: 12vw; top: 5vh; width: 128px; height: 128px; border-radius: 50%; opacity: .5;
+        background: radial-gradient(circle, #f6efdc 0 52%, rgba(246, 239, 220, 0) 70%); }
+.fx-a::after { content: ""; position: absolute; left: -46vw; top: 12vh; width: 62vw; height: 30vh;
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+        background: linear-gradient(180deg, #f6efdc 0 16%, #8ea0b8 30%, #3f5470 100%); opacity: .75; }
+.fx-b { left: -6vw; right: -6vw; bottom: -4vh; height: 58vh; opacity: .92;
+        border-radius: 50% 50% 0 0 / 30% 34% 0 0;
+        background: linear-gradient(180deg, #4a7ba8 0%, #2f5a86 45%, #132c47 100%);
+        animation: swell 16s ease-in-out infinite alternate; }
+.fx-b::after { content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: .35;
+        background: repeating-linear-gradient(58deg, rgba(246, 239, 220, .55) 0 2px, transparent 2px 13px); }
+.fx-c { left: -14vw; bottom: -10vh; width: 74vw; height: 72vh; opacity: .95;
+        border-radius: 58% 42% 0 0 / 72% 44% 0 0; border-top: 3px solid #0b1d33;
+        background: linear-gradient(180deg, #3a6b98 0%, #1b3a5c 48%, #0f2540 100%);
+        animation: swell 21s ease-in-out infinite alternate-reverse; }
+/* foam claws hooking off the great crest */
+.fx-c::before { content: ""; position: absolute; left: 14%; top: -18px; width: 62%; height: 74px;
+        background:
+          radial-gradient(14px 14px at 6% 60%, #f6efdc 0 62%, transparent 64%),
+          radial-gradient(10px 10px at 14% 34%, #f6efdc 0 62%, transparent 64%),
+          radial-gradient(7px 7px at 20% 16%, #f6efdc 0 62%, transparent 64%),
+          radial-gradient(13px 13px at 38% 66%, #f6efdc 0 62%, transparent 64%),
+          radial-gradient(9px 9px at 45% 40%, #f6efdc 0 62%, transparent 64%),
+          radial-gradient(12px 12px at 68% 62%, #f6efdc 0 62%, transparent 64%),
+          radial-gradient(8px 8px at 76% 38%, #f6efdc 0 62%, transparent 64%),
+          radial-gradient(11px 11px at 92% 64%, #f6efdc 0 62%, transparent 64%); }
+@keyframes swell { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(2vw, -1.6vh, 0); } }
+.fx-over { mix-blend-mode: multiply; }
+.fx-over::before { content: ""; position: absolute; inset: 0; opacity: .16; background-size: 200px 200px;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyMDAnIGhlaWdodD0nMjAwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC43NScgbnVtT2N0YXZlcz0nMicgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjxmZUNvbG9yTWF0cml4IHR5cGU9J3NhdHVyYXRlJyB2YWx1ZXM9JzAnLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMjAwJyBoZWlnaHQ9JzIwMCcgZmlsdGVyPSd1cmwoI24pJyBvcGFjaXR5PScwLjU1Jy8+PC9zdmc+"); }
+/* the carved vertical title, stamped down the inner edge of the sidebar */
+.fx-over::after { content: "波の夢"; position: absolute; left: 186px; top: 44%; writing-mode: vertical-rl;
+                  font: 700 23px/1 "Iowan Old Style", Palatino, Georgia, serif; letter-spacing: .22em;
+                  color: rgba(11, 29, 51, .3); }
+
+.sidebar { border-right: 2px solid #0b1d33; }
+/* vermilion seal stamp */
+.brand-mark { border-radius: 1px; background: #b8322a; color: #f6efdc; border: 2px solid #b8322a;
+              box-shadow: inset 0 0 0 2px #f6efdc; font-family: var(--font-display); font-weight: 700; transform: rotate(-2deg); }
+.brand-name { font-weight: 700; letter-spacing: .02em; }
+.brand-sub { font-style: italic; color: #6f7f8a; }
+.nav-item.active { background: rgba(27, 58, 92, .14); color: #0b1d33; border-color: #0b1d33; }
+.side-card { border-color: #0b1d33; background: rgba(246, 239, 220, .9); }
+.avatar { border-radius: 1px; background: rgba(27, 58, 92, .16); color: #1b3a5c; }
+
+.page-title { color: #0b1d33; }
+.page-sub { font-style: italic; }
+.panel, .kpi, .deal, .col { border-color: #0b1d33; }
+.btn { border-radius: 2px; border-color: #0b1d33; }
+.btn-ghost { background: rgba(246, 239, 220, .8); }
+.input { background: rgba(246, 239, 220, .85); border-color: #0b1d33; }
+.tabs { background: rgba(246, 239, 220, .8); border-color: #0b1d33; }
+.tab.active { background: #1b3a5c; color: #f6efdc; box-shadow: none; }
+.tab.active b { color: #bcd2e4; }
+
+/* hover slips the colour blocks out of register, like a misprinted impression */
+.kpi, .deal, .panel { transition: box-shadow .9s, transform .9s; }
+.kpi:hover, .deal:hover { transform: translate(2px, 3px); box-shadow: -4px 2px 0 rgba(246, 239, 220, .9), 5px -3px 0 rgba(27, 58, 92, .35), var(--shadow); }
+.kpi-value { font-weight: 700; letter-spacing: -.02em; }
+.kpi-label { color: #4a5b68; }
+.spark-line { stroke: #1b3a5c; stroke-width: 2.5; }
+.kpi:nth-child(3) .spark-line { stroke: #b8322a; }
+
+.panel-title { font-weight: 700; font-size: 17px; }
+.panel-sub { font-style: italic; }
+.chart-grid line { stroke: rgba(11, 29, 51, .16); }
+.chart-area { fill: rgba(47, 90, 134, .22); }
+.chart-line { stroke: #0b1d33; stroke-width: 2.5; }
+.chart-line-2 { stroke: #b8322a; stroke-dasharray: 7 5; }
+.chart-dot { fill: #f6efdc; stroke: #b8322a; stroke-width: 3; }
+.swatch { border-radius: 0; background: #0b1d33; box-shadow: 0 0 0 1px #0b1d33; }
+.swatch-2 { background: #b8322a; }
+.bar-track { height: 13px; border-radius: 0; background: #e0d4b4; box-shadow: inset 0 0 0 1px rgba(11, 29, 51, .5); }
+.bar { border-radius: 0; background-color: #2f5a86;
+       background-image: repeating-linear-gradient(58deg, rgba(246, 239, 220, .5) 0 2px, transparent 2px 9px); }
+.bar-accent { background-color: #b8322a; }
+.bar-val, .chart-x, .col-sum { font-family: var(--font-mono); }
+
+.table th { color: #4a5b68; border-bottom: 2px solid #0b1d33; }
+.table td { border-bottom-color: rgba(11, 29, 51, .18); }
+.table tbody tr:hover { background: rgba(111, 156, 194, .2); }
+.tag { border-radius: 1px; border-color: currentColor; letter-spacing: .04em; }
+.feed-item::before { background: rgba(11, 29, 51, .3); }
+.feed-dot { border-radius: 1px; background: #b8322a; box-shadow: 0 0 0 2px rgba(184, 50, 42, .2); transform: rotate(45deg); }
+.check { border-radius: 0; border-color: #1b3a5c; }
+.task.done .check { background: #1b3a5c; border-color: #1b3a5c; }
+.col { background: rgba(230, 218, 187, .82); }
+.col-title { letter-spacing: .1em; }
+.col-count { border-radius: 1px; background: #0b1d33; color: #f6efdc; }
+.deal-hot { border-color: #b8322a; box-shadow: 3px 3px 0 rgba(184, 50, 42, .28); }
+.progress { border-radius: 0; background: #d9cca9; height: 5px; }
+.progress > i { border-radius: 0; background: #1b3a5c; }
+.pager { border-top: 2px solid #0b1d33; }
+.stylebar { border-color: #0b1d33; border-radius: 2px; }
+
+@media (prefers-reduced-motion: reduce) { .fx-b, .fx-c { animation: none; } }

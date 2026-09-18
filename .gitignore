@@ -1,0 +1,11 @@
+# Third-party material copied from the source gallery — kept local only, not republished
+data/styles.json
+crm/source/
+scrape.py
+
+# local tooling
+__pycache__/
+crm/thumbs/.profile-*/
+crm/thumbs/*.png
+crm/thumbs/*-pipeline.jpg
+crm/thumbs/*-customers.jpg

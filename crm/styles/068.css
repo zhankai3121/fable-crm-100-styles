@@ -1,0 +1,138 @@
+/* 068 · Kaleidoscope — Brass Eyepiece of Living Glass
+   A near-black warm-brown room (#0e0c0a with a #241c14 glow) holding one huge jewel mandala
+   — twelve mirrored wedges of #7b1fa2 / #c2185b / #0288d1 / #00897b / #f9a825 — ringed by a
+   rotating brass rim; panels are dark felt glass with machined brass hairlines and parchment ink. */
+
+:root {
+  --bg: #0e0c0a;
+  --surface: rgba(20, 16, 12, .93);
+  --surface-2: rgba(40, 31, 21, .8);
+  --side-bg: rgba(14, 12, 10, .88);
+  --side-ink: rgba(233, 220, 196, .55);
+  --ink: #e9dcc4;
+  --ink-2: rgba(233, 220, 196, .74);
+  --ink-3: rgba(233, 220, 196, .5);
+  --line: rgba(201, 154, 60, .26);
+  --accent: #c99a3c;
+  --accent-ink: #1a1208;
+  --accent-2: #0288d1;
+  --accent-soft: rgba(201, 154, 60, .16);
+  --ok: #00897b; --warn: #f9a825; --danger: #e53935; --info: #0288d1;
+  --ok-soft: rgba(0, 137, 123, .2); --warn-soft: rgba(249, 168, 37, .16);
+  --danger-soft: rgba(229, 57, 53, .18); --info-soft: rgba(2, 136, 209, .18);
+  --font-body: ui-sans-serif, system-ui, "Helvetica Neue", Helvetica, sans-serif;
+  --font-display: Georgia, "Iowan Old Style", Palatino, ui-serif, serif;
+  --font-mono: ui-monospace, Menlo, Consolas, "Courier New", monospace;
+  --fs: 13.5px;
+  --title-size: 34px; --title-weight: 400; --title-tracking: .01em;
+  --label-case: uppercase; --label-tracking: .24em;
+  --kpi-size: 32px;
+  --radius: 10px; --radius-sm: 7px;
+  --shadow: inset 0 1px 0 rgba(243, 213, 138, .14), 0 26px 50px -30px #000;
+  --shadow-hover: inset 0 1px 0 rgba(243, 213, 138, .26), 0 30px 56px -26px #000, 0 0 0 1px rgba(201, 154, 60, .5);
+  --blur: blur(10px) saturate(115%);
+  --chart-stroke: 2.5;
+}
+
+body { background: radial-gradient(60% 60% at 50% 46%, #241c14 0%, #0e0c0a 66%); }
+
+/* the mandala: twelve mirrored jewel wedges, wheeling at 0.06 rad/s */
+.fx-a { width: 104vmin; height: 104vmin; left: 50%; top: 50%; margin: -52vmin 0 0 -52vmin; opacity: .5; mix-blend-mode: screen;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(255,255,255,.14) 0deg 0.4deg, transparent 0.4deg 30deg),
+    conic-gradient(from 0deg, #7b1fa2 0deg 15deg, #c2185b 15deg 30deg, #0288d1 30deg 45deg, #00897b 45deg 60deg,
+      #f9a825 60deg 75deg, #3949ab 75deg 90deg, #e53935 90deg 105deg, #f9a825 105deg 120deg,
+      #00897b 120deg 135deg, #0288d1 135deg 150deg, #c2185b 150deg 165deg, #7b1fa2 165deg 180deg,
+      #7b1fa2 180deg 195deg, #c2185b 195deg 210deg, #0288d1 210deg 225deg, #00897b 225deg 240deg,
+      #f9a825 240deg 255deg, #e53935 255deg 270deg, #3949ab 270deg 285deg, #f9a825 285deg 300deg,
+      #00897b 300deg 315deg, #0288d1 315deg 330deg, #c2185b 330deg 345deg, #7b1fa2 345deg 360deg);
+  filter: blur(16px) saturate(150%);
+  -webkit-mask-image: radial-gradient(circle, #000 0 40%, rgba(0,0,0,.6) 46%, transparent 50%);
+  mask-image: radial-gradient(circle, #000 0 40%, rgba(0,0,0,.6) 46%, transparent 50%);
+  animation: wheel 105s linear infinite; }
+/* brass rim around the lens, with knurling hairlines */
+.fx-b { width: 112vmin; height: 112vmin; left: 50%; top: 50%; margin: -56vmin 0 0 -56vmin; border-radius: 50%; opacity: .95;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(26,18,8,.5) 0deg 0.5deg, transparent 0.5deg 2deg),
+    conic-gradient(from 20deg, #5a3a0c, #c99a3c 12%, #f3d58a 22%, #9c6a1e 38%, #5a3a0c 52%, #c99a3c 66%, #f3d58a 78%, #9c6a1e 90%, #5a3a0c);
+  -webkit-mask-image: radial-gradient(circle, transparent 0 41%, #000 43% 49%, transparent 51%);
+  mask-image: radial-gradient(circle, transparent 0 41%, #000 43% 49%, transparent 51%);
+  animation: wheel 40s linear infinite reverse; }
+/* drifting glint band across the glass */
+.fx-c { inset: 0; opacity: .16; mix-blend-mode: screen;
+  background: linear-gradient(118deg, transparent 40%, #f3d58a 50%, transparent 60%); background-size: 240% 100%;
+  animation: glint 9s ease-in-out infinite alternate; }
+@keyframes wheel { to { transform: rotate(360deg); } }
+@keyframes glint { from { background-position: 0 0; } to { background-position: 100% 0; } }
+/* felt grain + lens vignette */
+.fx-over { opacity: .22; background: radial-gradient(120% 86% at 50% 46%, transparent 42%, rgba(6,4,2,.9)),
+           repeating-conic-gradient(rgba(255,255,255,.5) 0 25%, rgba(0,0,0,.5) 0 50%) 0 0/3px 3px; }
+
+.sidebar { backdrop-filter: var(--blur); border-right: 1px solid rgba(201,154,60,.3); }
+.brand-mark { border-radius: 50%; color: #1a1208; font-family: var(--font-display); font-size: 17px;
+  background: conic-gradient(from 20deg, #5a3a0c, #c99a3c 18%, #f3d58a 32%, #9c6a1e 55%, #f3d58a 74%, #c99a3c 88%, #5a3a0c);
+  box-shadow: inset 0 0 0 1px rgba(243,213,138,.6), 0 0 18px rgba(201,154,60,.4); }
+.brand-name { font-family: var(--font-display); font-weight: 400; font-size: 17px; }
+.brand-sub { text-transform: uppercase; letter-spacing: .3em; font-size: 8.5px; color: rgba(201,154,60,.8); }
+.nav-label { color: rgba(201,154,60,.7); }
+.nav-item { text-transform: uppercase; letter-spacing: .18em; font-size: 10.5px; }
+.nav-item.active { color: #f3d58a; border-color: rgba(201,154,60,.5);
+  background: linear-gradient(90deg, rgba(201,154,60,.3), rgba(90,58,12,.12)); }
+.side-card { background: rgba(40,31,21,.6); border-color: rgba(201,154,60,.3); }
+.avatar { background: radial-gradient(circle at 36% 30%, #f3d58a, #9c6a1e); color: #1a1208; font-weight: 700; }
+
+.page-title { color: #e9dcc4; text-shadow: 0 2px 20px rgba(0,0,0,.8); }
+.page-sub { text-transform: uppercase; letter-spacing: .24em; font-size: 10px; margin-top: 9px; color: rgba(233,220,196,.5); }
+.topbar { border-bottom: 1px solid rgba(201,154,60,.22); margin-bottom: 18px; }
+.input { background: rgba(14,12,10,.7); backdrop-filter: var(--blur); }
+.btn { border-radius: 999px; text-transform: uppercase; letter-spacing: .2em; font-size: 10px; }
+.btn-primary { border: 0; color: #1a1208; background: linear-gradient(180deg, #f3d58a, #c99a3c 48%, #9c6a1e);
+               box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 8px 20px -10px rgba(201,154,60,.9); }
+.btn-ghost { background: rgba(24,19,14,.8); backdrop-filter: var(--blur); }
+.btn-ghost.active { background: linear-gradient(180deg, #f3d58a, #c99a3c); color: #1a1208; }
+.tabs { border-radius: 999px; background: rgba(14,12,10,.7); } .tab { border-radius: 999px; text-transform: uppercase; letter-spacing: .14em; font-size: 10px; }
+.tab.active { background: linear-gradient(180deg, #f3d58a, #c99a3c); color: #1a1208; }
+
+/* each panel is a lens: brass hairline lip and a jewel bloom bleeding in from a corner */
+.panel, .kpi, .deal { position: relative; overflow: hidden; }
+.panel::after, .kpi::after, .deal::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(243,213,138,.14), inset 0 0 26px rgba(0,0,0,.65); }
+.panel::before, .kpi::before { content: ""; position: absolute; left: -70px; bottom: -80px; width: 210px; height: 210px; border-radius: 50%;
+  filter: blur(46px); opacity: .34; background: #7b1fa2; mix-blend-mode: screen; }
+.kpi:nth-child(2)::before { background: #0288d1; } .kpi:nth-child(3)::before { background: #c2185b; } .kpi:nth-child(4)::before { background: #f9a825; }
+.panel > *, .kpi > * { position: relative; }
+.kpi-label { color: rgba(201,154,60,.85); font-size: 9.5px; }
+.kpi-value { font-family: var(--font-display); font-weight: 400; letter-spacing: -.01em; }
+.spark-line { stroke: #f3d58a; }
+.kpi:nth-child(2) .spark-line { stroke: #0288d1; } .kpi:nth-child(3) .spark-line { stroke: #c2185b; } .kpi:nth-child(4) .spark-line { stroke: #f9a825; }
+
+.panel-title { font-family: var(--font-display); font-weight: 400; font-size: 18px; }
+.panel-sub { text-transform: uppercase; letter-spacing: .2em; font-size: 9.5px; margin-top: 4px; }
+.chart-area { fill: rgba(201,154,60,.14); }
+.chart-line { stroke: #f3d58a; filter: drop-shadow(0 0 7px rgba(243,213,138,.55)); }
+.chart-line-2 { stroke: #0288d1; stroke-dasharray: 6 5; }
+.chart-dot { fill: #0e0c0a; stroke: #f3d58a; }
+.chart-grid line { stroke: rgba(201,154,60,.18); }
+.bar-track { height: 9px; background: rgba(14,12,10,.8); box-shadow: inset 0 0 0 1px rgba(201,154,60,.25); }
+.bar { background: linear-gradient(90deg, #7b1fa2, #0288d1); }
+.bar-accent { background: linear-gradient(90deg, #f9a825, #f3d58a); box-shadow: 0 0 14px rgba(249,168,37,.6); }
+.swatch { background: #f3d58a; } .swatch-2 { background: #0288d1; }
+
+.table th { color: rgba(201,154,60,.85); font-size: 9.5px; }
+.table strong { font-family: var(--font-display); font-weight: 400; font-size: 15.5px; }
+.table tbody tr:hover { background: rgba(201,154,60,.09); }
+.tag { border-color: currentColor; text-transform: uppercase; letter-spacing: .14em; font-size: 9.5px; }
+.feed-item::before { background: linear-gradient(180deg, rgba(201,154,60,.5), transparent); }
+.feed-dot { background: radial-gradient(circle at 34% 30%, #f3d58a, #9c6a1e); box-shadow: 0 0 0 3px rgba(201,154,60,.16); }
+.check { border-radius: 50%; border-color: rgba(201,154,60,.55); }
+.task.done .check { background: linear-gradient(180deg, #f3d58a, #c99a3c); border-color: #c99a3c; color: #1a1208; }
+
+.col { background: rgba(14,12,10,.55); backdrop-filter: var(--blur); border-color: rgba(201,154,60,.22); }
+.col-title { font-family: var(--font-display); font-weight: 400; text-transform: none; letter-spacing: .02em; font-size: 15px; }
+.col-count { background: rgba(201,154,60,.22); color: #f3d58a; }
+.deal-name { font-family: var(--font-display); font-weight: 400; font-size: 15.5px; }
+.deal-hot { border-color: #c99a3c; box-shadow: var(--shadow), 0 0 28px -10px rgba(243,213,138,.7); }
+.progress { background: rgba(14,12,10,.85); }
+.progress > i { background: linear-gradient(90deg, #9c6a1e, #f3d58a); }
+.pager { text-transform: uppercase; letter-spacing: .18em; font-size: 10px; }
+.stylebar { background: rgba(24,19,14,.9); backdrop-filter: var(--blur); border-color: rgba(201,154,60,.4); }

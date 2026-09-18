@@ -1,0 +1,158 @@
+/* 036 · Terrazzo Pattern Lab — Composite Stone Studio
+   Sunlit paper gallery: blush and sage washes over warm paper, real terrazzo chip aggregate
+   poured into the brand mark, sidebar, kanban columns and a floating slab behind the app. */
+
+:root {
+  --bg: #f4efe6;
+  --surface: #fbf8f2;
+  --surface-2: #efe7db;
+  --side-bg: #f6f1e7;
+  --side-ink: #6b625a;
+  --ink: #2b2620;
+  --ink-2: #554d45;
+  --ink-3: #8b8178;
+  --line: #ded4c6;
+  --accent: #c4674a;
+  --accent-ink: #fbf8f2;
+  --accent-2: #8a9a7b;
+  --accent-soft: rgba(196, 103, 74, .14);
+  --ok: #5f7a52; --warn: #b07f24; --danger: #b5402f; --info: #4c6b84;
+  --ok-soft: rgba(138, 154, 123, .22); --warn-soft: rgba(210, 163, 74, .22);
+  --danger-soft: rgba(196, 103, 74, .18); --info-soft: rgba(76, 107, 132, .14);
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: Georgia, "Iowan Old Style", Palatino, ui-serif, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs: 14px;
+  --title-size: 34px; --title-weight: 400; --title-tracking: -.025em;
+  --label-case: uppercase; --label-tracking: .16em;
+  --kpi-size: 32px;
+  --radius: 16px; --radius-sm: 10px;
+  --border-w: 1px;
+  --shadow: 0 2px 4px rgba(43, 38, 32, .04), 0 18px 34px -20px rgba(43, 38, 32, .35);
+  --shadow-hover: 0 4px 8px rgba(43, 38, 32, .06), 0 26px 42px -18px rgba(43, 38, 32, .42);
+  --pad: 19px; --gap: 16px; --side-w: 238px;
+  --chart-stroke: 2.5;
+  /* the aggregate: irregular chips in the Milano palette over a #efe7db binder */
+  --terrazzo:
+    radial-gradient(7px 5px at 14% 12%, #c4674a 99%, transparent), radial-gradient(5px 8px at 38% 27%, #2b2620 99%, transparent),
+    radial-gradient(9px 6px at 66% 9%, #8a9a7b 99%, transparent), radial-gradient(6px 6px at 87% 22%, #d2a34a 99%, transparent),
+    radial-gradient(8px 5px at 22% 48%, #e8b9a8 99%, transparent), radial-gradient(5px 7px at 52% 56%, #c4674a 99%, transparent),
+    radial-gradient(7px 5px at 78% 46%, #2b2620 99%, transparent), radial-gradient(6px 9px at 8% 74%, #d2a34a 99%, transparent),
+    radial-gradient(9px 5px at 34% 84%, #8a9a7b 99%, transparent), radial-gradient(5px 6px at 61% 72%, #f6f1e7 99%, transparent),
+    radial-gradient(7px 7px at 91% 68%, #c4674a 99%, transparent), radial-gradient(5px 5px at 46% 38%, #f6f1e7 99%, transparent),
+    radial-gradient(4px 4px at 72% 88%, #d2a34a 99%, transparent), radial-gradient(6px 4px at 4% 32%, #8a9a7b 99%, transparent),
+    radial-gradient(1.5px 1.5px at 18% 62%, #2b2620 99%, transparent), radial-gradient(1.5px 1.5px at 57% 18%, #2b2620 99%, transparent),
+    radial-gradient(1.5px 1.5px at 82% 58%, #c4674a 99%, transparent), radial-gradient(1.5px 1.5px at 30% 92%, #d2a34a 99%, transparent),
+    linear-gradient(#efe7db, #efe7db);
+}
+
+/* gallery light: blush top-left, sage bottom-right, a slab of stone floating behind */
+.fx { background: linear-gradient(#f4efe6, #f4efe6); }
+.fx-a { left: -18vw; top: -22vh; width: 70vw; height: 70vh; filter: blur(60px); opacity: .8;
+        background: radial-gradient(closest-side, #e8b9a8, transparent 72%); }
+.fx-b { right: -20vw; bottom: -26vh; width: 74vw; height: 74vh; filter: blur(64px); opacity: .55;
+        background: radial-gradient(closest-side, #8a9a7b, transparent 70%); }
+/* the poured slab, seamless and full-bleed, showing through every gutter */
+.fx-c { inset: 0; opacity: .5; background-image: var(--terrazzo); background-size: 190px 190px; background-repeat: repeat;
+        animation: slab 60s linear infinite; }
+@keyframes slab { to { background-position: 190px 190px; } }
+.fx-over { opacity: .18; mix-blend-mode: multiply; background-image:
+  radial-gradient(1px 1px at 20% 30%, #2b2620 99%, transparent), radial-gradient(1px 1px at 70% 60%, #2b2620 99%, transparent),
+  radial-gradient(1px 1px at 45% 85%, #6b625a 99%, transparent), radial-gradient(1px 1px at 90% 15%, #6b625a 99%, transparent);
+  background-size: 7px 7px, 11px 11px, 9px 9px, 13px 13px; }
+
+/* aggregate surfaces */
+.brand-mark { border-radius: 10px; background-image: var(--terrazzo); background-size: 44px 44px; color: #2b2620;
+  box-shadow: inset 0 0 0 1.5px #2b2620; text-shadow: 0 1px 0 rgba(251, 248, 242, .95); }
+.avatar { background: #2b2620; color: #f6f1e7; }
+.sidebar { background-image: var(--terrazzo); background-size: 300px 300px;
+           box-shadow: inset 0 0 0 100vh rgba(246, 241, 231, .9); border-right-color: #ded4c6; }
+.brand-name { font-family: var(--font-display); font-weight: 400; font-size: 17px; letter-spacing: -.02em; }
+.brand-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .16em; font-size: 8.5px; }
+.nav-label { font-family: var(--font-mono); font-size: 9px; }
+.nav-item { border-radius: 999px; }
+.nav-item.active { background: #2b2620; color: #f6f1e7; font-weight: 500; }
+.nav-item.active .nav-count { color: #d2a34a; }
+.side-card { border-radius: 14px; background: rgba(251, 248, 242, .8); }
+
+.page-title { font-style: normal; }
+.page-sub { margin-top: 8px; }
+.page-sub::before { content: "SEED 0036 · SEAMLESS"; display: inline-block; margin-right: 9px; padding: 3px 10px;
+  border-radius: 999px; background: rgba(251, 248, 242, .75); border: 1px solid #ded4c6; color: #6b625a;
+  font-family: var(--font-mono); font-size: 9px; letter-spacing: .18em; vertical-align: 1px; }
+
+.btn { border-radius: 999px; }
+.btn-primary { background: #2b2620; border-color: #2b2620; }
+.btn-ghost { border-radius: 999px; }
+.btn-ghost.active { background: #2b2620; color: #f6f1e7; }
+.input { border-radius: 999px; background: #fbf8f2; }
+.link { color: #c4674a; }
+
+.panel, .kpi, .deal { position: relative; overflow: hidden; }
+.panel::after, .kpi::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .6) 0 16%, transparent 38%); }
+.panel > *, .kpi > * { position: relative; }
+.panel-title, .col-title { font-family: var(--font-display); font-weight: 400; font-size: 17px; letter-spacing: -.02em; }
+.panel-sub { font-style: italic; color: #c4674a; font-family: var(--font-display); font-size: 12.5px; }
+.tabs { border-radius: 999px; background: #efe7db; }
+.tab { border-radius: 999px; }
+.tab.active { background: #fbf8f2; }
+
+.kpi-label { font-family: var(--font-mono); font-size: 9.5px; }
+.kpi-value { font-family: var(--font-display); font-weight: 400; letter-spacing: -.03em; }
+/* each KPI card is capped with a strip of poured aggregate */
+.kpi { padding-top: 30px; }
+.kpi::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background-image: var(--terrazzo);
+  background-size: 120px 120px; border-bottom: 1px solid rgba(43, 38, 32, .18); }
+.kpi:nth-child(2)::before { background-position: 40px 20px; }
+.kpi:nth-child(3)::before { background-position: 85px 55px; }
+.kpi:nth-child(4)::before { background-position: 130px 90px; }
+.spark { top: 36px; }
+.kpi:nth-child(2) .spark-line { stroke: #8a9a7b; }
+.kpi:nth-child(3) .spark-line { stroke: #d2a34a; }
+.kpi:nth-child(4) .spark-line { stroke: #2b2620; }
+
+.chart-grid line { stroke: #e3dacb; }
+.chart-line { stroke: #c4674a; }
+.chart-line-2 { stroke: #8a9a7b; stroke-dasharray: 6 5; }
+.chart-area { fill: rgba(232, 185, 168, .35); }
+.chart-dot { fill: #fbf8f2; stroke: #2b2620; }
+.chart-x { font-family: var(--font-mono); letter-spacing: .1em; }
+.swatch { background: #c4674a; } .swatch-2 { background: #8a9a7b; }
+
+/* the mix-formula sliders */
+.bar-track { height: 9px; overflow: visible; background: #e3dacb; }
+.bar { position: relative; background: linear-gradient(90deg, #c4674a, #d2a34a 55%, #8a9a7b); }
+.bar::after { content: ""; position: absolute; right: -7px; top: 50%; width: 15px; height: 15px; transform: translateY(-50%);
+  border-radius: 50%; background: #fbf8f2; border: 2px solid #2b2620; box-shadow: 0 2px 4px rgba(43, 38, 32, .3); }
+.bar-accent { background: linear-gradient(90deg, #c4674a, #2b2620); }
+.bar-label { font-size: 12.5px; color: #554d45; }
+.bar-val { font-family: var(--font-mono); }
+
+.table th { font-family: var(--font-mono); font-size: 9.5px; }
+.table strong { font-family: var(--font-display); font-weight: 400; font-size: 14.5px; }
+.table tbody tr:hover { background: #efe7db; }
+.tag { border-radius: 999px; font-weight: 600; letter-spacing: .04em; }
+.feed-dot { background: #c4674a; box-shadow: 0 0 0 3px rgba(196, 103, 74, .16); }
+.feed-item:nth-child(2n) .feed-dot { background: #8a9a7b; box-shadow: 0 0 0 3px rgba(138, 154, 123, .22); }
+.feed-item:nth-child(3n) .feed-dot { background: #d2a34a; box-shadow: 0 0 0 3px rgba(210, 163, 74, .22); }
+.check { border-radius: 50%; }
+.task.done .check { background: #2b2620; border-color: #2b2620; }
+
+.col { border-radius: 18px; background-image: var(--terrazzo); background-size: 170px 170px;
+       box-shadow: inset 0 0 0 100vh rgba(246, 241, 231, .86); }
+.col:nth-child(1) .col-title { color: #c4674a; }
+.col:nth-child(2) .col-title { color: #8a9a7b; }
+.col:nth-child(3) .col-title { color: #b07f24; }
+.col:nth-child(4) .col-title { color: #2b2620; }
+.col-title { font-size: 12px; letter-spacing: .16em; }
+.col-count { background-size: 30px 30px; }
+.deal { border-radius: 14px; }
+.deal-name { font-family: var(--font-display); font-weight: 400; font-size: 15px; }
+.deal-co { font-style: italic; }
+.deal-hot { border-color: #c4674a; }
+.progress { background: #e3dacb; }
+.progress > i { background: linear-gradient(90deg, #c4674a, #d2a34a); }
+.stylebar { border-radius: 999px; }
+
+@media (prefers-reduced-motion: reduce) { .fx-c { animation: none; } }

@@ -1,0 +1,150 @@
+/* 057 · Arbor recursiva — Generative L-System Botanical Plate
+   Warm herbarium paper (#f1e7d3 → #e4d6ba) with fibre noise, a double hairline plate frame,
+   an engraved bracketed L-system tree growing behind the app, Georgia throughout with
+   Courier New grammar notes, leaf-green #3e6d33 ink and autumn-amber #d98a2c blossoms. */
+
+:root {
+  --bg: #f1e7d3;
+  --surface: rgba(250, 244, 231, .88);
+  --surface-2: #e7dac0;
+  --side-bg: rgba(238, 228, 206, .86);
+  --side-ink: #6b5b45;
+  --ink: #2b2318;
+  --ink-2: #4c4030;
+  --ink-3: #8a7a62;
+  --line: rgba(43, 35, 24, .35);
+  --accent: #3e6d33;
+  --accent-ink: #f6f0e0;
+  --accent-2: #d98a2c;
+  --accent-soft: rgba(95, 143, 69, .16);
+  --ok: #3e6d33; --warn: #b0741c; --danger: #a63d1a; --info: #6b5b45;
+  --ok-soft: rgba(95, 143, 69, .16); --warn-soft: rgba(230, 176, 75, .26);
+  --danger-soft: rgba(194, 86, 31, .16); --info-soft: rgba(107, 91, 69, .14);
+  --font-body: Georgia, "Iowan Old Style", Palatino, "Times New Roman", serif;
+  --font-display: Georgia, "Iowan Old Style", Palatino, "Times New Roman", serif;
+  --font-mono: "Courier New", Courier, ui-monospace, monospace;
+  --fs: 13.5px;
+  --title-size: 34px; --title-weight: 400; --title-tracking: .005em;
+  --label-case: uppercase; --label-tracking: .2em;
+  --kpi-size: 32px;
+  --radius: 2px; --radius-sm: 2px; --radius-pill: 2px;
+  --border-w: 1px;
+  --shadow: 0 1px 0 rgba(255, 252, 240, .7), 0 10px 22px -18px rgba(43, 35, 24, .6);
+  --shadow-hover: 0 1px 0 rgba(255, 252, 240, .8), 0 16px 30px -18px rgba(43, 35, 24, .7);
+  --pad: 18px; --gap: 15px; --side-w: 236px;
+  --chart-stroke: 1.8;
+}
+
+body { background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='170' height='170' filter='%75rl(%23f)' opacity='0.30'/%3E%3C/svg%3E"),
+  linear-gradient(170deg, #f1e7d3 0%, #ebdfc7 55%, #e4d6ba 100%);
+  background-blend-mode: multiply, normal; }
+
+/* the engraved plate tree, a soft horizon and drifting mist */
+.fx-a { left: 50%; bottom: 0; width: 1100px; height: 800px; margin-left: -550px; opacity: .24;
+        background: center bottom / contain no-repeat
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 310'%3E%3Cg fill='none' stroke='%233b2a1c' stroke-linecap='round'%3E%3Cpath stroke-width='8' d='M200,310L200,222'/%3E%3Cpath stroke-width='5' d='M200,222L158,176M200,222L244,174'/%3E%3Cpath stroke-width='3.2' d='M158,176L126,140M158,176L176,128M244,174L280,140M244,174L226,126'/%3E%3Cpath stroke-width='1.8' d='M126,140L104,112M126,140L136,104M176,128L162,96M176,128L194,98M280,140L302,110M280,140L292,102M226,126L210,96M226,126L244,92'/%3E%3Cpath stroke-width='1' d='M104,112L92,92M136,104L130,84M162,96L152,78M194,98L204,78M302,110L316,92M292,102L296,82M210,96L200,76M244,92L256,74'/%3E%3C/g%3E%3Cg fill='%23d98a2c' opacity='0.8'%3E%3Cellipse cx='92' cy='90' rx='7' ry='4'/%3E%3Cellipse cx='130' cy='82' rx='7' ry='4'/%3E%3Cellipse cx='152' cy='76' rx='7' ry='4'/%3E%3Cellipse cx='204' cy='76' rx='7' ry='4'/%3E%3Cellipse cx='316' cy='90' rx='7' ry='4'/%3E%3Cellipse cx='296' cy='80' rx='7' ry='4'/%3E%3Cellipse cx='200' cy='74' rx='7' ry='4'/%3E%3Cellipse cx='256' cy='72' rx='7' ry='4'/%3E%3C/g%3E%3C/svg%3E");
+        animation: arbor-sway 22s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.fx-b { left: 0; right: 0; bottom: 0; height: 26vh; opacity: .5;
+        background: linear-gradient(180deg, transparent, rgba(139, 118, 78, .30)); }
+.fx-b::after { content: ""; position: absolute; left: 6%; right: 6%; top: 34%; height: 1px; background: rgba(43, 35, 24, .28); }
+.fx-c { left: -20%; width: 70%; height: 16vh; bottom: 12vh; opacity: .55; filter: blur(22px);
+        background: radial-gradient(closest-side, rgba(255, 253, 244, .95), transparent 72%);
+        animation: arbor-mist 70s linear infinite; }
+@keyframes arbor-sway { from { transform: rotate(-.6deg); } to { transform: rotate(.7deg); } }
+@keyframes arbor-mist { to { transform: translateX(200%); } }
+
+/* the plate's double hairline frame */
+.fx-over { inset: 13px; border: 1px solid rgba(43, 35, 24, .35);
+           outline: 1px solid rgba(43, 35, 24, .35); outline-offset: 4px; }
+
+.sidebar { border-right-color: var(--line); backdrop-filter: blur(1px); }
+.brand-mark { background: transparent; color: #3b2a1c; border: 1px solid var(--line); border-radius: 50%;
+              font-family: var(--font-display); font-weight: 400; font-style: italic; font-size: 18px; }
+.brand-name { font-weight: 400; font-style: italic; font-size: 17px; }
+.brand-sub { text-transform: uppercase; letter-spacing: .2em; font-size: 8.5px; color: #8a7a62; }
+.nav-label { font-size: 9px; }
+.nav-item { border-radius: 0; font-style: italic; }
+.nav-item:hover { background: rgba(43, 35, 24, .06); }
+.nav-item.active { background: transparent; color: var(--accent); border-bottom: 1px solid var(--accent); font-style: normal; }
+.nav-count { font-size: 10.5px; }
+.side-card { background: rgba(250, 244, 231, .7); }
+.avatar { border-radius: 50%; background: var(--accent-soft); color: #2f5528; font-family: var(--font-display); }
+
+.topbar { border-bottom: 1px solid var(--line); box-shadow: 0 3px 0 -2px var(--line); margin-bottom: 18px; }
+.page-title { font-style: italic; }
+.page-sub { text-transform: uppercase; letter-spacing: .2em; font-size: 9px; color: #8a7a62; margin-top: 7px; }
+.page-sub::before { content: "Plate XVII · "; }
+/* the production rules, typeset like the plate's grammar note */
+.topbar::after { content: "X → F[+X]F[−X]+X · F → FF · δ 22–28°"; align-self: flex-end; flex: none;
+                 font-family: var(--font-mono); font-size: 10px; color: #8a7a62; letter-spacing: .02em;
+                 border-left: 1px solid var(--line); padding-left: 12px; margin-bottom: 4px; }
+.search { width: 220px; }
+.input { border-radius: 2px; background: rgba(255, 252, 242, .75); font-family: var(--font-body); font-style: italic; }
+.btn { border-radius: 2px; text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 400; }
+.btn-primary { background: #2b2318; border-color: #2b2318; color: #f6f0e0; }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); filter: none; }
+.btn-ghost { background: rgba(250, 244, 231, .6); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.link { font-style: italic; font-weight: 400; }
+
+.panel { border-color: var(--line); }
+.panel-title { font-weight: 400; font-style: italic; font-size: 18px; }
+.panel-sub { text-transform: uppercase; letter-spacing: .16em; font-size: 9px; }
+.tabs { border-radius: 2px; background: rgba(231, 218, 192, .8); }
+.tab { border-radius: 1px; font-style: italic; }
+.tab.active { background: #2b2318; color: #f6f0e0; box-shadow: none; }
+.tab.active b { color: #e6b04b; }
+
+.kpi { background: rgba(250, 244, 231, .9); }
+.kpi::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+               background: linear-gradient(180deg, #78a659, #3e6d33); }
+.kpi:nth-child(2)::before { background: linear-gradient(180deg, #e6b04b, #d98a2c); }
+.kpi:nth-child(3)::before { background: linear-gradient(180deg, #f4a9bc, #ea8ea6); }
+.kpi:nth-child(4)::before { background: linear-gradient(180deg, #c2561f, #a63d1a); }
+.kpi-label { font-size: 9px; }
+.kpi-value { font-weight: 400; letter-spacing: -.01em; }
+.kpi-foot { font-style: italic; }
+.spark-line { stroke: #3e6d33; stroke-width: 1.4; }
+.kpi:nth-child(2) .spark-line { stroke: #d98a2c; }
+.kpi:nth-child(3) .spark-line { stroke: #ea8ea6; }
+.kpi:nth-child(4) .spark-line { stroke: #a63d1a; }
+
+.chart-grid line { stroke-dasharray: 1 4; }
+.chart-area { fill: rgba(95, 143, 69, .14); }
+.chart-line { stroke: #3e6d33; }
+.chart-line-2 { stroke: #a63d1a; stroke-width: 1; stroke-dasharray: 4 4; }
+.chart-dot { fill: #f1e7d3; stroke: #d98a2c; stroke-width: 2; }
+.chart-x, .bar-val, .col-sum, .pager-info, .kpi-delta { font-family: var(--font-mono); font-size: 11px; }
+.swatch { border-radius: 50%; } .swatch-2 { background: #a63d1a; border-radius: 50%; }
+.bar-track { height: 7px; background: rgba(43, 35, 24, .10); }
+.bar { background: linear-gradient(90deg, #93bb6e, #5f8f45); }
+.bar-accent { background: linear-gradient(90deg, #e6b04b, #c2561f); }
+.bar-label { font-style: italic; }
+
+.table th { font-size: 9px; }
+.table td { border-bottom-color: rgba(43, 35, 24, .18); }
+.table tbody tr:hover { background: rgba(230, 176, 75, .14); }
+.table strong { font-weight: 400; font-style: italic; font-size: 15px; }
+.tag { border-radius: 2px; border-color: currentColor; text-transform: uppercase; letter-spacing: .12em; font-size: 9px; }
+.tag-neutral { border-color: var(--line); }
+.feed-dot { background: #ea8ea6; box-shadow: 0 0 0 3px rgba(244, 169, 188, .35); }
+.feed-item::before { background: rgba(43, 35, 24, .22); }
+.feed-item time { font-family: var(--font-mono); font-size: 10.5px; }
+.check { border-radius: 50%; border-color: #8a7a62; }
+.task:hover { background: rgba(230, 176, 75, .16); }
+
+.col { background: rgba(238, 228, 206, .62); border-color: var(--line); border-style: dashed; }
+.col-title { font-weight: 400; font-size: 11.5px; }
+.col-count { border-radius: 50%; background: var(--accent-soft); color: #2f5528; }
+.deal { background: rgba(250, 244, 231, .92); }
+.deal:hover { transform: translateY(-2px) rotate(-.5deg); }
+.deal-name { font-style: italic; font-weight: 400; font-size: 15.5px; }
+.deal-co { text-transform: uppercase; letter-spacing: .12em; font-size: 9.5px; }
+.deal-hot { border-color: #d98a2c; box-shadow: var(--shadow), inset 3px 0 0 #d98a2c; }
+.progress { background: rgba(43, 35, 24, .12); }
+.progress > i { background: linear-gradient(90deg, #93bb6e, #3e6d33); }
+.pager { border-top-color: var(--line); }
+.stylebar { border-radius: 2px; background: rgba(250, 244, 231, .92); }
+
+@media (prefers-reduced-motion: reduce) { .fx-a, .fx-c { animation: none; } }

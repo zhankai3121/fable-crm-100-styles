@@ -1,0 +1,135 @@
+/* 079 · Saffron & Blood Orange Tart — An Editorial Recipe
+   A premium food-magazine spread: laid cream paper with a saffron glow top-left and a
+   blood-orange glow bottom-right, a dotted-leader folio across the top bar, old-style serif
+   display with italic accents, Courier small-caps kickers, and a fluted CSS tart as the mark. */
+
+:root {
+  --bg: #f6efe3;
+  --surface: #fff8ec;
+  --surface-2: #f1e6d4;
+  --side-bg: #f6efe3;
+  --side-ink: #5b4f42;
+  --ink: #2b241d;
+  --ink-2: #5b4f42;
+  --ink-3: #9a8b78;
+  --line: #d9cbb4;
+  --accent: #c73e3a;
+  --accent-ink: #fff8ec;
+  --accent-2: #f2a93b;
+  --accent-soft: rgba(199, 62, 58, .1);
+  --ok: #6f8340; --warn: #d98a1a; --danger: #8e1f24; --info: #4a6b78;
+  --ok-soft: rgba(111, 131, 64, .14); --warn-soft: rgba(242, 169, 59, .2);
+  --danger-soft: rgba(142, 31, 36, .1); --info-soft: rgba(74, 107, 120, .12);
+  --font-body: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  --font-mono: "Courier New", ui-monospace, Consolas, monospace;
+  --fs: 14.5px;
+  --title-size: 46px; --title-weight: 400; --title-tracking: -.02em;
+  --label-case: uppercase; --label-tracking: .2em;
+  --kpi-size: 38px;
+  --radius: 3px; --radius-sm: 2px; --radius-pill: 999px;
+  --shadow: 0 1px 0 rgba(43, 36, 29, .04);
+  --shadow-hover: 0 10px 26px -18px rgba(43, 36, 29, .45);
+  --pad: 22px;
+  --chart-stroke: 1.8;
+}
+
+/* laid paper + the two magazine glows */
+.fx { background-image: repeating-linear-gradient(0deg, rgba(90, 62, 36, .025) 0 1px, transparent 1px 4px); }
+.fx-a { left: -12vw; top: -20vh; width: 70vw; height: 80vh; filter: blur(50px); opacity: .5;
+        background: radial-gradient(closest-side, rgba(242, 169, 59, .55), transparent 72%); }
+.fx-b { right: -14vw; bottom: -24vh; width: 66vw; height: 78vh; filter: blur(52px); opacity: .42;
+        background: radial-gradient(closest-side, rgba(199, 62, 58, .45), transparent 72%); }
+.fx-c { inset: 0; width: 100%; opacity: .55;
+        background-image: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(184, 164, 130, .35) calc(25% - 1px) 25%); }
+.fx-over { background: radial-gradient(130% 100% at 50% 50%, transparent 60%, rgba(120, 96, 64, .1) 100%); }
+
+.sidebar { border-right: 1px solid var(--line); background: rgba(246, 239, 227, .7); }
+/* the tart: fluted crust ring over saffron custard with a blood-orange wheel */
+.brand-mark { width: 36px; height: 36px; border-radius: 50%; color: transparent;
+  background-image: radial-gradient(circle at 50% 50%, #c73e3a 0 4px, #7a1919 5px, transparent 5.5px),
+                    radial-gradient(circle at 50% 50%, #ffd977 0 11px, #f2a93b 12px, #d98a1a 13px, transparent 13.5px),
+                    repeating-conic-gradient(from 0deg, #e8b463 0 7.5deg, #c98f3f 7.5deg 15deg);
+  box-shadow: inset 0 0 0 1px rgba(122, 25, 25, .35), 0 2px 6px rgba(43, 36, 29, .2); }
+.brand-name { font-weight: 400; font-size: 17px; letter-spacing: .01em; }
+.brand-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .22em; font-size: 9px; }
+.nav-label { font-family: var(--font-mono); letter-spacing: .28em; font-size: 9.5px; }
+.nav-item { border-radius: 2px; }
+.nav-item.active { background: transparent; color: #c73e3a; border-left: 2px solid #c73e3a; border-radius: 0;
+                   font-weight: 400; font-style: italic; }
+.nav-count { font-family: var(--font-mono); }
+.side-card { border-radius: 2px; background: #fff8ec; }
+.avatar { background: #f1e6d4; color: #8e1f24; font-family: var(--font-mono); }
+
+/* running head with a dotted leader */
+.topbar { border-bottom: 1px dotted #b9a688; margin-bottom: 10px; position: relative; }
+.topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: #d9cbb4; }
+.page-title { white-space: nowrap; font-style: italic; color: #2b241d; }
+.page-sub { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .2em; font-size: 10px; color: #9a8b78; }
+
+.btn { border-radius: 999px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .14em;
+       font-size: 10.5px; font-weight: 400; padding: 10px 18px; }
+.btn-primary { background: #c73e3a; border-color: #8e1f24; }
+.btn-ghost { background: transparent; border-color: #c2b294; }
+.input { background: #fff8ec; border-radius: 999px; font-style: italic; }
+.tabs { border-radius: 999px; background: transparent; border-color: #d9cbb4; }
+.tab { border-radius: 999px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .1em; font-size: 10px; }
+.tab.active { background: #c73e3a; color: #fff8ec; box-shadow: none; }
+.tab.active b { color: rgba(255, 248, 236, .75); }
+.link { font-style: italic; font-weight: 400; color: #8e1f24; }
+
+/* figures: each KPI is a magazine stat with a saffron rule above */
+.kpi { border: 0; border-top: 3px double #c73e3a; border-radius: 0; background: transparent; box-shadow: none; }
+.kpi:nth-child(even) { border-top-color: #d98a1a; }
+.kpi-label { font-family: var(--font-mono); font-size: 9.5px; color: #9a8b78; }
+.kpi-value { font-weight: 400; letter-spacing: -.02em; }
+.kpi:nth-child(2) .kpi-value, .kpi:nth-child(4) .kpi-value { font-style: italic; color: #c73e3a; }
+.kpi-delta { font-family: var(--font-mono); }
+.spark-line { stroke: #d98a1a; stroke-width: 1.4; }
+
+.panel { border-color: #e6dac4; }
+.panel-head { border-bottom: 3px double #d9cbb4; padding-bottom: 10px; }
+.panel-title { font-weight: 400; font-size: 20px; letter-spacing: -.01em; }
+.panel-sub { font-style: italic; font-size: 12.5px; color: #9a8b78; }
+.chart-grid line { stroke: #e3d6be; stroke-dasharray: 1 4; }
+.chart-area { fill: rgba(242, 169, 59, .22); }
+.chart-line { stroke: #c73e3a; }
+.chart-line-2 { stroke: #9a8b78; stroke-dasharray: 3 5; stroke-width: 1; }
+.chart-dot { fill: #fff8ec; stroke: #8e1f24; stroke-width: 2; }
+.chart-x, .bar-val, .col-sum, .pager-info { font-family: var(--font-mono); font-size: 10.5px; }
+
+.bar-track { height: 5px; border-radius: 0; background: #ece0cb; }
+.bar { border-radius: 0; background: #e0c07a; }
+.bar-accent { background: linear-gradient(90deg, #f2a93b, #c73e3a); }
+.bar-label { font-style: italic; color: var(--ink); }
+
+.table th { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .18em; border-bottom: 1px solid #c2b294; }
+.table td { border-bottom: 1px dotted #ddd0b8; }
+.table strong { font-weight: 400; font-size: 15.5px; }
+.table tbody tr:hover { background: rgba(242, 169, 59, .1); }
+.tag { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .1em; font-size: 9.5px;
+       font-weight: 400; border-color: currentColor; background: transparent; }
+.tag-neutral { color: #5b4f42; border-color: #c2b294; }
+
+/* method steps: italic saffron numerals down the activity rail */
+.feed { counter-reset: step; }
+.feed-item { counter-increment: step; padding-left: 0; }
+.feed-item::before { display: none; }
+.feed-dot { width: 26px; height: 22px; margin-top: 0; border-radius: 0; background: transparent; box-shadow: none;
+            font-family: var(--font-display); font-style: italic; font-size: 19px; color: #f2a93b; line-height: 1.1; }
+.feed-dot::after { content: "0" counter(step); }
+.check { border-radius: 4px; border-color: #b9a688; }
+.task.done .check { background: #c73e3a; border-color: #8e1f24; color: #fff8ec; }
+.task.done .task-text { text-decoration-color: #c73e3a; text-decoration-thickness: 1.5px; }
+
+.col { background: rgba(255, 248, 236, .6); border-color: #e6dac4; border-radius: 2px; }
+.col-title { font-family: var(--font-mono); font-weight: 400; letter-spacing: .2em; font-size: 11px; }
+.col-count { background: #f1e6d4; font-family: var(--font-mono); }
+.deal { border-radius: 2px; }
+.deal-name { font-weight: 400; font-size: 16px; }
+.deal-co { font-style: italic; }
+.deal-hot { border-color: #c73e3a; box-shadow: inset 3px 0 0 #c73e3a; }
+.progress { height: 3px; border-radius: 0; background: #ece0cb; }
+.progress > i { background: #c73e3a; }
+.pager { border-top: 3px double #d9cbb4; }
+.stylebar { border-radius: 999px; font-family: var(--font-mono); }

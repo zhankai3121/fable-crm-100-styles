@@ -1,0 +1,137 @@
+/* 094 · Dot Bomb — Pop-Art Halftone Studio
+   Primary yellow #ffe600 ground under a 14px Ben-Day dot grid, warm paper panels with 4px black
+   rules and hard 10px offset shadows, rotated CMYK screen lattices behind, cyan/red/magenta ink chips,
+   Arial Black comic display and rotated corner stickers. Printed-cover chrome, not an app. */
+
+:root {
+  --bg: #ffe600;
+  --surface: #fffaf0;
+  --surface-2: #ffef9f;
+  --side-bg: #0a0a0a;
+  --side-ink: #fffaf0;
+  --top-bg: transparent;
+  --ink: #0a0a0a; --ink-2: #221f1a; --ink-3: #6b6257;
+  --line: #0a0a0a;
+  --accent: #e4002b; --accent-ink: #fffaf0; --accent-2: #00b7eb; --accent-soft: #ffe600;
+  --ok: #0a0a0a; --warn: #0a0a0a; --danger: #fffaf0; --info: #fffaf0;
+  --ok-soft: #00b7eb; --warn-soft: #ffe600; --danger-soft: #e4002b; --info-soft: #ec008c;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Arial Black", Impact, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, Consolas, "Courier New", monospace;
+  --fs: 13.5px;
+  --title-size: 46px; --title-weight: 900; --title-tracking: -.03em; --title-case: uppercase;
+  --label-tracking: .1em;
+  --kpi-size: 40px;
+  --radius: 0px; --radius-sm: 0px; --radius-pill: 999px;
+  --border-w: 4px;
+  --shadow: 10px 10px 0 #0a0a0a;
+  --shadow-hover: 14px 14px 0 #0a0a0a;
+  --gap: 20px; --pad: 18px;
+  --chart-stroke: 5;
+}
+
+/* Ben-Day ground + two rotated ink screens + a magenta burst */
+.fx { background:
+  radial-gradient(circle at 3px 3px, rgba(10, 10, 10, .13) 1.7px, transparent 1.9px) 0 0 / 14px 14px; }
+.fx-a { inset: -30% -30%; opacity: .5; transform: rotate(15deg);
+        background: radial-gradient(circle at 4px 4px, rgba(0, 183, 235, .55) 2.4px, transparent 2.6px) 0 0 / 18px 18px; }
+.fx-b { inset: -30% -30%; opacity: .34; transform: rotate(-15deg);
+        background: radial-gradient(circle at 5px 5px, rgba(236, 0, 140, .5) 2px, transparent 2.2px) 0 0 / 22px 22px; }
+.fx-c { right: -180px; bottom: -180px; width: 620px; height: 620px; opacity: .3;
+        background: repeating-conic-gradient(from 0deg, #ec008c 0 9deg, transparent 9deg 18deg);
+        border-radius: 50%; animation: burst 34s linear infinite; }
+@keyframes burst { to { transform: rotate(360deg); } }
+.fx-over { background: radial-gradient(circle at 2px 2px, rgba(10, 10, 10, .1) .9px, transparent 1px) 0 0 / 5px 5px; opacity: .5; }
+
+.sidebar { border-right: 6px solid #0a0a0a; }
+.brand-mark { background: #ffe600; color: #0a0a0a; border: 3px solid #fffaf0; font-size: 20px; font-weight: 900; }
+.brand-name { color: #ffe600; text-transform: uppercase; font-family: var(--font-display); font-size: 18px; letter-spacing: -.02em; }
+.brand-sub { color: #00b7eb; text-transform: uppercase; letter-spacing: .1em; }
+.nav-label { color: #ec008c; }
+.nav-item { text-transform: uppercase; font-weight: 700; border-width: 3px; }
+.nav-item:hover { background: #ec008c; color: #fffaf0; }
+.nav-item.active { background: #ffe600; color: #0a0a0a; border-color: #0a0a0a;
+                   box-shadow: 4px 4px 0 #00b7eb; }
+.nav-item.active .nav-count { color: #0a0a0a; }
+.nav-count { color: #fffaf0; }
+.side-card { background: #fffaf0; border: 4px solid #00b7eb; box-shadow: 5px 5px 0 #e4002b; }
+.avatar { background: #00b7eb; color: #0a0a0a; border: 2px solid #0a0a0a; font-weight: 900; }
+
+.topbar { border-bottom: 6px solid #0a0a0a; margin-bottom: 22px; }
+.page-title { color: #fffaf0; -webkit-text-stroke: 2px #0a0a0a; text-shadow: 5px 5px 0 #e4002b;
+              transform: rotate(-2deg); transform-origin: left bottom; white-space: nowrap; line-height: 1; }
+.page-sub { color: #0a0a0a; text-transform: uppercase; font-weight: 700; letter-spacing: .06em; margin-top: 8px; }
+
+.btn { border: 3px solid #0a0a0a; box-shadow: 4px 4px 0 #0a0a0a; text-transform: uppercase; font-weight: 900; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #0a0a0a; filter: none; }
+.btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 #0a0a0a; }
+.btn-ghost { background: #fffaf0; color: #0a0a0a; }
+.btn-ghost.active { background: #0a0a0a; color: #ffe600; }
+.btn-sm { box-shadow: 3px 3px 0 #0a0a0a; border-width: 2px; }
+.input { background: #fffaf0; border-width: 3px; font-weight: 600; }
+.input:focus { box-shadow: 4px 4px 0 #00b7eb; }
+.link { text-transform: uppercase; font-weight: 900; text-decoration: underline; text-decoration-thickness: 3px; }
+.tabs { background: #fffaf0; border-width: 3px; padding: 0; gap: 0; }
+.tab { text-transform: uppercase; font-weight: 900; padding: 5px 12px; }
+.tab.active { background: #e4002b; color: #fffaf0; box-shadow: none; }
+.tab.active b { color: #ffe600; }
+
+/* panels are comic cels; two carry rotated stickers */
+.panel { position: relative; }
+.panel-stages::before { content: "ISSUE #01"; position: absolute; top: -14px; right: -8px; z-index: 2; padding: 4px 9px;
+  background: #00b7eb; color: #0a0a0a; border: 3px solid #0a0a0a; font: 900 11px/1 var(--font-display);
+  letter-spacing: .08em; transform: rotate(6deg); box-shadow: 3px 3px 0 #0a0a0a; }
+.panel-tasks::before { content: "ZAP!"; position: absolute; top: -13px; left: -10px; z-index: 2; padding: 4px 10px;
+  background: #ec008c; color: #fffaf0; border: 3px solid #0a0a0a; font: 900 12px/1 var(--font-display);
+  transform: rotate(-7deg); box-shadow: 3px 3px 0 #0a0a0a; }
+.panel-title, .col-title { font-family: var(--font-display); text-transform: uppercase; font-size: 20px; letter-spacing: -.02em; }
+.panel-sub { text-transform: uppercase; font-weight: 700; color: #6b6257; }
+
+.kpi { background: #fffaf0; }
+.kpi:nth-child(2) { box-shadow: 10px 10px 0 #00b7eb; }
+.kpi:nth-child(3) { box-shadow: 10px 10px 0 #ec008c; }
+.kpi:nth-child(4) { box-shadow: 10px 10px 0 #e4002b; }
+.kpi-label { color: #0a0a0a; }
+.kpi-value { font-family: var(--font-display); font-weight: 900; letter-spacing: -.04em; }
+.kpi:first-child { background: #ffe600; }
+.kpi-delta { border: 2px solid #0a0a0a; padding: 1px 6px; background: #ffe600; color: #0a0a0a !important; }
+.kpi-delta.down { background: #e4002b; color: #fffaf0 !important; }
+.spark-line { stroke: #0a0a0a; stroke-width: 4; stroke-linecap: butt; }
+
+.chart-grid line { stroke: rgba(10, 10, 10, .28); stroke-dasharray: 3 7; }
+.chart-area { fill: #00b7eb; fill-opacity: .4; }
+.chart-line { stroke: #0a0a0a; stroke-linecap: butt; }
+.chart-line-2 { stroke: #ec008c; stroke-width: 3.5; stroke-dasharray: 11 7; }
+.chart-dot { fill: #e4002b; stroke: #0a0a0a; stroke-width: 4; r: 6; }
+.swatch { border: 2px solid #0a0a0a; background: #0a0a0a; } .swatch-2 { background: #ec008c; }
+.bar-track { height: 17px; border: 3px solid #0a0a0a; background: #fffaf0; border-radius: 0; }
+.bar { background: #00b7eb; background-image: radial-gradient(circle at 3px 3px, #fffaf0 1.5px, transparent 1.7px);
+       background-size: 7px 7px; border-radius: 0; }
+.bar-accent { background-color: #e4002b; }
+.bar-val { font-weight: 900; }
+
+.table th { color: #0a0a0a; border-bottom: 4px solid #0a0a0a; }
+.table td { border-bottom: 2px solid rgba(10, 10, 10, .45); }
+.table tbody tr:hover { background: #ffe600; }
+.table strong { font-family: var(--font-display); text-transform: uppercase; font-size: 14px; letter-spacing: -.01em; }
+.tag { border: 2px solid #0a0a0a; text-transform: uppercase; font-weight: 900; font-size: 10.5px; }
+.tag-danger { transform: rotate(-4deg); }
+
+.feed-item::before { width: 3px; left: 4px; background: #0a0a0a; }
+.feed-dot { width: 11px; height: 11px; background: #e4002b; border: 2px solid #0a0a0a; box-shadow: none; }
+.check { border: 3px solid #0a0a0a; border-radius: 0; width: 19px; height: 19px; }
+.task.done .check { background: #e4002b; color: #fffaf0; }
+.task:hover { background: #ffe600; }
+
+.col { background: transparent; border: 4px dashed #0a0a0a; }
+.col-count { background: #0a0a0a; color: #ffe600; border-radius: 999px; }
+.col-sum { color: #0a0a0a; font-weight: 900; }
+.deal { background: #fffaf0; }
+.deal-hot { background: #ffe600; box-shadow: 10px 10px 0 #ec008c; }
+.deal-name { font-family: var(--font-display); text-transform: uppercase; font-size: 15px; line-height: 1.1; }
+.progress { height: 8px; border: 2px solid #0a0a0a; background: #fffaf0; border-radius: 0; }
+.progress > i { background: #e4002b; border-radius: 0; }
+.pager { border-top: 4px solid #0a0a0a; text-transform: uppercase; font-weight: 700; color: #0a0a0a; }
+.stylebar { border-width: 3px; box-shadow: 5px 5px 0 #0a0a0a; }
+
+@media (prefers-reduced-motion: reduce) { .fx-c { animation: none; } }

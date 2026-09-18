@@ -1,0 +1,130 @@
+/* 010 · Valley of Paper — Layered Paper-Cut Dusk
+   A golden dusk sky (#3b2a5c → #c9698a → #f7b26a) with a paper sun and stacked mountain sheets
+   cut from card; the UI is cream #f6ead6 paper labels, tilted, taped down, with long soft shadows. */
+
+:root {
+  --bg: #3b2a5c;
+  --surface: #f6ead6;
+  --surface-2: #ecdcc0;
+  --side-bg: #3a2a54;
+  --side-ink: #e8d7bd;
+  --top-bg: transparent;
+  --ink: #3b2a2a; --ink-2: #6a4f45; --ink-3: #9a8272;
+  --line: rgba(59, 42, 42, .18);
+  --accent: #c9698a; --accent-ink: #fff6e8; --accent-2: #6a4f83;
+  --accent-soft: rgba(201, 105, 138, .16);
+  --ok: #3f7a55; --warn: #9a6a1f; --danger: #a53b46; --info: #55508f;
+  --ok-soft: rgba(63, 122, 85, .14); --warn-soft: rgba(247, 178, 106, .32);
+  --danger-soft: rgba(165, 59, 70, .13); --info-soft: rgba(85, 80, 143, .14);
+  --font-body: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", "Segoe UI", system-ui, sans-serif;
+  --font-display: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs: 13.5px;
+  --title-size: 34px; --title-weight: 800; --title-tracking: -.015em;
+  --label-tracking: .14em;
+  --kpi-size: 32px;
+  --radius: 6px; --radius-sm: 6px;
+  --border-w: 0px;
+  --shadow: 0 10px 8px -6px rgba(20, 10, 40, .35), 0 18px 26px -14px rgba(20, 10, 40, .4);
+  --shadow-hover: 0 16px 14px -8px rgba(20, 10, 40, .42), 0 26px 36px -16px rgba(20, 10, 40, .5);
+  --pad: 18px; --gap: 18px;
+  --chart-stroke: 3;
+}
+
+body { background: linear-gradient(to bottom, #3b2a5c 0%, #7a4a77 30%, #c9698a 58%, #f7b26a 100%); }
+
+/* paper sun, drifting cloud, and three cut sheets of mountains */
+.fx::before { content: ""; position: absolute; left: 62%; top: 26%; width: 140px; height: 140px; border-radius: 50%;
+              background: radial-gradient(circle, #ffd28a 0 34%, rgba(255,210,138,.45) 45%, transparent 72%);
+              box-shadow: 0 0 90px 40px rgba(255, 210, 138, .35); }
+.fx::after { content: ""; position: absolute; left: 12%; top: 18%; width: 320px; height: 70px; border-radius: 40px;
+             background: #f7d5c4; opacity: .55; filter: drop-shadow(0 8px 6px rgba(20,10,40,.25));
+             animation: cloud 150s linear infinite; }
+@keyframes cloud { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
+.fx-a { left: -4%; right: -4%; bottom: 0; height: 52vh; background: #6a4f83;
+        clip-path: polygon(0 62%, 9% 34%, 16% 48%, 26% 20%, 36% 44%, 46% 26%, 58% 50%, 68% 30%, 80% 52%, 90% 38%, 100% 56%, 100% 100%, 0 100%);
+        filter: drop-shadow(0 10px 8px rgba(20,10,40,.35)); }
+.fx-b { left: -4%; right: -4%; bottom: 0; height: 36vh; background: #3a2a54;
+        clip-path: polygon(0 70%, 12% 44%, 22% 62%, 34% 38%, 48% 60%, 60% 40%, 72% 64%, 86% 46%, 100% 66%, 100% 100%, 0 100%);
+        filter: drop-shadow(0 14px 10px rgba(20,10,40,.45)); }
+.fx-c { left: -4%; right: -4%; bottom: 0; height: 18vh; background: #1c1533;
+        clip-path: polygon(0 52%, 10% 40%, 24% 56%, 38% 42%, 52% 58%, 66% 44%, 80% 60%, 92% 46%, 100% 58%, 100% 100%, 0 100%);
+        filter: drop-shadow(0 18px 14px rgba(20,10,40,.5)); }
+.fx-over { background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(19,15,38,.4) 100%); }
+
+/* every card is a piece of cut paper: tilted, taped, long soft shadow */
+.panel, .kpi, .deal, .col, .side-card { filter: drop-shadow(0 6px 5px rgba(20, 10, 40, .22)); }
+.panel { transform: rotate(-.25deg); }
+.panel-stages, .panel-feed { transform: rotate(.3deg); }
+.panel::before { content: ""; position: absolute; left: 50%; top: -7px; width: 78px; height: 14px; margin-left: -39px;
+                 background: rgba(255, 246, 232, .55); box-shadow: 0 1px 2px rgba(20,10,40,.25); transform: rotate(-1.4deg); }
+.panel { position: relative; }
+.sidebar { border-right: 0; box-shadow: 8px 0 24px -12px rgba(20,10,40,.6); }
+.brand-mark { background: #f7b26a; color: #3b2a2a; font-weight: 800; box-shadow: 0 4px 4px -2px rgba(20,10,40,.5); }
+.brand-name { color: #f6ead6; font-weight: 800; }
+.brand-sub { color: #c9a0c2; text-transform: uppercase; letter-spacing: .18em; font-size: 9px; }
+.nav-label { color: #b99ad0; }
+.nav-item { color: #e8d7bd; }
+.nav-item:hover { background: rgba(246, 234, 214, .12); }
+.nav-item.active { background: #f6ead6; color: #3b2a2a; font-weight: 700; box-shadow: 0 4px 5px -3px rgba(20,10,40,.6); }
+.nav-item.active .nav-count { color: #6a4f45; }
+.side-card { background: #4f3a6b; }
+.side-card-name { color: #f6ead6; } .side-card-role { color: #c9a0c2; }
+.avatar { background: #f7b26a; color: #3b2a2a; font-weight: 800; }
+
+.page-title { color: #fff6e8; text-shadow: 0 3px 4px rgba(20, 10, 40, .5); }
+.page-sub { color: #f3d9c8; }
+.btn { box-shadow: 0 4px 4px -2px rgba(20,10,40,.45); }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: #c9698a; }
+.btn-ghost { background: #f6ead6; color: #3b2a2a; }
+.btn-ghost.active { background: #f7b26a; color: #3b2a2a; }
+.input { background: #f6ead6; box-shadow: inset 0 2px 4px rgba(20,10,40,.14); }
+.input:focus { box-shadow: inset 0 2px 4px rgba(20,10,40,.14), 0 0 0 3px rgba(247,178,106,.5); }
+.link { color: #a5406a; }
+.tabs { background: rgba(246,234,214,.6); }
+.tab.active { background: #f6ead6; }
+
+.kpi { transform: rotate(.35deg); }
+.kpi:nth-child(2n) { transform: rotate(-.4deg); }
+.kpi:hover { transform: translateY(-2px) rotate(0deg); }
+.kpi-label { color: #9a8272; }
+.kpi-value { font-weight: 800; color: #3b2a2a; }
+.spark-line { stroke: #c9698a; stroke-width: 3; }
+.kpi:nth-child(2) .spark-line { stroke: #6a4f83; } .kpi:nth-child(3) .spark-line { stroke: #f7b26a; }
+
+.panel-title { font-weight: 800; }
+.chart-grid line { stroke: rgba(59,42,42,.12); stroke-dasharray: 3 5; }
+.chart-line { stroke: #c9698a; filter: drop-shadow(0 3px 2px rgba(20,10,40,.28)); }
+.chart-line-2 { stroke: #6a4f83; stroke-width: 2; stroke-dasharray: 6 5; }
+.chart-area { fill: rgba(247, 178, 106, .35); }
+.chart-dot { fill: #fff6e8; stroke: #c9698a; }
+.swatch { background: #c9698a; } .swatch-2 { background: #6a4f83; }
+.bar-track { height: 14px; background: #ecdcc0; box-shadow: inset 0 2px 3px rgba(20,10,40,.16); }
+.bar { background: #6a4f83; box-shadow: 0 2px 2px -1px rgba(20,10,40,.4); }
+.bar-accent { background: linear-gradient(90deg, #f7b26a, #c9698a); }
+
+.table th { color: #9a8272; border-bottom-color: rgba(59,42,42,.2); }
+.table td { border-bottom-color: rgba(59,42,42,.12); }
+.table tbody tr:hover { background: rgba(247,178,106,.18); }
+.table strong { color: #3b2a2a; font-weight: 800; }
+.tag { font-weight: 700; box-shadow: 0 2px 2px -1px rgba(20,10,40,.28); }
+.feed-item::before { background: rgba(59,42,42,.2); }
+.feed-dot { background: #c9698a; box-shadow: 0 0 0 3px rgba(201,105,138,.2), 0 2px 2px rgba(20,10,40,.3); }
+.check { border-color: #9a8272; border-radius: 4px; }
+.task.done .check { background: #3f7a55; border-color: #3f7a55; color: #f6ead6; }
+.task:hover { background: rgba(247,178,106,.2); }
+
+.col { background: rgba(246, 234, 214, .78); transform: rotate(-.3deg); }
+.col:nth-child(2n) { transform: rotate(.3deg); }
+.col-title { color: #3b2a2a; font-weight: 800; }
+.col-count { background: #f7b26a; color: #3b2a2a; }
+.col-sum { color: #6a4f45; }
+.deal { background: #fff6e8; }
+.deal:hover { transform: translateY(-3px) rotate(-.5deg); }
+.deal-hot { background: #f7b26a; }
+.deal-name { font-weight: 800; }
+.progress { height: 6px; background: #ecdcc0; }
+.progress > i { background: #c9698a; }
+.pager { border-top-color: rgba(59,42,42,.16); }
+.stylebar { background: #f6ead6; transform: rotate(-1deg); }
