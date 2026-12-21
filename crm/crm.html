@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,89 +18,90 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#mainContent">跳到主要內容</a>
 <!-- Decorative hooks: empty by default, painted by each style sheet. .fx sits behind the app, .fx-over above it. -->
 <div class="fx" aria-hidden="true"><i class="fx-a"></i><i class="fx-b"></i><i class="fx-c"></i></div>
 
 <div class="app">
-  <aside class="sidebar">
+  <aside class="sidebar" aria-label="側邊導覽">
     <div class="brand">
-      <span class="brand-mark">N</span>
+      <span class="brand-mark" aria-hidden="true">N</span>
       <span class="brand-text"><span class="brand-name">Northwind</span><span class="brand-sub">客戶管理系統</span></span>
     </div>
-    <div class="nav-label">工作區</div>
-    <nav class="nav">
-      <a class="nav-item active" href="#dashboard" data-view="dashboard"><span class="nav-ico">◧</span><span>儀表板</span></a>
-      <a class="nav-item" href="#customers" data-view="customers"><span class="nav-ico">◉</span><span>客戶</span><span class="nav-count">248</span></a>
-      <a class="nav-item" href="#pipeline" data-view="pipeline"><span class="nav-ico">▥</span><span>商機管道</span><span class="nav-count">12</span></a>
+    <div class="nav-label" id="navWorkspace">工作區</div>
+    <nav class="nav" aria-labelledby="navWorkspace">
+      <a class="nav-item active" href="#dashboard" data-view="dashboard" aria-current="page"><span class="nav-ico" aria-hidden="true">◧</span><span>儀表板</span></a>
+      <a class="nav-item" href="#customers" data-view="customers"><span class="nav-ico" aria-hidden="true">◉</span><span>客戶</span><span class="nav-count">248</span></a>
+      <a class="nav-item" href="#pipeline" data-view="pipeline"><span class="nav-ico" aria-hidden="true">▥</span><span>商機管道</span><span class="nav-count" id="navDealCount">12</span></a>
     </nav>
-    <div class="nav-label">洞察</div>
-    <nav class="nav">
-      <a class="nav-item" href="#dashboard"><span class="nav-ico">◔</span><span>報表</span></a>
-      <a class="nav-item" href="#dashboard"><span class="nav-ico">✉</span><span>行銷活動</span></a>
-      <a class="nav-item" href="#dashboard"><span class="nav-ico">⚙</span><span>設定</span></a>
+    <div class="nav-label" id="navInsights">洞察</div>
+    <nav class="nav" aria-labelledby="navInsights">
+      <a class="nav-item" href="#dashboard" data-demo-section="報表"><span class="nav-ico" aria-hidden="true">◔</span><span>報表</span></a>
+      <a class="nav-item" href="#dashboard" data-demo-section="行銷活動"><span class="nav-ico" aria-hidden="true">✉</span><span>行銷活動</span></a>
+      <a class="nav-item" href="#dashboard" data-demo-section="設定"><span class="nav-ico" aria-hidden="true">⚙</span><span>設定</span></a>
     </nav>
     <div class="side-card">
-      <span class="avatar">柯</span>
+      <span class="avatar" aria-hidden="true">柯</span>
       <span class="side-card-text"><span class="side-card-name">柯敏芮</span><span class="side-card-role">業務總監</span></span>
     </div>
   </aside>
 
-  <main class="main">
+  <main class="main" id="mainContent" tabindex="-1">
     <header class="topbar">
       <div class="topbar-titles">
         <h1 class="page-title" id="pageTitle">儀表板</h1>
         <p class="page-sub" id="pageSub">第 3 季 · 第 38 週 · 4 分鐘前更新</p>
       </div>
-      <label class="search"><span class="search-ico">⌕</span><input class="input" type="search" placeholder="搜尋客戶、商機…"></label>
-      <button class="btn btn-ghost" type="button">匯出</button>
-      <button class="btn btn-primary" type="button">+ 新增商機</button>
-      <label class="stylebar" aria-label="切換風格"><select class="style-select" id="sbSelect"></select></label>
+      <label class="search"><span class="sr-only">搜尋客戶或商機</span><span class="search-ico" aria-hidden="true">⌕</span><input class="input" id="globalSearch" type="search" placeholder="搜尋客戶、商機…" autocomplete="off"></label>
+      <button class="btn btn-ghost" id="btnExport" type="button">匯出 CSV</button>
+      <button class="btn btn-primary" id="btnNewDeal" type="button">+ 新增商機</button>
+      <label class="stylebar"><span class="sr-only">切換視覺風格</span><select class="style-select" id="sbSelect" aria-label="切換視覺風格"></select></label>
     </header>
 
     <!-- ============ DASHBOARD ============ -->
-    <section class="view active" id="v-dashboard">
+    <section class="view active" id="v-dashboard" aria-label="儀表板">
       <div class="kpis">
         <article class="kpi">
           <div class="kpi-label">本季營收</div>
           <div class="kpi-value">$482,900</div>
           <div class="kpi-foot"><span class="kpi-delta up">▲ 12.4%</span><span class="kpi-note">較上季</span></div>
-          <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none"><polyline class="spark-line" points="0,26 12,22 24,24 36,17 48,19 60,12 72,14 84,8 96,10 108,5 120,3"/></svg>
+          <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline class="spark-line" points="0,26 12,22 24,24 36,17 48,19 60,12 72,14 84,8 96,10 108,5 120,3"/></svg>
         </article>
         <article class="kpi">
           <div class="kpi-label">新增客戶</div>
           <div class="kpi-value">64</div>
           <div class="kpi-foot"><span class="kpi-delta up">▲ 8.1%</span><span class="kpi-note">本月</span></div>
-          <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none"><polyline class="spark-line" points="0,20 12,23 24,15 36,18 48,12 60,16 72,9 84,13 96,7 108,9 120,5"/></svg>
+          <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline class="spark-line" points="0,20 12,23 24,15 36,18 48,12 60,16 72,9 84,13 96,7 108,9 120,5"/></svg>
         </article>
         <article class="kpi">
           <div class="kpi-label">成交率</div>
           <div class="kpi-value">37.2%</div>
           <div class="kpi-foot"><span class="kpi-delta down">▼ 1.9%</span><span class="kpi-note">較上季</span></div>
-          <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none"><polyline class="spark-line" points="0,8 12,10 24,7 36,13 48,11 60,16 72,14 84,19 96,17 108,21 120,20"/></svg>
+          <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline class="spark-line" points="0,8 12,10 24,7 36,13 48,11 60,16 72,14 84,19 96,17 108,21 120,20"/></svg>
         </article>
         <article class="kpi">
           <div class="kpi-label">進行中商機</div>
-          <div class="kpi-value">$1.26M</div>
-          <div class="kpi-foot"><span class="kpi-delta up">▲ 4.6%</span><span class="kpi-note">12 筆進行中</span></div>
-          <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none"><polyline class="spark-line" points="0,24 12,21 24,22 36,18 48,20 60,15 72,16 84,11 96,12 108,8 120,9"/></svg>
+          <div class="kpi-value" id="kpiPipelineVal">$1.26M</div>
+          <div class="kpi-foot"><span class="kpi-delta up">▲ 4.6%</span><span class="kpi-note" id="kpiPipelineNote">12 筆進行中</span></div>
+          <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline class="spark-line" points="0,24 12,21 24,22 36,18 48,20 60,15 72,16 84,11 96,12 108,8 120,9"/></svg>
         </article>
       </div>
 
       <div class="dash-grid">
         <section class="panel panel-chart">
           <header class="panel-head">
-            <div><h2 class="panel-title">營收趨勢</h2><p class="panel-sub">已成交金額，近 12 個月</p></div>
-            <div class="tabs"><button class="tab active" type="button">12 個月</button><button class="tab" type="button">6 個月</button><button class="tab" type="button">30 天</button></div>
+            <div><h2 class="panel-title">營收趨勢</h2><p class="panel-sub" id="chartSub">已成交金額，近 12 個月</p></div>
+            <div class="tabs" role="group" aria-label="切換營收趨勢期間"><button class="tab active" type="button" data-range="12m" aria-pressed="true">12 個月</button><button class="tab" type="button" data-range="6m" aria-pressed="false">6 個月</button><button class="tab" type="button" data-range="30d" aria-pressed="false">30 天</button></div>
           </header>
-          <svg class="chart" viewBox="0 0 640 220" preserveAspectRatio="none" role="img" aria-label="營收趨勢折線圖">
+          <svg class="chart" id="revChart" viewBox="0 0 640 220" preserveAspectRatio="none" role="img" aria-label="近 12 個月營收趨勢折線圖，實際營收穩步上升並高於目標線">
             <g class="chart-grid"><line x1="0" y1="40" x2="640" y2="40"/><line x1="0" y1="90" x2="640" y2="90"/><line x1="0" y1="140" x2="640" y2="140"/><line x1="0" y1="190" x2="640" y2="190"/></g>
-            <path class="chart-area" d="M0,170 L58,158 L116,164 L174,138 L232,146 L290,118 L348,124 L406,92 L464,100 L522,70 L580,78 L640,44 L640,220 L0,220 Z"/>
-            <path class="chart-line-2" d="M0,186 L58,180 L116,176 L174,168 L232,170 L290,156 L348,150 L406,146 L464,132 L522,128 L580,116 L640,108"/>
-            <path class="chart-line" d="M0,170 L58,158 L116,164 L174,138 L232,146 L290,118 L348,124 L406,92 L464,100 L522,70 L580,78 L640,44"/>
-            <circle class="chart-dot" cx="640" cy="44" r="4.5"/>
+            <path class="chart-area" id="chartArea" d="M0,170 L58,158 L116,164 L174,138 L232,146 L290,118 L348,124 L406,92 L464,100 L522,70 L580,78 L640,44 L640,220 L0,220 Z"/>
+            <path class="chart-line-2" id="chartLine2" d="M0,186 L58,180 L116,176 L174,168 L232,170 L290,156 L348,150 L406,146 L464,132 L522,128 L580,116 L640,108"/>
+            <path class="chart-line" id="chartLine" d="M0,170 L58,158 L116,164 L174,138 L232,146 L290,118 L348,124 L406,92 L464,100 L522,70 L580,78 L640,44"/>
+            <circle class="chart-dot" id="chartDot" cx="640" cy="44" r="4.5"/>
           </svg>
-          <div class="chart-x"><span>10月</span><span>12月</span><span>2月</span><span>4月</span><span>6月</span><span>8月</span><span>9月</span></div>
-          <div class="legend"><span class="legend-item"><i class="swatch swatch-1"></i>營收</span><span class="legend-item"><i class="swatch swatch-2"></i>目標</span></div>
+          <div class="chart-x" id="chartX"><span>10月</span><span>12月</span><span>2月</span><span>4月</span><span>6月</span><span>8月</span><span>9月</span></div>
+          <div class="legend"><span class="legend-item"><i class="swatch swatch-1" aria-hidden="true"></i>營收</span><span class="legend-item"><i class="swatch swatch-2" aria-hidden="true"></i>目標</span></div>
         </section>
 
         <section class="panel panel-stages">
@@ -116,14 +117,15 @@
 
         <section class="panel panel-deals">
           <header class="panel-head"><div><h2 class="panel-title">近期商機</h2><p class="panel-sub">近 7 天</p></div><a class="link" href="#pipeline">查看商機管道 →</a></header>
-          <table class="table">
-            <thead><tr><th>商機</th><th>負責人</th><th>階段</th><th class="num">金額</th></tr></thead>
+          <table class="table" id="recentDealsTable">
+            <thead><tr><th scope="col">商機</th><th scope="col">負責人</th><th scope="col">階段</th><th scope="col" class="num">金額</th></tr></thead>
             <tbody>
               <tr><td><strong>哈登沃斯</strong><small>平台年度授權</small></td><td>柯敏芮</td><td><span class="tag tag-ok">已成交</span></td><td class="num">$84,000</td></tr>
               <tr><td><strong>瑪芮海岸酒店</strong><small>住客 CRM 導入</small></td><td>歐志豪</td><td><span class="tag tag-info">提案中</span></td><td class="num">$52,400</td></tr>
               <tr><td><strong>維爾瑪捷運</strong><small>乘客客服中心</small></td><td>林書菲</td><td><span class="tag tag-warn">議約中</span></td><td class="num">$127,500</td></tr>
               <tr><td><strong>奧倫交易所</strong><small>數據分析加購</small></td><td>中村太郎</td><td><span class="tag tag-neutral">已確認需求</span></td><td class="num">$31,900</td></tr>
               <tr><td><strong>艾勒里港航運</strong><small>船隊帳戶</small></td><td>柯敏芮</td><td><span class="tag tag-danger">未成交</span></td><td class="num">$18,200</td></tr>
+              <tr class="empty-row" id="recentDealsEmpty" hidden><td colspan="4"><div class="empty-row-inner"><span>沒有符合搜尋條件的近期商機</span><button type="button" class="btn btn-ghost btn-sm" data-clear-global>清除搜尋</button></div></td></tr>
             </tbody>
           </table>
         </section>
@@ -131,79 +133,137 @@
         <section class="panel panel-feed">
           <header class="panel-head"><div><h2 class="panel-title">活動動態</h2><p class="panel-sub">團隊時間軸</p></div></header>
           <ul class="feed">
-            <li class="feed-item"><span class="feed-dot"></span><div><p><strong>歐志豪</strong> 向瑪芮海岸酒店送出提案</p><time>12 分鐘前</time></div></li>
-            <li class="feed-item"><span class="feed-dot"></span><div><p><strong>林書菲</strong> 記錄了與維爾瑪捷運的通話</p><time>48 分鐘前</time></div></li>
-            <li class="feed-item"><span class="feed-dot"></span><div><p><strong>哈登沃斯</strong> 已簽署合約</p><time>2 小時前</time></div></li>
-            <li class="feed-item"><span class="feed-dot"></span><div><p><strong>中村太郎</strong> 為奧倫交易所新增 3 位聯絡人</p><time>昨天</time></div></li>
+            <li class="feed-item"><span class="feed-dot" aria-hidden="true"></span><div><p><strong>歐志豪</strong> 向瑪芮海岸酒店送出提案</p><time>12 分鐘前</time></div></li>
+            <li class="feed-item"><span class="feed-dot" aria-hidden="true"></span><div><p><strong>林書菲</strong> 記錄了與維爾瑪捷運的通話</p><time>48 分鐘前</time></div></li>
+            <li class="feed-item"><span class="feed-dot" aria-hidden="true"></span><div><p><strong>哈登沃斯</strong> 已簽署合約</p><time>2 小時前</time></div></li>
+            <li class="feed-item"><span class="feed-dot" aria-hidden="true"></span><div><p><strong>中村太郎</strong> 為奧倫交易所新增 3 位聯絡人</p><time>昨天</time></div></li>
           </ul>
         </section>
 
         <section class="panel panel-tasks">
-          <header class="panel-head"><div><h2 class="panel-title">我的待辦</h2><p class="panel-sub">今日到期 3 項</p></div></header>
+          <header class="panel-head"><div><h2 class="panel-title">我的待辦</h2><p class="panel-sub" id="tasksSub">待完成 3 項</p></div></header>
           <ul class="tasks">
-            <li class="task done"><span class="check"></span><span class="task-text">寄送續約報價給哈登沃斯</span><span class="tag tag-ok">完成</span></li>
-            <li class="task"><span class="check"></span><span class="task-text">跟進維爾瑪捷運法務</span><span class="tag tag-warn">今天</span></li>
-            <li class="task"><span class="check"></span><span class="task-text">準備瑪芮海岸酒店展示腳本</span><span class="tag tag-warn">今天</span></li>
-            <li class="task"><span class="check"></span><span class="task-text">檢視第 4 季區域規劃</span><span class="tag tag-neutral">週五</span></li>
+            <li class="task done" role="checkbox" tabindex="0" aria-checked="true" data-orig-tag="今天" data-orig-cls="tag-warn"><span class="check" aria-hidden="true"></span><span class="task-text">寄送續約報價給哈登沃斯</span><span class="tag tag-ok">完成</span></li>
+            <li class="task" role="checkbox" tabindex="0" aria-checked="false" data-orig-tag="今天" data-orig-cls="tag-warn"><span class="check" aria-hidden="true"></span><span class="task-text">跟進維爾瑪捷運法務</span><span class="tag tag-warn">今天</span></li>
+            <li class="task" role="checkbox" tabindex="0" aria-checked="false" data-orig-tag="今天" data-orig-cls="tag-warn"><span class="check" aria-hidden="true"></span><span class="task-text">準備瑪芮海岸酒店展示腳本</span><span class="tag tag-warn">今天</span></li>
+            <li class="task" role="checkbox" tabindex="0" aria-checked="false" data-orig-tag="週五" data-orig-cls="tag-neutral"><span class="check" aria-hidden="true"></span><span class="task-text">檢視第 4 季區域規劃</span><span class="tag tag-neutral">週五</span></li>
           </ul>
         </section>
       </div>
     </section>
 
     <!-- ============ CUSTOMERS ============ -->
-    <section class="view" id="v-customers">
+    <section class="view" id="v-customers" aria-label="客戶清單">
       <div class="toolbar">
-        <div class="tabs"><button class="tab active" type="button">全部 <b>248</b></button><button class="tab" type="button">活躍 <b>193</b></button><button class="tab" type="button">有流失風險 <b>17</b></button><button class="tab" type="button">已流失 <b>38</b></button></div>
-        <label class="search"><span class="search-ico">⌕</span><input class="input" type="search" placeholder="以姓名或公司篩選"></label>
+        <div class="tabs" role="group" aria-label="依客戶狀態篩選"><button class="tab active" type="button" data-status="all" aria-pressed="true">全部 <b>248</b></button><button class="tab" type="button" data-status="ok" aria-pressed="false">活躍 <b>193</b></button><button class="tab" type="button" data-status="warn" aria-pressed="false">有流失風險 <b>17</b></button><button class="tab" type="button" data-status="danger" aria-pressed="false">已流失 <b>38</b></button></div>
+        <label class="search"><span class="sr-only">以姓名或公司篩選客戶</span><span class="search-ico" aria-hidden="true">⌕</span><input class="input" id="customerSearch" type="search" placeholder="以姓名或公司篩選" autocomplete="off"></label>
       </div>
       <section class="panel panel-table">
-        <table class="table table-customers">
-          <thead><tr><th>客戶</th><th>公司</th><th>狀態</th><th>負責人</th><th>最近聯繫</th><th class="num">終身價值</th></tr></thead>
+        <table class="table table-customers" id="customersTable">
+          <thead><tr><th scope="col">客戶</th><th scope="col">公司</th><th scope="col">狀態</th><th scope="col">負責人</th><th scope="col">最近聯繫</th><th scope="col" class="num">終身價值</th></tr></thead>
           <tbody>
-            <tr><td><span class="cell-user"><span class="avatar">王</span><span><strong>王怡君</strong><small>ines@haldenvoss.com</small></span></span></td><td>哈登沃斯</td><td><span class="tag tag-ok">活躍</span></td><td>柯敏芮</td><td>今天</td><td class="num">$312,400</td></tr>
-            <tr><td><span class="cell-user"><span class="avatar">馬</span><span><strong>馬睿凡</strong><small>rafael@casamare.pt</small></span></span></td><td>瑪芮海岸酒店</td><td><span class="tag tag-info">試用中</span></td><td>歐志豪</td><td>昨天</td><td class="num">$52,400</td></tr>
-            <tr><td><span class="cell-user"><span class="avatar">魏</span><span><strong>魏依琳</strong><small>elin@vellmar.metro</small></span></span></td><td>維爾瑪捷運</td><td><span class="tag tag-ok">活躍</span></td><td>林書菲</td><td>2 天前</td><td class="num">$208,750</td></tr>
-            <tr><td><span class="cell-user"><span class="avatar">甘</span><span><strong>甘雅蕾</strong><small>a.kane@aurum.exchange</small></span></span></td><td>奧倫交易所</td><td><span class="tag tag-warn">有流失風險</span></td><td>中村太郎</td><td>3 週前</td><td class="num">$96,100</td></tr>
-            <tr><td><span class="cell-user"><span class="avatar">艾</span><span><strong>艾培德</strong><small>peter@portellery.co</small></span></span></td><td>艾勒里港航運</td><td><span class="tag tag-danger">已流失</span></td><td>柯敏芮</td><td>2 個月前</td><td class="num">$18,200</td></tr>
-            <tr><td><span class="cell-user"><span class="avatar">松</span><span><strong>松田澄美</strong><small>sumi@karesansui.jp</small></span></span></td><td>枯山水工作室</td><td><span class="tag tag-ok">活躍</span></td><td>中村太郎</td><td>4 天前</td><td class="num">$74,900</td></tr>
-            <tr><td><span class="cell-user"><span class="avatar">梅</span><span><strong>梅路嘉</strong><small>luca@meridian.watch</small></span></span></td><td>哈登子午錶</td><td><span class="tag tag-neutral">潛在客戶</span></td><td>歐志豪</td><td>1 週前</td><td class="num">$0</td></tr>
-            <tr><td><span class="cell-user"><span class="avatar">諾</span><span><strong>諾瓦樂團</strong><small>booking@novasyn.live</small></span></span></td><td>諾瓦樂團</td><td><span class="tag tag-ok">活躍</span></td><td>林書菲</td><td>5 天前</td><td class="num">$141,300</td></tr>
+            <tr data-status="ok"><td><span class="cell-user"><span class="avatar" aria-hidden="true">王</span><span><strong>王怡君</strong><small>ines@haldenvoss.com</small></span></span></td><td>哈登沃斯</td><td><span class="tag tag-ok">活躍</span></td><td>柯敏芮</td><td>今天</td><td class="num">$312,400</td></tr>
+            <tr data-status="info"><td><span class="cell-user"><span class="avatar" aria-hidden="true">馬</span><span><strong>馬睿凡</strong><small>rafael@casamare.pt</small></span></span></td><td>瑪芮海岸酒店</td><td><span class="tag tag-info">試用中</span></td><td>歐志豪</td><td>昨天</td><td class="num">$52,400</td></tr>
+            <tr data-status="ok"><td><span class="cell-user"><span class="avatar" aria-hidden="true">魏</span><span><strong>魏依琳</strong><small>elin@vellmar.metro</small></span></span></td><td>維爾瑪捷運</td><td><span class="tag tag-ok">活躍</span></td><td>林書菲</td><td>2 天前</td><td class="num">$208,750</td></tr>
+            <tr data-status="warn"><td><span class="cell-user"><span class="avatar" aria-hidden="true">甘</span><span><strong>甘雅蕾</strong><small>a.kane@aurum.exchange</small></span></span></td><td>奧倫交易所</td><td><span class="tag tag-warn">有流失風險</span></td><td>中村太郎</td><td>3 週前</td><td class="num">$96,100</td></tr>
+            <tr data-status="danger"><td><span class="cell-user"><span class="avatar" aria-hidden="true">艾</span><span><strong>艾培德</strong><small>peter@portellery.co</small></span></span></td><td>艾勒里港航運</td><td><span class="tag tag-danger">已流失</span></td><td>柯敏芮</td><td>2 個月前</td><td class="num">$18,200</td></tr>
+            <tr data-status="ok"><td><span class="cell-user"><span class="avatar" aria-hidden="true">松</span><span><strong>松田澄美</strong><small>sumi@karesansui.jp</small></span></span></td><td>枯山水工作室</td><td><span class="tag tag-ok">活躍</span></td><td>中村太郎</td><td>4 天前</td><td class="num">$74,900</td></tr>
+            <tr data-status="neutral"><td><span class="cell-user"><span class="avatar" aria-hidden="true">梅</span><span><strong>梅路嘉</strong><small>luca@meridian.watch</small></span></span></td><td>哈登子午錶</td><td><span class="tag tag-neutral">潛在客戶</span></td><td>歐志豪</td><td>1 週前</td><td class="num">$0</td></tr>
+            <tr data-status="ok"><td><span class="cell-user"><span class="avatar" aria-hidden="true">諾</span><span><strong>諾瓦樂團</strong><small>booking@novasyn.live</small></span></span></td><td>諾瓦樂團</td><td><span class="tag tag-ok">活躍</span></td><td>林書菲</td><td>5 天前</td><td class="num">$141,300</td></tr>
+            <tr class="empty-row" id="customersEmpty" hidden><td colspan="6"><div class="empty-row-inner"><span>沒有符合目前篩選條件的客戶</span><button type="button" class="btn btn-ghost btn-sm" id="resetCustomerFilter">清除篩選</button></div></td></tr>
           </tbody>
         </table>
-        <footer class="pager"><span class="pager-info">顯示第 1–8 筆，共 248 筆</span><span class="pager-btns"><button class="btn btn-ghost btn-sm" type="button">‹ 上一頁</button><button class="btn btn-ghost btn-sm active" type="button">1</button><button class="btn btn-ghost btn-sm" type="button">2</button><button class="btn btn-ghost btn-sm" type="button">3</button><button class="btn btn-ghost btn-sm" type="button">下一頁 ›</button></span></footer>
+        <footer class="pager"><span class="pager-info" id="customersPagerInfo" aria-live="polite">顯示第 1–8 筆，共 248 筆</span><span class="pager-btns" role="navigation" aria-label="客戶清單分頁"><button class="btn btn-ghost btn-sm" type="button" disabled>‹ 上一頁</button><button class="btn btn-ghost btn-sm active" type="button" aria-current="page">1</button><button class="btn btn-ghost btn-sm" type="button" data-page="2">2</button><button class="btn btn-ghost btn-sm" type="button" data-page="3">3</button><button class="btn btn-ghost btn-sm" type="button" data-page="next">下一頁 ›</button></span></footer>
       </section>
     </section>
 
     <!-- ============ PIPELINE ============ -->
-    <section class="view" id="v-pipeline">
-      <div class="board">
-        <section class="col">
+    <section class="view" id="v-pipeline" aria-label="商機管道">
+      <div class="board" id="pipelineBoard">
+        <section class="col" data-stage="lead">
           <header class="col-head"><h2 class="col-title">潛在客戶</h2><span class="col-count">3</span><span class="col-sum">$412K</span></header>
-          <article class="deal"><div class="deal-name">車隊導入</div><div class="deal-co">薩赫勒物流</div><div class="deal-foot"><span class="deal-amt">$64,000</span><span class="avatar">歐</span></div><div class="progress"><i style="width:15%"></i></div></article>
-          <article class="deal"><div class="deal-name">工作室授權 × 40</div><div class="deal-co">蜂巢工作室</div><div class="deal-foot"><span class="deal-amt">$22,800</span><span class="avatar">中</span></div><div class="progress"><i style="width:10%"></i></div></article>
-          <article class="deal"><div class="deal-name">捐款人 CRM 試行</div><div class="deal-co">夜原基金會</div><div class="deal-foot"><span class="deal-amt">$9,500</span><span class="avatar">林</span></div><div class="progress"><i style="width:20%"></i></div></article>
+          <article class="deal"><div class="deal-name">車隊導入</div><div class="deal-co">薩赫勒物流</div><div class="deal-foot"><span class="deal-amt">$64,000</span><span class="avatar" title="歐志豪">歐</span></div><div class="progress" aria-label="成交進度 15%"><i style="width:15%"></i></div></article>
+          <article class="deal"><div class="deal-name">工作室授權 × 40</div><div class="deal-co">蜂巢工作室</div><div class="deal-foot"><span class="deal-amt">$22,800</span><span class="avatar" title="中村太郎">中</span></div><div class="progress" aria-label="成交進度 10%"><i style="width:10%"></i></div></article>
+          <article class="deal"><div class="deal-name">捐款人 CRM 試行</div><div class="deal-co">夜原基金會</div><div class="deal-foot"><span class="deal-amt">$9,500</span><span class="avatar" title="林書菲">林</span></div><div class="progress" aria-label="成交進度 20%"><i style="width:20%"></i></div></article>
         </section>
-        <section class="col">
+        <section class="col" data-stage="qualified">
           <header class="col-head"><h2 class="col-title">已確認需求</h2><span class="col-count">3</span><span class="col-sum">$331K</span></header>
-          <article class="deal"><div class="deal-name">數據分析加購</div><div class="deal-co">奧倫交易所</div><div class="deal-foot"><span class="deal-amt">$31,900</span><span class="avatar">中</span></div><div class="progress"><i style="width:35%"></i></div></article>
-          <article class="deal"><div class="deal-name">訪客會員方案</div><div class="deal-co">北境天文館</div><div class="deal-foot"><span class="deal-amt">$46,200</span><span class="avatar">柯</span></div><div class="progress"><i style="width:40%"></i></div></article>
-          <article class="deal"><div class="deal-name">批發入口網站</div><div class="deal-co">穀紋字體行</div><div class="deal-foot"><span class="deal-amt">$27,000</span><span class="avatar">歐</span></div><div class="progress"><i style="width:45%"></i></div></article>
+          <article class="deal"><div class="deal-name">數據分析加購</div><div class="deal-co">奧倫交易所</div><div class="deal-foot"><span class="deal-amt">$31,900</span><span class="avatar" title="中村太郎">中</span></div><div class="progress" aria-label="成交進度 35%"><i style="width:35%"></i></div></article>
+          <article class="deal"><div class="deal-name">訪客會員方案</div><div class="deal-co">北境天文館</div><div class="deal-foot"><span class="deal-amt">$46,200</span><span class="avatar" title="柯敏芮">柯</span></div><div class="progress" aria-label="成交進度 40%"><i style="width:40%"></i></div></article>
+          <article class="deal"><div class="deal-name">批發入口網站</div><div class="deal-co">穀紋字體行</div><div class="deal-foot"><span class="deal-amt">$27,000</span><span class="avatar" title="歐志豪">歐</span></div><div class="progress" aria-label="成交進度 45%"><i style="width:45%"></i></div></article>
         </section>
-        <section class="col">
+        <section class="col" data-stage="proposal">
           <header class="col-head"><h2 class="col-title">提案中</h2><span class="col-count">2</span><span class="col-sum">$268K</span></header>
-          <article class="deal"><div class="deal-name">住客 CRM 導入</div><div class="deal-co">瑪芮海岸酒店</div><div class="deal-foot"><span class="deal-amt">$52,400</span><span class="avatar">歐</span></div><div class="progress"><i style="width:60%"></i></div></article>
-          <article class="deal"><div class="deal-name">天文台訂房系統</div><div class="deal-co">星辰汽車旅館</div><div class="deal-foot"><span class="deal-amt">$38,700</span><span class="avatar">林</span></div><div class="progress"><i style="width:65%"></i></div></article>
+          <article class="deal"><div class="deal-name">住客 CRM 導入</div><div class="deal-co">瑪芮海岸酒店</div><div class="deal-foot"><span class="deal-amt">$52,400</span><span class="avatar" title="歐志豪">歐</span></div><div class="progress" aria-label="成交進度 60%"><i style="width:60%"></i></div></article>
+          <article class="deal"><div class="deal-name">天文台訂房系統</div><div class="deal-co">星辰汽車旅館</div><div class="deal-foot"><span class="deal-amt">$38,700</span><span class="avatar" title="林書菲">林</span></div><div class="progress" aria-label="成交進度 65%"><i style="width:65%"></i></div></article>
         </section>
-        <section class="col">
+        <section class="col" data-stage="negotiation">
           <header class="col-head"><h2 class="col-title">議約中</h2><span class="col-count">2</span><span class="col-sum">$176K</span></header>
-          <article class="deal deal-hot"><div class="deal-name">乘客客服中心</div><div class="deal-co">維爾瑪捷運</div><div class="deal-foot"><span class="deal-amt">$127,500</span><span class="avatar">林</span></div><div class="progress"><i style="width:85%"></i></div></article>
-          <article class="deal"><div class="deal-name">檔案庫遷移</div><div class="deal-co">子午公報</div><div class="deal-foot"><span class="deal-amt">$48,900</span><span class="avatar">柯</span></div><div class="progress"><i style="width:80%"></i></div></article>
+          <article class="deal deal-hot"><div class="deal-name">乘客客服中心</div><div class="deal-co">維爾瑪捷運</div><div class="deal-foot"><span class="deal-amt">$127,500</span><span class="avatar" title="林書菲">林</span></div><div class="progress" aria-label="成交進度 85%"><i style="width:85%"></i></div></article>
+          <article class="deal"><div class="deal-name">檔案庫遷移</div><div class="deal-co">子午公報</div><div class="deal-foot"><span class="deal-amt">$48,900</span><span class="avatar" title="柯敏芮">柯</span></div><div class="progress" aria-label="成交進度 80%"><i style="width:80%"></i></div></article>
         </section>
       </div>
     </section>
   </main>
 </div>
 
+<dialog class="modal" id="dealModal" aria-labelledby="dealModalTitle">
+  <form class="modal-form" id="dealForm" novalidate>
+    <div class="modal-head">
+      <div>
+        <h2 class="modal-title" id="dealModalTitle">新增商機</h2>
+        <p class="modal-sub">建立後將直接加入商機管道對應階段。</p>
+      </div>
+      <button type="button" class="btn btn-ghost modal-close" id="dealModalClose" aria-label="關閉新增商機視窗">×</button>
+    </div>
+
+    <div class="field">
+      <label for="dealName">商機名稱<span class="field-req" aria-hidden="true">*</span></label>
+      <input class="field-input" id="dealName" name="name" type="text" required maxlength="80" placeholder="例如：企業版年度授權" aria-describedby="dealNameErr">
+      <span class="field-error" id="dealNameErr" hidden></span>
+    </div>
+
+    <div class="field">
+      <label for="dealCompany">客戶公司<span class="field-req" aria-hidden="true">*</span></label>
+      <input class="field-input" id="dealCompany" name="company" type="text" required maxlength="80" placeholder="例如：哈登沃斯" aria-describedby="dealCompanyErr">
+      <span class="field-error" id="dealCompanyErr" hidden></span>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="dealAmount">預估金額（美元）<span class="field-req" aria-hidden="true">*</span></label>
+        <input class="field-input" id="dealAmount" name="amount" type="number" required min="100" max="10000000" step="100" placeholder="45000" aria-describedby="dealAmountErr">
+        <span class="field-error" id="dealAmountErr" hidden></span>
+      </div>
+      <div class="field">
+        <label for="dealStage">目前階段</label>
+        <select class="field-input" id="dealStage" name="stage">
+          <option value="lead">潛在客戶</option>
+          <option value="qualified">已確認需求</option>
+          <option value="proposal" selected>提案中</option>
+          <option value="negotiation">議約中</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="dealOwner">負責人</label>
+      <select class="field-input" id="dealOwner" name="owner">
+        <option value="柯敏芮">柯敏芮</option>
+        <option value="歐志豪">歐志豪</option>
+        <option value="林書菲">林書菲</option>
+        <option value="中村太郎">中村太郎</option>
+      </select>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="dealModalCancel">取消新增</button>
+      <button type="submit" class="btn btn-primary" id="dealModalSubmit">建立商機</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div class="fx-over" aria-hidden="true"></div>
 <script src="titles.js"></script>
 
@@ -214,21 +274,399 @@
     customers: ["客戶", "248 個帳戶 · 4 位負責人"],
     pipeline: ["商機管道", "12 筆進行中 · 加權金額 $1.26M"]
   };
+  var CHART_DATA = {
+    "12m": {
+      sub: "已成交金額，近 12 個月",
+      aria: "近 12 個月營收趨勢折線圖，實際營收穩步上升並高於目標線",
+      area: "M0,170 L58,158 L116,164 L174,138 L232,146 L290,118 L348,124 L406,92 L464,100 L522,70 L580,78 L640,44 L640,220 L0,220 Z",
+      line: "M0,170 L58,158 L116,164 L174,138 L232,146 L290,118 L348,124 L406,92 L464,100 L522,70 L580,78 L640,44",
+      target: "M0,186 L58,180 L116,176 L174,168 L232,170 L290,156 L348,150 L406,146 L464,132 L522,128 L580,116 L640,108",
+      dotY: 44,
+      labels: ["10月", "12月", "2月", "4月", "6月", "8月", "9月"]
+    },
+    "6m": {
+      sub: "已成交金額，近 6 個月",
+      aria: "近 6 個月營收趨勢折線圖，實際營收持續高於目標線",
+      area: "M0,148 L128,126 L256,132 L384,96 L512,78 L640,48 L640,220 L0,220 Z",
+      line: "M0,148 L128,126 L256,132 L384,96 L512,78 L640,48",
+      target: "M0,164 L128,154 L256,146 L384,134 L512,122 L640,110",
+      dotY: 48,
+      labels: ["4月", "5月", "6月", "7月", "8月", "9月"]
+    },
+    "30d": {
+      sub: "已成交金額，近 30 天",
+      aria: "近 30 天營收趨勢折線圖，末週成交量明顯拉升",
+      area: "M0,162 L106,154 L213,136 L320,142 L426,104 L533,82 L640,56 L640,220 L0,220 Z",
+      line: "M0,162 L106,154 L213,136 L320,142 L426,104 L533,82 L640,56",
+      target: "M0,170 L106,162 L213,154 L320,148 L426,138 L533,128 L640,118",
+      dotY: 56,
+      labels: ["8/22", "8/27", "9/1", "9/6", "9/11", "9/16", "9/21"]
+    }
+  };
+  var STAGE_PCT = { lead: 15, qualified: 40, proposal: 60, negotiation: 85 };
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer;
+  function notify(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 3200);
+  }
+
+  var currentView = "dashboard";
   function show(view) {
     if (!TITLES[view]) view = "dashboard";
+    currentView = view;
     document.querySelectorAll(".view").forEach(function (v) { v.classList.toggle("active", v.id === "v-" + view); });
-    document.querySelectorAll(".nav-item[data-view]").forEach(function (a) { a.classList.toggle("active", a.dataset.view === view); });
+    document.querySelectorAll(".nav-item[data-view]").forEach(function (a) {
+      var active = a.dataset.view === view;
+      a.classList.toggle("active", active);
+      if (active) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
     document.getElementById("pageTitle").textContent = TITLES[view][0];
     document.getElementById("pageSub").textContent = TITLES[view][1];
     document.documentElement.setAttribute("data-view", view);
+    applyGlobalSearch();
   }
   window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
-  show(location.hash.slice(1));
 
+  // Tasks: click + keyboard Space/Enter toggle
+  function updateTasksCount() {
+    var pending = document.querySelectorAll(".tasks .task:not(.done)").length;
+    var sub = document.getElementById("tasksSub");
+    if (sub) sub.textContent = pending ? "待完成 " + pending + " 項" : "全部待辦已完成";
+  }
+  function toggleTask(task) {
+    var done = task.classList.toggle("done");
+    task.setAttribute("aria-checked", String(done));
+    var tag = task.querySelector(".tag");
+    if (tag) {
+      tag.className = "tag " + (done ? "tag-ok" : (task.dataset.origCls || "tag-neutral"));
+      tag.textContent = done ? "完成" : (task.dataset.origTag || "待辦");
+    }
+    updateTasksCount();
+  }
+
+  // Dashboard chart range tabs
+  function switchChartRange(range) {
+    var d = CHART_DATA[range];
+    if (!d) return;
+    document.getElementById("chartSub").textContent = d.sub;
+    document.getElementById("revChart").setAttribute("aria-label", d.aria);
+    document.getElementById("chartArea").setAttribute("d", d.area);
+    document.getElementById("chartLine").setAttribute("d", d.line);
+    document.getElementById("chartLine2").setAttribute("d", d.target);
+    document.getElementById("chartDot").setAttribute("cy", String(d.dotY));
+    var xAxis = document.getElementById("chartX");
+    xAxis.textContent = "";
+    d.labels.forEach(function (lbl) {
+      var sp = document.createElement("span");
+      sp.textContent = lbl;
+      xAxis.appendChild(sp);
+    });
+  }
+
+  // Customers filter (status tabs + search)
+  var customerStatus = "all";
+  var customerSearch = document.getElementById("customerSearch");
+  var globalSearch = document.getElementById("globalSearch");
+
+  function filterCustomers() {
+    var rows = Array.prototype.slice.call(document.querySelectorAll("#customersTable tbody tr[data-status]"));
+    var qLocal = (customerSearch ? customerSearch.value : "").trim().toLowerCase();
+    var qGlobal = (currentView === "customers" && globalSearch ? globalSearch.value : "").trim().toLowerCase();
+    var q = qLocal || qGlobal;
+    var shown = 0;
+    rows.forEach(function (tr) {
+      var statusOk = customerStatus === "all" || tr.dataset.status === customerStatus;
+      var textOk = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
+      var ok = statusOk && textOk;
+      tr.hidden = !ok;
+      if (ok) shown++;
+    });
+    document.getElementById("customersEmpty").hidden = shown !== 0;
+    var info = document.getElementById("customersPagerInfo");
+    if (customerStatus === "all" && !q) {
+      info.textContent = "顯示第 1–" + shown + " 筆，共 248 筆";
+    } else {
+      info.textContent = "符合目前條件 " + shown + " 筆（本頁範例共 " + rows.length + " 筆）";
+    }
+  }
+
+  function applyGlobalSearch() {
+    var q = (globalSearch ? globalSearch.value : "").trim().toLowerCase();
+    if (currentView === "dashboard") {
+      var rows = Array.prototype.slice.call(document.querySelectorAll("#recentDealsTable tbody tr:not(.empty-row)"));
+      var shown = 0;
+      rows.forEach(function (tr) {
+        var ok = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
+        tr.hidden = !ok;
+        if (ok) shown++;
+      });
+      document.getElementById("recentDealsEmpty").hidden = shown !== 0;
+    } else if (currentView === "customers") {
+      filterCustomers();
+    } else if (currentView === "pipeline") {
+      document.querySelectorAll("#pipelineBoard .col").forEach(function (col) {
+        var deals = Array.prototype.slice.call(col.querySelectorAll(".deal"));
+        var shown = 0;
+        deals.forEach(function (deal) {
+          var ok = !q || deal.textContent.toLowerCase().indexOf(q) !== -1;
+          deal.hidden = !ok;
+          if (ok) shown++;
+        });
+        var emptyEl = col.querySelector(".col-empty");
+        if (shown === 0) {
+          if (!emptyEl) {
+            emptyEl = document.createElement("p");
+            emptyEl.className = "col-empty";
+            emptyEl.textContent = "無符合的商機";
+            col.appendChild(emptyEl);
+          }
+          emptyEl.hidden = false;
+        } else if (emptyEl) {
+          emptyEl.hidden = true;
+        }
+      });
+    }
+  }
+
+  var searchTimer;
+  if (globalSearch) {
+    globalSearch.addEventListener("input", function () {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(applyGlobalSearch, 150);
+    });
+  }
+  var custSearchTimer;
+  if (customerSearch) {
+    customerSearch.addEventListener("input", function () {
+      clearTimeout(custSearchTimer);
+      custSearchTimer = setTimeout(filterCustomers, 150);
+    });
+  }
+
+  document.getElementById("resetCustomerFilter").addEventListener("click", function () {
+    customerStatus = "all";
+    if (customerSearch) customerSearch.value = "";
+    if (globalSearch && currentView === "customers") globalSearch.value = "";
+    document.querySelectorAll("#v-customers .tab[data-status]").forEach(function (t) {
+      var isAll = t.dataset.status === "all";
+      t.classList.toggle("active", isAll);
+      t.setAttribute("aria-pressed", String(isAll));
+    });
+    filterCustomers();
+    if (customerSearch) customerSearch.focus();
+  });
+
+  // Delegated clicks & keyboard for tasks, tabs, demo nav links, pager
   document.addEventListener("click", function (ev) {
-    var task = ev.target.closest(".task"); if (task) { task.classList.toggle("done"); return; }
+    var clearGlobal = ev.target.closest("[data-clear-global]");
+    if (clearGlobal) {
+      globalSearch.value = "";
+      applyGlobalSearch();
+      globalSearch.focus();
+      return;
+    }
+    var demoLink = ev.target.closest("[data-demo-section]");
+    if (demoLink) {
+      ev.preventDefault();
+      notify("此展示著重於「儀表板」「客戶」「商機管道」三個核心畫面，「" + demoLink.dataset.demoSection + "」為導覽範例。");
+      return;
+    }
+    var pageBtn = ev.target.closest(".pager-btns button[data-page]");
+    if (pageBtn) {
+      notify("目前展示第 1 頁範例資料（共 8 筆示意紀錄）。");
+      return;
+    }
+    var task = ev.target.closest(".task");
+    if (task) { toggleTask(task); return; }
+
     var tab = ev.target.closest(".tab");
-    if (tab) { tab.parentNode.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("active", t === tab); }); }
+    if (tab) {
+      tab.parentNode.querySelectorAll(".tab").forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle("active", on);
+        t.setAttribute("aria-pressed", String(on));
+      });
+      if (tab.dataset.range) switchChartRange(tab.dataset.range);
+      if (tab.dataset.status) { customerStatus = tab.dataset.status; filterCustomers(); }
+    }
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    var task = ev.target.closest && ev.target.closest(".task");
+    if (task && (ev.key === " " || ev.key === "Enter")) {
+      ev.preventDefault();
+      toggleTask(task);
+    }
+  });
+
+  // Export CSV button
+  document.getElementById("btnExport").addEventListener("click", function () {
+    var rows = [["商機", "內容", "負責人", "階段", "金額"]];
+    if (currentView === "customers") {
+      rows = [["客戶", "電子郵件", "公司", "狀態", "負責人", "最近聯繫", "終身價值"]];
+      document.querySelectorAll("#customersTable tbody tr[data-status]").forEach(function (tr) {
+        if (tr.hidden) return;
+        var tds = tr.querySelectorAll("td");
+        var name = (tds[0].querySelector("strong") || {}).textContent || "";
+        var email = (tds[0].querySelector("small") || {}).textContent || "";
+        rows.push([name, email, tds[1].textContent, tds[2].textContent, tds[3].textContent, tds[4].textContent, tds[5].textContent]);
+      });
+    } else {
+      document.querySelectorAll("#recentDealsTable tbody tr:not(.empty-row)").forEach(function (tr) {
+        if (tr.hidden) return;
+        var tds = tr.querySelectorAll("td");
+        var name = (tds[0].querySelector("strong") || {}).textContent || "";
+        var desc = (tds[0].querySelector("small") || {}).textContent || "";
+        rows.push([name, desc, tds[1].textContent, tds[2].textContent, tds[3].textContent]);
+      });
+    }
+    var csv = "\uFEFF" + rows.map(function (r) {
+      return r.map(function (cell) { return '"' + String(cell).replace(/"/g, '""') + '"'; }).join(",");
+    }).join("\r\n");
+    try {
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "northwind-" + currentView + ".csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      notify("已匯出 " + (rows.length - 1) + " 筆資料為 CSV 檔案。");
+    } catch (e) {
+      notify("無法在此環境下載檔案，請確認瀏覽器下載權限。");
+    }
+  });
+
+  // Native <dialog> for "+ 新增商機"
+  var modal = document.getElementById("dealModal");
+  var form = document.getElementById("dealForm");
+  var nameInput = document.getElementById("dealName");
+  var coInput = document.getElementById("dealCompany");
+  var amtInput = document.getElementById("dealAmount");
+  var stageInput = document.getElementById("dealStage");
+  var ownerInput = document.getElementById("dealOwner");
+  var submitBtn = document.getElementById("dealModalSubmit");
+
+  function setFieldError(input, errId, msg) {
+    var err = document.getElementById(errId);
+    if (msg) {
+      input.setAttribute("aria-invalid", "true");
+      err.textContent = msg;
+      err.hidden = false;
+      return false;
+    }
+    input.removeAttribute("aria-invalid");
+    err.textContent = "";
+    err.hidden = true;
+    return true;
+  }
+
+  function validateField(input) {
+    var val = input.value.trim();
+    if (input === nameInput) {
+      return setFieldError(input, "dealNameErr", val ? "" : "請輸入商機名稱，例如「企業版年度授權」。");
+    }
+    if (input === coInput) {
+      return setFieldError(input, "dealCompanyErr", val ? "" : "請輸入客戶公司名稱，例如「哈登沃斯」。");
+    }
+    if (input === amtInput) {
+      var n = Number(val);
+      if (!val || isNaN(n) || n < 100) {
+        return setFieldError(input, "dealAmountErr", "預估金額需為 100 美元以上的數字，例如 45000。");
+      }
+      return setFieldError(input, "dealAmountErr", "");
+    }
+    return true;
+  }
+
+  [nameInput, coInput, amtInput].forEach(function (inp) {
+    inp.addEventListener("blur", function () { validateField(inp); });
+    inp.addEventListener("input", function () {
+      if (inp.getAttribute("aria-invalid") === "true") validateField(inp);
+    });
+  });
+
+  document.getElementById("btnNewDeal").addEventListener("click", function () {
+    form.reset();
+    [nameInput, coInput, amtInput].forEach(function (inp) {
+      inp.removeAttribute("aria-invalid");
+      document.getElementById(inp.getAttribute("aria-describedby")).hidden = true;
+    });
+    if (modal.showModal) modal.showModal();
+    else modal.setAttribute("open", "");
+    nameInput.focus();
+  });
+
+  function closeModal() {
+    if (modal.close) modal.close();
+    else modal.removeAttribute("open");
+  }
+  document.getElementById("dealModalClose").addEventListener("click", closeModal);
+  document.getElementById("dealModalCancel").addEventListener("click", closeModal);
+  modal.addEventListener("click", function (ev) {
+    if (ev.target === modal) closeModal();
+  });
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var ok1 = validateField(nameInput);
+    var ok2 = validateField(coInput);
+    var ok3 = validateField(amtInput);
+    if (!ok1 || !ok2 || !ok3) {
+      var firstBad = !ok1 ? nameInput : (!ok2 ? coInput : amtInput);
+      firstBad.focus();
+      return;
+    }
+    submitBtn.disabled = true;
+    var amt = Math.round(Number(amtInput.value));
+    var stage = stageInput.value;
+    var owner = ownerInput.value;
+    var formattedAmt = "$" + new Intl.NumberFormat("en-US").format(amt);
+
+    // Append deal card to the matching pipeline column
+    var col = document.querySelector('#pipelineBoard .col[data-stage="' + stage + '"]');
+    if (col) {
+      var card = document.createElement("article");
+      card.className = "deal deal-hot";
+      var dn = document.createElement("div"); dn.className = "deal-name"; dn.textContent = nameInput.value.trim();
+      var dc = document.createElement("div"); dc.className = "deal-co"; dc.textContent = coInput.value.trim();
+      var df = document.createElement("div"); df.className = "deal-foot";
+      var da = document.createElement("span"); da.className = "deal-amt"; da.textContent = formattedAmt;
+      var av = document.createElement("span"); av.className = "avatar"; av.title = owner; av.textContent = owner.charAt(0);
+      df.appendChild(da); df.appendChild(av);
+      var pr = document.createElement("div"); pr.className = "progress";
+      var pct = STAGE_PCT[stage] || 50;
+      pr.setAttribute("aria-label", "成交進度 " + pct + "%");
+      var bar = document.createElement("i"); bar.style.width = pct + "%";
+      pr.appendChild(bar);
+      card.appendChild(dn); card.appendChild(dc); card.appendChild(df); card.appendChild(pr);
+      col.insertBefore(card, col.children[1] || null);
+
+      var cntEl = col.querySelector(".col-count");
+      if (cntEl) cntEl.textContent = String((parseInt(cntEl.textContent, 10) || 0) + 1);
+      var navCnt = document.getElementById("navDealCount");
+      if (navCnt) {
+        var nextTotal = (parseInt(navCnt.textContent, 10) || 12) + 1;
+        navCnt.textContent = String(nextTotal);
+        var note = document.getElementById("kpiPipelineNote");
+        if (note) note.textContent = nextTotal + " 筆進行中";
+      }
+    }
+
+    var createdName = nameInput.value.trim();
+    submitBtn.disabled = false;
+    closeModal();
+    notify("已建立商機「" + createdName + "」（" + formattedAmt + "）。");
+    if (currentView !== "pipeline") {
+      location.hash = "#pipeline";
+    }
   });
 
   // style switcher: "NNN Style name" from titles.js, built by build_crm.py (falls back to bare numbers without it)
@@ -247,6 +685,9 @@
   if (/[?&]audit=1/.test(location.search)) {  // local contrast audit (audit.js is not shipped)
     setTimeout(function () { var a = document.createElement("script"); a.src = "audit.js"; document.body.appendChild(a); }, 800);
   }
+
+  show(location.hash.slice(1));
+  updateTasksCount();
 })();
 </script>
 </body>
